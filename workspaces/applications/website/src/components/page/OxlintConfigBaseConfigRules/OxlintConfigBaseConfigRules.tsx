@@ -4,15 +4,15 @@ import { Fragment } from "react"
 
 import { CodeArea } from "../../../clientComponents/feature/CodeArea/CodeArea.tsx"
 import { ExpandableContents } from "../../../clientComponents/feature/ExpandableContents/ExpandableContents.tsx"
+import { BASE_CONFIG_CATEGORIES } from "../../../constants/BASE_CONFIG_CATEGORIES/BASE_CONFIG_CATEGORIES.ts"
 import { COPY_ICON_ELEMENT } from "../../../constants/COPY_ICON_ELEMENT/COPY_ICON_ELEMENT.tsx"
 import { INDENT_SIZE } from "../../../constants/INDENT_SIZE/INDENT_SIZE.ts"
+import { createBaseConfigRuleDetails } from "../../../utilities/createBaseConfigRuleDetails/createBaseConfigRuleDetails.ts"
 import { Breadcrumb } from "../../ui/Breadcrumb/Breadcrumb.tsx"
 import { CodeBlock } from "../../ui/CodeBlock/CodeBlock.tsx"
 import { Heading1Wrapper, Section } from "../../ui/docsElements/docsElements.tsx"
 import { Heading } from "../../ui/Heading/Heading.tsx"
 import { RuleDetail } from "../../ui/RuleDetail/RuleDetail.tsx"
-import { CATEGORIES } from "./constants/CATEGORIES/CATEGORIES.ts"
-import { createBaseConfigRuleDetails } from "./modules/createBaseConfigRuleDetails/createBaseConfigRuleDetails.ts"
 
 import type { ComponentProps, FC } from "react"
 
@@ -60,7 +60,7 @@ export const OxlintConfigBaseConfigRules: FC<Props> = (props) => {
             {pagesTranslate("oxlintConfigBaseConfigRules.rules")}
           </Heading>
 
-          {CATEGORIES.map((category) => (
+          {BASE_CONFIG_CATEGORIES.map((category) => (
             <Section key={category}>
               <Heading headingTag="h3" id={category}>
                 {pagesTranslate("oxlintConfigBaseConfigRules.categoryHeading", { category })}

@@ -3,14 +3,12 @@ import { getTranslations } from "next-intl/server"
 import { notFound } from "next/navigation"
 
 import { DocsPageLayout } from "../../../../../components/layout/DocsPageLayout/DocsPageLayout.tsx"
-// TODO: 汎用的に使えるようにリネーム・移動する
-import { CATEGORIES } from "../../../../../components/page/OxlintConfigBaseConfigRules/constants/CATEGORIES/CATEGORIES.ts"
-// TODO: 汎用的に使えるようにリネーム・移動する
-import { createBaseConfigRuleDetails } from "../../../../../components/page/OxlintConfigBaseConfigRules/modules/createBaseConfigRuleDetails/createBaseConfigRuleDetails.ts"
 import { OxlintConfigBaseConfigRules } from "../../../../../components/page/OxlintConfigBaseConfigRules/OxlintConfigBaseConfigRules.tsx"
 import { Toc } from "../../../../../components/ui/Toc/Toc.tsx"
+import { BASE_CONFIG_CATEGORIES } from "../../../../../constants/BASE_CONFIG_CATEGORIES/BASE_CONFIG_CATEGORIES.ts"
 import { PACKAGE_MASTER } from "../../../../../constants/PACKAGE_MASTER/PACKAGE_MASTER.ts"
 import { routing } from "../../../../../i18n/constants/routing/routing.ts"
+import { createBaseConfigRuleDetails } from "../../../../../utilities/createBaseConfigRuleDetails/createBaseConfigRuleDetails.ts"
 
 import type { Metadata } from "next"
 import type { ComponentProps, ReactNode } from "react"
@@ -49,7 +47,7 @@ const Page = async (): Promise<ReactNode> => {
       anchor: "#rules",
       text: pagesTranslate("oxlintConfigBaseConfigRules.rules"),
     },
-    ...CATEGORIES.flatMap((category) => {
+    ...BASE_CONFIG_CATEGORIES.flatMap((category) => {
       const rules = baseConfigRuleDetails[category].map((rule) => {
         const { ruleName } = rule
 

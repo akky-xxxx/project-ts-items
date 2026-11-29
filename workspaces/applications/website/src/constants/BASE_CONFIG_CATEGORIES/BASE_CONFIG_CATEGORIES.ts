@@ -1,9 +1,9 @@
-import type { categorySchema } from "../../schema/categorySchema/categorySchema.ts"
+import type { categorySchema } from "../../components/page/OxlintConfigBaseConfigRules/schema/categorySchema/categorySchema.ts"
 import type * as z from "zod/mini"
 
 type Category = z.output<typeof categorySchema>
 
-export const CATEGORIES = [
+export const BASE_CONFIG_CATEGORIES = [
   "eslint",
   "typescript",
   "unicorn",
