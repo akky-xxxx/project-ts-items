@@ -67,18 +67,7 @@ const Page = async (): Promise<ReactNode> => {
 
   return (
     <DocsPageLayout tocElement={<Toc items={items} />}>
-      <OxlintConfigBaseConfigRules
-        breadcrumbItems={[
-          {
-            href: "/packages/",
-            text: pagesTranslate("packages.pageTitle"),
-          },
-          {
-            href: `/packages/${PACKAGE_MASTER["oxlint-config"].name}/`,
-            text: PACKAGE_MASTER["oxlint-config"].name,
-          },
-        ]}
-      />
+      <OxlintConfigBaseConfigRules />
     </DocsPageLayout>
   )
 }

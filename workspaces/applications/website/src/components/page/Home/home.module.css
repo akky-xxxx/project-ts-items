@@ -6,11 +6,6 @@
   row-gap: 36px;
 }
 
-/* docsElements の Heading1Wrapper の余白は、grid の row-gap で間隔を取るトップページでは不要 */
-.heading1Wrapper {
-  margin-top: 0;
-}
-
 .p {
   margin-block: 0;
 }

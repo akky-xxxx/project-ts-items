@@ -1,12 +1,6 @@
 import type { Dictionary } from "../../../../types/Dictionary/Dictionary.ts"
 
 export const UI = {
-  breadcrumb: {
-    labelText: {
-      en: "Breadcrumbs",
-      ja: "パンくずリスト",
-    },
-  },
   codeArea: {
     copiedText: {
       en: "Copied",

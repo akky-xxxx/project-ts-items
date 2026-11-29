@@ -48,35 +48,3 @@ export const TestForBackgroundDescriptionParagraph: Story = {
     await expect(descriptionElement).not.toBeNull()
   },
 }
-
-export const TestForBreadcrumbLabel: Story = {
-  ...En,
-  play: async (context) => {
-    const { canvasElement } = context
-    const canvas = within(canvasElement)
-    const navigationElement = canvas.getByRole("navigation", { name: "Breadcrumbs" })
-    await expect(navigationElement).toBeInTheDocument()
-  },
-}
-
-export const TestForBreadcrumbPackagesLink: Story = {
-  ...En,
-  play: async (context) => {
-    const { canvasElement } = context
-    const canvas = within(canvasElement)
-    const navigationElement = canvas.getByRole("navigation", { name: "Breadcrumbs" })
-    const linkElement = within(navigationElement).getByRole("link", { name: "Packages" })
-    await expect(linkElement).toHaveAttribute("href", "/en/packages/")
-  },
-}
-
-export const TestForBreadcrumbCurrentPage: Story = {
-  ...En,
-  play: async (context) => {
-    const { canvasElement } = context
-    const canvas = within(canvasElement)
-    const navigationElement = canvas.getByRole("navigation", { name: "Breadcrumbs" })
-    const currentPageElement = within(navigationElement).getByText("oxlint-config")
-    await expect(currentPageElement).toHaveAttribute("aria-current", "page")
-  },
-}

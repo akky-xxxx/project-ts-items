@@ -47,14 +47,7 @@ const Page = async (): Promise<ReactNode> => {
 
   return (
     <DocsPageLayout tocElement={<Toc items={items} />}>
-      <ReactTypesHome
-        breadcrumbItems={[
-          {
-            href: "/packages/",
-            text: pagesTranslate("packages.pageTitle"),
-          },
-        ]}
-      />
+      <ReactTypesHome />
     </DocsPageLayout>
   )
 }

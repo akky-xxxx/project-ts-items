@@ -46,14 +46,7 @@ const Page = async (): Promise<ReactNode> => {
 
   return (
     <DocsPageLayout tocElement={<Toc items={items} />}>
-      <OxfmtConfigHome
-        breadcrumbItems={[
-          {
-            href: "/packages/",
-            text: pagesTranslate("packages.pageTitle"),
-          },
-        ]}
-      />
+      <OxfmtConfigHome />
     </DocsPageLayout>
   )
 }

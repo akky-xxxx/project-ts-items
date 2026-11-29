@@ -29,49 +29,6 @@ export const TestForHeadingStructure: Story = {
   },
 }
 
-export const TestForBreadcrumbLabel: Story = {
-  ...En,
-  play: async (context) => {
-    const { canvasElement } = context
-    const canvas = within(canvasElement)
-    const navigationElement = canvas.getByRole("navigation", { name: "Breadcrumbs" })
-    await expect(navigationElement).toBeInTheDocument()
-  },
-}
-
-export const TestForBreadcrumbPackagesLink: Story = {
-  ...En,
-  play: async (context) => {
-    const { canvasElement } = context
-    const canvas = within(canvasElement)
-    const navigationElement = canvas.getByRole("navigation", { name: "Breadcrumbs" })
-    const linkElement = within(navigationElement).getByRole("link", { name: "Packages" })
-    await expect(linkElement).toHaveAttribute("href", "/en/packages/")
-  },
-}
-
-export const TestForBreadcrumbOxlintConfigLink: Story = {
-  ...En,
-  play: async (context) => {
-    const { canvasElement } = context
-    const canvas = within(canvasElement)
-    const navigationElement = canvas.getByRole("navigation", { name: "Breadcrumbs" })
-    const linkElement = within(navigationElement).getByRole("link", { name: "oxlint-config" })
-    await expect(linkElement).toHaveAttribute("href", "/en/packages/oxlint-config/")
-  },
-}
-
-export const TestForBreadcrumbCurrentPage: Story = {
-  ...En,
-  play: async (context) => {
-    const { canvasElement } = context
-    const canvas = within(canvasElement)
-    const navigationElement = canvas.getByRole("navigation", { name: "Breadcrumbs" })
-    const currentPageElement = within(navigationElement).getByText("Quickstart")
-    await expect(currentPageElement).toHaveAttribute("aria-current", "page")
-  },
-}
-
 export const TestForCopyButtonLabel: Story = {
   ...En,
   play: async (context) => {
