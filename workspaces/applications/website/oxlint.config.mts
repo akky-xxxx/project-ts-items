@@ -59,6 +59,14 @@ const config = defineConfig({
         "eslint/no-restricted-imports": ["error", { paths: restrictedPaths }],
       },
     },
+    {
+      // src/components/page は routing 対象となり、画面構成全体を司るためネストの階層を制御すべきでない
+      files: ["src/components/page/**"],
+      rules: {
+        "eslint/max-lines": "off",
+        "react/jsx-max-depth": "off",
+      },
+    },
   ],
   rules: {
     // Src/tests/** は非プロダクトコード向け
