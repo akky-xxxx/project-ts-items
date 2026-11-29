@@ -2,19 +2,19 @@ import { hasLocale } from "next-intl"
 import { getTranslations } from "next-intl/server"
 import { notFound } from "next/navigation"
 
-import { DocsPageLayout } from "../../../../../components/layout/DocsPageLayout/DocsPageLayout.tsx"
-import { OxlintConfigBaseConfigRules } from "../../../../../components/page/OxlintConfigBaseConfigRules/OxlintConfigBaseConfigRules.tsx"
-import { Toc } from "../../../../../components/ui/Toc/Toc.tsx"
-import { BASE_CONFIG_CATEGORIES } from "../../../../../constants/BASE_CONFIG_CATEGORIES/BASE_CONFIG_CATEGORIES.ts"
-import { CONFIG_NAMES } from "../../../../../constants/CONFIG_NAMES/CONFIG_NAMES.ts"
-import { PACKAGE_MASTER } from "../../../../../constants/PACKAGE_MASTER/PACKAGE_MASTER.ts"
-import { routing } from "../../../../../i18n/constants/routing/routing.ts"
-import { createBaseConfigRuleDetails } from "../../../../../utilities/createBaseConfigRuleDetails/createBaseConfigRuleDetails.ts"
+import { DocsPageLayout } from "../../../../../../components/layout/DocsPageLayout/DocsPageLayout.tsx"
+import { OxlintConfigBaseConfigRules } from "../../../../../../components/page/OxlintConfigBaseConfigRules/OxlintConfigBaseConfigRules.tsx"
+import { Toc } from "../../../../../../components/ui/Toc/Toc.tsx"
+import { BASE_CONFIG_CATEGORIES } from "../../../../../../constants/BASE_CONFIG_CATEGORIES/BASE_CONFIG_CATEGORIES.ts"
+import { CONFIG_NAMES } from "../../../../../../constants/CONFIG_NAMES/CONFIG_NAMES.ts"
+import { PACKAGE_MASTER } from "../../../../../../constants/PACKAGE_MASTER/PACKAGE_MASTER.ts"
+import { routing } from "../../../../../../i18n/constants/routing/routing.ts"
+import { createBaseConfigRuleDetails } from "../../../../../../utilities/createBaseConfigRuleDetails/createBaseConfigRuleDetails.ts"
 
 import type { Metadata } from "next"
 import type { ComponentProps, ReactNode } from "react"
 
-type Props = PageProps<"/[locale]/packages/oxlint-config/base-config-rules">
+type Props = PageProps<"/[locale]/packages/oxlint-config/configuration-list/base-config-rules">
 
 const baseConfigRuleDetails = createBaseConfigRuleDetails()
 

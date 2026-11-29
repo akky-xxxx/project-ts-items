@@ -47,8 +47,14 @@ const Layout = async (props: Props): Promise<ReactNode> => {
                   text: pagesTranslate("oxlintConfigQuickstart.pageTitle"),
                 },
                 {
-                  href: `/packages/${PACKAGE_MASTER["oxlint-config"].name}/base-config-rules/`,
-                  text: CONFIG_NAMES.baseConfig,
+                  href: `/packages/${PACKAGE_MASTER["oxlint-config"].name}/configuration-list/`,
+                  items: [
+                    {
+                      href: `/packages/${PACKAGE_MASTER["oxlint-config"].name}/configuration-list/base-config-rules/`,
+                      text: CONFIG_NAMES.baseConfig,
+                    },
+                  ],
+                  text: pagesTranslate("oxlintConfigConfigurationList.pageTitle"),
                 },
               ]}
             />
