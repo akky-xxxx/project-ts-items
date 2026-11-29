@@ -20,8 +20,11 @@ export const TestForHeadingStructure: Story = {
     const canvas = within(canvasElement)
     const getHeadingTexts = (level: number) =>
       canvas.getAllByRole("heading", { level }).map((element) => element.textContent)
-    await expect(getHeadingTexts(1)).toStrictEqual(["Overall base config"])
-    await expect(getHeadingTexts(2)).toStrictEqual(["Configuration of each rules"])
+    await expect(getHeadingTexts(1)).toStrictEqual(["Base config"])
+    await expect(getHeadingTexts(2)).toStrictEqual([
+      "Overall base config",
+      "Configuration of each rules",
+    ])
     await expect(getHeadingTexts(3)).toStrictEqual([
       "Origins of eslint",
       "Origins of typescript",
@@ -37,12 +40,11 @@ export const TestForJaHeading: Story = {
   play: async (context) => {
     const { canvasElement } = context
     const canvas = within(canvasElement)
-    await expect(
-      canvas.getByRole("heading", { level: 1, name: "基本構成全体" }),
-    ).toBeInTheDocument()
-    await expect(
-      canvas.getByRole("heading", { level: 2, name: "各ルールの設定" }),
-    ).toBeInTheDocument()
+    await expect(canvas.getByRole("heading", { level: 1, name: "Base config" })).toBeInTheDocument()
+    const heading2Texts = canvas
+      .getAllByRole("heading", { level: 2 })
+      .map((element) => element.textContent)
+    await expect(heading2Texts).toStrictEqual(["基本構成全体", "各ルールの設定"])
     const heading3Texts = canvas
       .getAllByRole("heading", { level: 3 })
       .map((element) => element.textContent)
@@ -111,7 +113,7 @@ export const TestForBreadcrumbCurrentPage: Story = {
     const { canvasElement } = context
     const canvas = within(canvasElement)
     const navigationElement = canvas.getByRole("navigation", { name: "Breadcrumbs" })
-    const currentPageElement = within(navigationElement).getByText("Overall base config")
+    const currentPageElement = within(navigationElement).getByText("Base config")
     await expect(currentPageElement).toHaveAttribute("aria-current", "page")
   },
 }
