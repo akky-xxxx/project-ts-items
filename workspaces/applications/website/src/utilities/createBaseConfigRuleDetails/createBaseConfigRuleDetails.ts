@@ -1,7 +1,7 @@
 import { baseConfig } from "@ts-items/oxlint-config"
 
-import { parseRuleConfiguration } from "../../../../../utilities/parseRuleConfiguration/parseRuleConfiguration.ts"
-import { categorySchema } from "../../schema/categorySchema/categorySchema.ts"
+import { categorySchema } from "../../components/page/OxlintConfigBaseConfigRules/schema/categorySchema/categorySchema.ts"
+import { parseRuleConfiguration } from "../parseRuleConfiguration/parseRuleConfiguration.ts"
 
 import type * as z from "zod/mini"
 
