@@ -5,7 +5,7 @@ import { Fragment } from "react"
 import { CodeArea } from "../../../clientComponents/feature/CodeArea/CodeArea.tsx"
 import { ExpandableContents } from "../../../clientComponents/feature/ExpandableContents/ExpandableContents.tsx"
 import { BASE_CONFIG_CATEGORIES } from "../../../constants/BASE_CONFIG_CATEGORIES/BASE_CONFIG_CATEGORIES.ts"
-import { BASE_CONFIG_NAME } from "../../../constants/BASE_CONFIG_NAME/BASE_CONFIG_NAME.ts"
+import { CONFIG_NAMES } from "../../../constants/CONFIG_NAMES/CONFIG_NAMES.ts"
 import { COPY_ICON_ELEMENT } from "../../../constants/COPY_ICON_ELEMENT/COPY_ICON_ELEMENT.tsx"
 import { INDENT_SIZE } from "../../../constants/INDENT_SIZE/INDENT_SIZE.ts"
 import { createBaseConfigRuleDetails } from "../../../utilities/createBaseConfigRuleDetails/createBaseConfigRuleDetails.ts"
@@ -27,7 +27,7 @@ export const OxlintConfigBaseConfigRules: FC = () => {
   return (
     <Fragment>
       <Heading headingTag="h1" id="base-config">
-        {BASE_CONFIG_NAME}
+        {CONFIG_NAMES.baseConfig}
       </Heading>
 
       <p>{pagesTranslate("oxlintConfigBaseConfigRules.pageDescription")}</p>
