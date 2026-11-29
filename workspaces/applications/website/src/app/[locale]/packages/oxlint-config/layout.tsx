@@ -6,6 +6,7 @@ import { PackageSwitcher } from "../../../../clientComponents/feature/PackageSwi
 import { DocsLayout } from "../../../../components/layout/DocsLayout/DocsLayout.tsx"
 import { DocsSidebar } from "../../../../components/layout/DocsSidebar/DocsSidebar.tsx"
 import { DocsNavigationUl } from "../../../../components/ui/DocsNavigationUl/DocsNavigationUl.tsx"
+import { BASE_CONFIG_NAME } from "../../../../constants/BASE_CONFIG_NAME/BASE_CONFIG_NAME.ts"
 import { PACKAGE_MASTER } from "../../../../constants/PACKAGE_MASTER/PACKAGE_MASTER.ts"
 import { routing } from "../../../../i18n/constants/routing/routing.ts"
 import { getPackageVersion } from "../../../../utilities/getPackageVersion/getPackageVersion.ts"
@@ -47,7 +48,7 @@ const Layout = async (props: Props): Promise<ReactNode> => {
                 },
                 {
                   href: `/packages/${PACKAGE_MASTER["oxlint-config"].name}/base-config-rules/`,
-                  text: "Base config",
+                  text: BASE_CONFIG_NAME,
                 },
               ]}
             />

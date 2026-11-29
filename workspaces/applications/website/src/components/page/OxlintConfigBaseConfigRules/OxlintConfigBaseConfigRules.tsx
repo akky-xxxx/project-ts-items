@@ -5,6 +5,7 @@ import { Fragment } from "react"
 import { CodeArea } from "../../../clientComponents/feature/CodeArea/CodeArea.tsx"
 import { ExpandableContents } from "../../../clientComponents/feature/ExpandableContents/ExpandableContents.tsx"
 import { BASE_CONFIG_CATEGORIES } from "../../../constants/BASE_CONFIG_CATEGORIES/BASE_CONFIG_CATEGORIES.ts"
+import { BASE_CONFIG_NAME } from "../../../constants/BASE_CONFIG_NAME/BASE_CONFIG_NAME.ts"
 import { COPY_ICON_ELEMENT } from "../../../constants/COPY_ICON_ELEMENT/COPY_ICON_ELEMENT.tsx"
 import { INDENT_SIZE } from "../../../constants/INDENT_SIZE/INDENT_SIZE.ts"
 import { createBaseConfigRuleDetails } from "../../../utilities/createBaseConfigRuleDetails/createBaseConfigRuleDetails.ts"
@@ -28,7 +29,7 @@ type Props = {
 export const OxlintConfigBaseConfigRules: FC<Props> = (props) => {
   const { breadcrumbItems } = props
   const pagesTranslate = useTranslations("pages")
-  const pageTitleText = "Base config"
+  const pageTitleText = BASE_CONFIG_NAME
 
   return (
     <Fragment>

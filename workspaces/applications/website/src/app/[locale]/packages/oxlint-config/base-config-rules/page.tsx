@@ -6,6 +6,7 @@ import { DocsPageLayout } from "../../../../../components/layout/DocsPageLayout/
 import { OxlintConfigBaseConfigRules } from "../../../../../components/page/OxlintConfigBaseConfigRules/OxlintConfigBaseConfigRules.tsx"
 import { Toc } from "../../../../../components/ui/Toc/Toc.tsx"
 import { BASE_CONFIG_CATEGORIES } from "../../../../../constants/BASE_CONFIG_CATEGORIES/BASE_CONFIG_CATEGORIES.ts"
+import { BASE_CONFIG_NAME } from "../../../../../constants/BASE_CONFIG_NAME/BASE_CONFIG_NAME.ts"
 import { PACKAGE_MASTER } from "../../../../../constants/PACKAGE_MASTER/PACKAGE_MASTER.ts"
 import { routing } from "../../../../../i18n/constants/routing/routing.ts"
 import { createBaseConfigRuleDetails } from "../../../../../utilities/createBaseConfigRuleDetails/createBaseConfigRuleDetails.ts"
@@ -28,7 +29,7 @@ export const generateMetadata = async (props: Props): Promise<Metadata> => {
     description: pagesTranslate.markup("oxlintConfigBaseConfigRules.pageDescription", {
       br: () => " ",
     }),
-    title: `Base config | ${PACKAGE_MASTER["oxlint-config"].name}`,
+    title: `${BASE_CONFIG_NAME} | ${PACKAGE_MASTER["oxlint-config"].name}`,
   }
 }
 
@@ -37,7 +38,7 @@ const Page = async (): Promise<ReactNode> => {
   const items = [
     {
       anchor: "#base-config",
-      text: "Base config",
+      text: BASE_CONFIG_NAME,
     },
     {
       anchor: "#overall",
