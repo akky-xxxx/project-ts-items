@@ -36,8 +36,8 @@ export const TestForHeadingStructure: Story = {
       "Base config",
       "React config",
       "Next config",
-      "Storybook config",
       "Vitest config",
+      "Storybook config",
     ])
   },
 }
@@ -83,12 +83,12 @@ export const TestForConfigLinks: Story = {
         "/en/packages/oxlint-config/configuration-list/next-config-rules/",
       ],
       [
-        "Links to Storybook config rules",
-        "/en/packages/oxlint-config/configuration-list/storybook-config-rules/",
-      ],
-      [
         "Links to Vitest config rules",
         "/en/packages/oxlint-config/configuration-list/vitest-config-rules/",
+      ],
+      [
+        "Links to Storybook config rules",
+        "/en/packages/oxlint-config/configuration-list/storybook-config-rules/",
       ],
     ])
   },
@@ -112,12 +112,12 @@ export const TestForConfigLinksJa: Story = {
         "/ja/packages/oxlint-config/configuration-list/next-config-rules/",
       ],
       [
-        "Storybook config の詳細はこちら",
-        "/ja/packages/oxlint-config/configuration-list/storybook-config-rules/",
-      ],
-      [
         "Vitest config の詳細はこちら",
         "/ja/packages/oxlint-config/configuration-list/vitest-config-rules/",
+      ],
+      [
+        "Storybook config の詳細はこちら",
+        "/ja/packages/oxlint-config/configuration-list/storybook-config-rules/",
       ],
     ])
   },

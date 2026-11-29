@@ -16,7 +16,7 @@ export const OxfmtConfigConfigurationList: FC = () => {
 
   return (
     <Fragment>
-      <Heading headingTag="h1" id="quickstart">
+      <Heading headingTag="h1" id="configuration-list">
         {pagesTranslate("oxlintConfigConfigurationList.pageTitle")}
       </Heading>
 
@@ -32,7 +32,7 @@ export const OxfmtConfigConfigurationList: FC = () => {
 
         return (
           <Section key={configName}>
-            <Heading headingTag="h2" id={configName}>
+            <Heading headingTag="h2" id={link}>
               {configName}
             </Heading>
 

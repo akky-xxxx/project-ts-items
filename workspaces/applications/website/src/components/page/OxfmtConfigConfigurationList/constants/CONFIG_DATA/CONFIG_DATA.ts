@@ -25,13 +25,13 @@ export const CONFIG_DATA = [
     link: "next-config",
   },
   {
-    configName: CONFIG_NAMES.storybookConfig,
-    descriptionKey: "oxlintConfigConfigurationList.storybookConfigDescription",
-    link: "storybook-config",
-  },
-  {
     configName: CONFIG_NAMES.vitestConfig,
     descriptionKey: "oxlintConfigConfigurationList.vitestConfigDescription",
     link: "vitest-config",
+  },
+  {
+    configName: CONFIG_NAMES.storybookConfig,
+    descriptionKey: "oxlintConfigConfigurationList.storybookConfigDescription",
+    link: "storybook-config",
   },
 ] as const satisfies Datum[]

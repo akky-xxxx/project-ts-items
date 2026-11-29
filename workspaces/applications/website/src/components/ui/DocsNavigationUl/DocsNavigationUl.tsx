@@ -5,10 +5,8 @@ import type { FC } from "react"
 import styles from "./docsNavigationUl.module.css"
 
 type Item = {
-  childProps?: {
-    items?: Item[]
-  }
   href: string
+  items?: Item[]
   text: string
 }
 
@@ -24,12 +22,12 @@ export const DocsNavigationUl: FC<Props> = (props) => {
   return (
     <ul className={styles.root}>
       {props.items.map((item) => {
-        const { childProps, href, text } = item
+        const { items, href, text } = item
 
         return (
           <li key={href}>
             <DocsNavigationLink href={href}>{text}</DocsNavigationLink>
-            <DocsNavigationUl items={childProps?.items} />
+            <DocsNavigationUl items={items} />
           </li>
         )
       })}
