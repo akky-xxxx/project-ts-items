@@ -4,7 +4,7 @@ import { Fragment } from "react"
 import { Tab } from "../../../clientComponents/feature/Tab/Tab.tsx"
 import { COPY_ICON_ELEMENT } from "../../../constants/COPY_ICON_ELEMENT/COPY_ICON_ELEMENT.tsx"
 import { renderLineBreak } from "../../../utilities/renderLineBreak/renderLineBreak.tsx"
-import { Heading1Wrapper, Section } from "../../ui/docsElements/docsElements.tsx"
+import { Section } from "../../ui/docsElements/docsElements.tsx"
 import { Heading } from "../../ui/Heading/Heading.tsx"
 import { getCodeBlockMap } from "./clientComponents/feature/OxlintConfigSetup/modules/getCodeBlockMap/getCodeBlockMap.tsx"
 import { OxlintConfigSetup } from "./clientComponents/feature/OxlintConfigSetup/OxlintConfigSetup.tsx"
@@ -22,11 +22,9 @@ export const OxlintConfigQuickstart: FC = () => {
 
   return (
     <Fragment>
-      <Heading1Wrapper>
-        <Heading headingTag="h1" id="quickstart">
-          {pageTitleText}
-        </Heading>
-      </Heading1Wrapper>
+      <Heading headingTag="h1" id="quickstart">
+        {pageTitleText}
+      </Heading>
 
       <p>
         {pagesTranslate.rich("oxlintConfigQuickstart.pageDescription", { br: renderLineBreak })}

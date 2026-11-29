@@ -18,9 +18,7 @@ export const Packages: FC<Props> = (props) => {
 
   return (
     <main className={styles.root}>
-      <div className={styles.heading1Wrapper}>
-        <Heading headingTag="h1">{pageTitleText}</Heading>
-      </div>
+      <Heading headingTag="h1">{pageTitleText}</Heading>
 
       <p className={styles.description}>{pagesTranslate("packages.pageDescription")}</p>
 

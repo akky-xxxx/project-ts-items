@@ -10,7 +10,7 @@ import { COPY_ICON_ELEMENT } from "../../../constants/COPY_ICON_ELEMENT/COPY_ICO
 import { INDENT_SIZE } from "../../../constants/INDENT_SIZE/INDENT_SIZE.ts"
 import { createBaseConfigRuleDetails } from "../../../utilities/createBaseConfigRuleDetails/createBaseConfigRuleDetails.ts"
 import { CodeBlock } from "../../ui/CodeBlock/CodeBlock.tsx"
-import { Heading1Wrapper, Section } from "../../ui/docsElements/docsElements.tsx"
+import { Section } from "../../ui/docsElements/docsElements.tsx"
 import { Heading } from "../../ui/Heading/Heading.tsx"
 import { RuleDetail } from "../../ui/RuleDetail/RuleDetail.tsx"
 
@@ -26,11 +26,9 @@ export const OxlintConfigBaseConfigRules: FC = () => {
 
   return (
     <Fragment>
-      <Heading1Wrapper>
-        <Heading headingTag="h1" id="base-config">
-          {BASE_CONFIG_NAME}
-        </Heading>
-      </Heading1Wrapper>
+      <Heading headingTag="h1" id="base-config">
+        {BASE_CONFIG_NAME}
+      </Heading>
 
       <p>{pagesTranslate("oxlintConfigBaseConfigRules.pageDescription")}</p>
 
