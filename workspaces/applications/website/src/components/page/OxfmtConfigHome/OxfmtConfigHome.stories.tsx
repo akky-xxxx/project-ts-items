@@ -1,41 +1,11 @@
-import { useTranslations } from "next-intl"
-import { useMemo } from "react"
-
 import { EN_LOCALE_FOR_STORYBOOK } from "../../../tests/EN_LOCALE_FOR_STORYBOOK/EN_LOCALE_FOR_STORYBOOK.ts"
 import { JA_LOCALE_FOR_STORYBOOK } from "../../../tests/JA_LOCALE_FOR_STORYBOOK/JA_LOCALE_FOR_STORYBOOK.ts"
 import { OxfmtConfigHome } from "./OxfmtConfigHome.tsx"
 
 import type { Meta, StoryObj } from "@storybook/nextjs-vite"
-import type { ComponentProps, FC } from "react"
-
-const Localized: FC<ComponentProps<typeof OxfmtConfigHome>> = (props) => {
-  const pagesTranslate = useTranslations("pages")
-  const breadcrumbItems = useMemo(
-    () => [
-      {
-        href: "/packages/",
-        text: pagesTranslate("packages.pageTitle"),
-      },
-    ],
-    [pagesTranslate],
-  )
-
-  return <OxfmtConfigHome {...props} breadcrumbItems={breadcrumbItems} />
-}
 
 const meta = {
   component: OxfmtConfigHome,
-
-  argTypes: {
-    breadcrumbItems: {
-      control: false,
-      description: "パンくずのルートと現在のページの間の階層(各要素は Breadcrumb の items の要素)",
-    },
-  },
-  args: {
-    breadcrumbItems: [{ href: "/packages/", text: "{breadcrumbItemText}" }],
-  },
-  render: (args) => <Localized {...args} />,
 } satisfies Meta<typeof OxfmtConfigHome>
 
 export default meta

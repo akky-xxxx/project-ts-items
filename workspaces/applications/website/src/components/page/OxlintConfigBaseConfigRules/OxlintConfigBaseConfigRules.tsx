@@ -9,35 +9,26 @@ import { BASE_CONFIG_NAME } from "../../../constants/BASE_CONFIG_NAME/BASE_CONFI
 import { COPY_ICON_ELEMENT } from "../../../constants/COPY_ICON_ELEMENT/COPY_ICON_ELEMENT.tsx"
 import { INDENT_SIZE } from "../../../constants/INDENT_SIZE/INDENT_SIZE.ts"
 import { createBaseConfigRuleDetails } from "../../../utilities/createBaseConfigRuleDetails/createBaseConfigRuleDetails.ts"
-import { Breadcrumb } from "../../ui/Breadcrumb/Breadcrumb.tsx"
 import { CodeBlock } from "../../ui/CodeBlock/CodeBlock.tsx"
 import { Heading1Wrapper, Section } from "../../ui/docsElements/docsElements.tsx"
 import { Heading } from "../../ui/Heading/Heading.tsx"
 import { RuleDetail } from "../../ui/RuleDetail/RuleDetail.tsx"
 
-import type { ComponentProps, FC } from "react"
+import type { FC } from "react"
 
 import styles from "./oxlintConfigBaseConfigRules.module.css"
 
 const OVERALL = JSON.stringify(baseConfig, null, INDENT_SIZE)
 const baseConfigRuleDetails = createBaseConfigRuleDetails()
 
-type Props = {
-  breadcrumbItems: NonNullable<ComponentProps<typeof Breadcrumb>["items"]>
-}
-
-export const OxlintConfigBaseConfigRules: FC<Props> = (props) => {
-  const { breadcrumbItems } = props
+export const OxlintConfigBaseConfigRules: FC = () => {
   const pagesTranslate = useTranslations("pages")
-  const pageTitleText = BASE_CONFIG_NAME
 
   return (
     <Fragment>
-      <Breadcrumb currentPageText={pageTitleText} items={breadcrumbItems} />
-
       <Heading1Wrapper>
         <Heading headingTag="h1" id="base-config">
-          {pageTitleText}
+          {BASE_CONFIG_NAME}
         </Heading>
       </Heading1Wrapper>
 

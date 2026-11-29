@@ -53,18 +53,7 @@ const Page = async (): Promise<ReactNode> => {
 
   return (
     <DocsPageLayout tocElement={<Toc items={items} />}>
-      <ReactTypesQuickstart
-        breadcrumbItems={[
-          {
-            href: "/packages/",
-            text: pagesTranslate("packages.pageTitle"),
-          },
-          {
-            href: `/packages/${PACKAGE_MASTER["react-types"].name}/`,
-            text: PACKAGE_MASTER["react-types"].name,
-          },
-        ]}
-      />
+      <ReactTypesQuickstart />
     </DocsPageLayout>
   )
 }

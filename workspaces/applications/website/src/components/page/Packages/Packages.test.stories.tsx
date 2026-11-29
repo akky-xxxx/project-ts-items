@@ -35,24 +35,3 @@ export const TestForListItems: Story = {
     await expect(listItemElements).toHaveLength(3)
   },
 }
-
-export const TestForBreadcrumbLabel: Story = {
-  ...En,
-  play: async (context) => {
-    const { canvasElement } = context
-    const canvas = within(canvasElement)
-    const navigationElement = canvas.getByRole("navigation", { name: "Breadcrumbs" })
-    await expect(navigationElement).toBeInTheDocument()
-  },
-}
-
-export const TestForBreadcrumbCurrentPage: Story = {
-  ...En,
-  play: async (context) => {
-    const { canvasElement } = context
-    const canvas = within(canvasElement)
-    const navigationElement = canvas.getByRole("navigation", { name: "Breadcrumbs" })
-    const currentPageElement = within(navigationElement).getByText("Packages")
-    await expect(currentPageElement).toHaveAttribute("aria-current", "page")
-  },
-}
