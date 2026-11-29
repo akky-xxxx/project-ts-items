@@ -45,6 +45,10 @@ const Layout = async (props: Props): Promise<ReactNode> => {
                   href: `/packages/${PACKAGE_MASTER["oxlint-config"].name}/quickstart/`,
                   text: pagesTranslate("oxlintConfigQuickstart.pageTitle"),
                 },
+                {
+                  href: `/packages/${PACKAGE_MASTER["oxlint-config"].name}/base-config-rules/`,
+                  text: "Base config",
+                },
               ]}
             />
           }
