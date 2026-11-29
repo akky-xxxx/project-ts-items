@@ -5,9 +5,13 @@ export const OXLINT_CONFIG_BASE_CONFIG_RULES = {
     en: "Origins of {category}",
     ja: "{category} 由来のルール",
   },
-  pageTitle: {
+  overall: {
     en: "Overall base config",
     ja: "基本構成全体",
+  },
+  pageDescription: {
+    en: "Configuration for Typescript projects.",
+    ja: "Typescript プロジェクト向けの設定です。",
   },
   rules: {
     en: "Configuration of each rules",

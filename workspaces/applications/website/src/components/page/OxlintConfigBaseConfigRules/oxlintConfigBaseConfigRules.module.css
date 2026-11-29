@@ -1,3 +1,13 @@
+.expandableContentWrapper {
+  @media (--large) {
+    margin-top: 24px;
+  }
+
+  @media (--medium) or (--small) {
+    margin-top: 12px;
+  }
+}
+
 .ul {
   display: grid;
   list-style: none;
