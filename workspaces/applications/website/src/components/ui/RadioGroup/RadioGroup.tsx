@@ -1,21 +1,21 @@
 import { Radio } from "../Radio/Radio.tsx"
 
-import type { ChangeEventHandler, FC } from "react"
+import type { ChangeEventHandler, ReactNode } from "react"
 
 import styles from "./radioGroup.module.css"
 
-type Item = {
+type Item<Value extends string> = {
   labelText: string
-  value: string
+  value: Value
 }
-type Props = {
-  items: Item[]
-  handleChange: (value: string) => ChangeEventHandler
+type Props<Value extends string> = {
+  items: Item<Value>[]
+  handleChange: (value: Value) => ChangeEventHandler
   legendText: string
-  selectedValue: string
+  selectedValue: Value
 }
 
-export const RadioGroup: FC<Props> = (props) => {
+export const RadioGroup = <Value extends string>(props: Props<Value>): ReactNode => {
   const { handleChange, items, legendText, selectedValue } = props
 
   return (

@@ -1,5 +1,6 @@
 import { startTransition, useState } from "react"
 
+import type { Base } from "../../types/Base/Base.ts"
 import type { FormValues } from "../../types/FormValues/FormValues.ts"
 import type { SwitchName } from "../../types/SwitchName/SwitchName.ts"
 
@@ -10,8 +11,8 @@ const INITIAL_ENABLED_SWITCHES: FormValues["enabledSwitches"] = {
 }
 
 export const useFormStates = () => {
-  const [selectedBase, setSelectedBase] = useState("ts")
-  const handleChangeBase = (nextBase: string) => () => {
+  const [selectedBase, setSelectedBase] = useState<Base>("ts")
+  const handleChangeBase = (nextBase: Base) => () => {
     startTransition(() => {
       setSelectedBase(nextBase)
     })
