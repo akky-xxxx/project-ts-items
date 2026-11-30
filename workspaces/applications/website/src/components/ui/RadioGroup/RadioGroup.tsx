@@ -12,11 +12,12 @@ type Props<Value extends string> = {
   items: Item<Value>[]
   handleChange: (value: Value) => ChangeEventHandler
   legendText: string
+  name: string
   selectedValue: Value
 }
 
 export const RadioGroup = <Value extends string>(props: Props<Value>): ReactNode => {
-  const { handleChange, items, legendText, selectedValue } = props
+  const { handleChange, items, legendText, name, selectedValue } = props
 
   return (
     <fieldset className={styles.fieldset}>
@@ -31,7 +32,7 @@ export const RadioGroup = <Value extends string>(props: Props<Value>): ReactNode
               <Radio
                 checked={value === selectedValue}
                 labelText={labelText}
-                name="base"
+                name={name}
                 onChange={handleChange(value)}
                 value={value}
               />

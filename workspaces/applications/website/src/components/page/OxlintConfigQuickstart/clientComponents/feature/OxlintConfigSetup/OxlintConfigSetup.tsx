@@ -1,5 +1,7 @@
 "use client"
 
+import { useId } from "react"
+
 import { CodeArea } from "../../../../../../clientComponents/feature/CodeArea/CodeArea.tsx"
 import { COPY_ICON_ELEMENT } from "../../../../../../constants/COPY_ICON_ELEMENT/COPY_ICON_ELEMENT.tsx"
 import { RadioGroup } from "../../../../../ui/RadioGroup/RadioGroup.tsx"
@@ -28,6 +30,7 @@ export const OxlintConfigSetup: FC<Props> = (props) => {
   const { codeBlockMap } = props
   const { handleChangeBase, selectConfiguration, selectedBase, sourceKey, switchItems } =
     useOxlintConfigSetup()
+  const radioGroupName = useId()
   const { code, codeBlock } = codeBlockMap[sourceKey]
   const radioGroupItems = BASES.map(
     (base) =>
@@ -43,6 +46,7 @@ export const OxlintConfigSetup: FC<Props> = (props) => {
         items={radioGroupItems}
         handleChange={handleChangeBase}
         legendText={selectConfiguration}
+        name={radioGroupName}
         selectedValue={selectedBase}
       />
 

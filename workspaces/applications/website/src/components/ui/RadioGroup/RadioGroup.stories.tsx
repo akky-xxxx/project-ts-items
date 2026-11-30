@@ -30,6 +30,7 @@ const meta = {
     handleChange: { description: "選択時のハンドラを返す関数(選択された項目の value を受け取る)" },
     items: { description: "選択肢の一覧" },
     legendText: { description: "グループの見出し(legend)" },
+    name: { description: "各 radio の input の name 属性" },
     selectedValue: { description: "選択中の項目の value" },
   },
   args: {
@@ -45,6 +46,7 @@ const meta = {
       },
     ],
     legendText: "{legendText}",
+    name: "radioGroup",
     selectedValue: "2",
   },
   /** Controls パネルで selectedValue を変えたときに Renderer の state を作り直すため、key に selectedValue を渡す */

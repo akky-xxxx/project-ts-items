@@ -25,8 +25,10 @@ export const TestForInitialState: Story = {
 
     await expect(groupCanvas.getAllByRole("radio")).toHaveLength(2)
     await expect(item1).not.toBeChecked()
+    await expect(item1).toHaveAttribute("name", "radioGroup")
     await expect(item1).toHaveAttribute("value", "1")
     await expect(item2).toBeChecked()
+    await expect(item2).toHaveAttribute("name", "radioGroup")
     await expect(item2).toHaveAttribute("value", "2")
   },
 }
