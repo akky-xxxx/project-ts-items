@@ -16,8 +16,8 @@
   margin-block: 16px 0;
   padding-left: 0;
 
-  /* 横に並べると最小幅(320px)で各項目が潰れるため、縦に並べる */
-  @media (--small) {
+  /* 横に並べると狭い幅で各項目が潰れるため、medium 以下では縦に並べる */
+  @media (--medium) or (--small) {
     flex-direction: column;
     row-gap: 12px;
   }

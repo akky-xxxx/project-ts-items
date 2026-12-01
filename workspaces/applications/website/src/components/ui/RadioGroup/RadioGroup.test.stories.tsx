@@ -1,6 +1,8 @@
 import { expect, within } from "storybook/test"
 
 import { getUserEventForStorybook } from "../../../tests/getUserEventForStorybook/getUserEventForStorybook.ts"
+import { LARGE_VIEWPORT_FOR_STORYBOOK } from "../../../tests/LARGE_VIEWPORT_FOR_STORYBOOK/LARGE_VIEWPORT_FOR_STORYBOOK.ts"
+import { MEDIUM_VIEWPORT_FOR_STORYBOOK } from "../../../tests/MEDIUM_VIEWPORT_FOR_STORYBOOK/MEDIUM_VIEWPORT_FOR_STORYBOOK.ts"
 import { SMALL_VIEWPORT_FOR_STORYBOOK } from "../../../tests/SMALL_VIEWPORT_FOR_STORYBOOK/SMALL_VIEWPORT_FOR_STORYBOOK.ts"
 import meta, { Default, ThreeItems, Unselected } from "./RadioGroup.stories.tsx"
 
@@ -95,5 +97,39 @@ export const TestForStackedOnSmall: Story = {
     // 縦に並んでいれば、左端はすべて揃い、上端はすべて異なる
     await expect(new Set(rects.map((rect) => rect.left)).size).toBe(1)
     await expect(new Set(rects.map((rect) => rect.top)).size).toBe(3)
+  },
+}
+
+/**
+ * medium でも、項目を縦に並べることを検証する
+ */
+export const TestForStackedOnMedium: Story = {
+  ...ThreeItems,
+  ...MEDIUM_VIEWPORT_FOR_STORYBOOK,
+  play: async (context) => {
+    const { canvasElement } = context
+    const rects = within(canvasElement)
+      .getAllByRole("listitem")
+      .map((element) => element.getBoundingClientRect())
+    // 縦に並んでいれば、左端はすべて揃い、上端はすべて異なる
+    await expect(new Set(rects.map((rect) => rect.left)).size).toBe(1)
+    await expect(new Set(rects.map((rect) => rect.top)).size).toBe(3)
+  },
+}
+
+/**
+ * large では、項目を横に並べることを検証する
+ */
+export const TestForRowOnLarge: Story = {
+  ...ThreeItems,
+  ...LARGE_VIEWPORT_FOR_STORYBOOK,
+  play: async (context) => {
+    const { canvasElement } = context
+    const rects = within(canvasElement)
+      .getAllByRole("listitem")
+      .map((element) => element.getBoundingClientRect())
+    // 横に並んでいれば、上端はすべて揃い、左端はすべて異なる
+    await expect(new Set(rects.map((rect) => rect.top)).size).toBe(1)
+    await expect(new Set(rects.map((rect) => rect.left)).size).toBe(3)
   },
 }
