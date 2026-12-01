@@ -93,6 +93,7 @@ strong {
   border: 0;
   clip-path: inset(50%);
   height: 1px;
+  /* stylelint-disable-next-line declaration-property-unit-disallowed-list -- 1px の要素の位置を合わせる値のため、文字サイズに合わせない */
   margin: -1px;
   overflow: hidden;
   padding: 0;
