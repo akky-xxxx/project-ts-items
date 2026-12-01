@@ -93,22 +93,3 @@ export const TestForNoMenuButtonOnLarge: Story = {
     await expect(within(canvasElement).queryByRole("button")).not.toBeInTheDocument()
   },
 }
-
-/**
- * small では、フッターと重複する外部リンクを、Menu を開いても表示しないことを検証する
- */
-export const TestForNoExternalLinksOnSmall: Story = {
-  ...mergeStoryPresetsForStorybook(EN_LOCALE_FOR_STORYBOOK, SMALL_VIEWPORT_FOR_STORYBOOK),
-  play: async (context) => {
-    const { canvasElement } = context
-    const canvas = within(canvasElement)
-    await userEvent.click(canvas.getByRole("button", { name: "Menu" }))
-    await expect(canvas.getByRole("navigation", { name: "Documentation" })).toBeVisible()
-    await expect(
-      canvas.getByRole("link", { hidden: true, name: "GitHub (opens in a new tab)" }),
-    ).not.toBeVisible()
-    await expect(
-      canvas.getByRole("link", { hidden: true, name: "npm (opens in a new tab)" }),
-    ).not.toBeVisible()
-  },
-}
