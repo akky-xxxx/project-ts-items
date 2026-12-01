@@ -34,11 +34,11 @@
   @media (--large) or (--medium) {
     border-right: 1px solid var(--color-border);
     overflow-y: auto;
-    padding-block: 24px;
+    padding-block: 2.4rem;
   }
 
   @media (--small) {
     border-bottom: 1px solid var(--color-border);
-    padding-inline: 16px;
+    padding-inline: 1.6rem;
   }
 }

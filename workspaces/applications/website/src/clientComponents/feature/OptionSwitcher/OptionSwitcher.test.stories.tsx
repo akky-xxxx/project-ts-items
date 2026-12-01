@@ -2,6 +2,7 @@ import { expect, userEvent, waitFor, within } from "storybook/test"
 
 import { fixLightThemeForStorybook } from "../../../tests/fixLightThemeForStorybook/fixLightThemeForStorybook.ts"
 import { getUserEventForStorybook } from "../../../tests/getUserEventForStorybook/getUserEventForStorybook.ts"
+import { MEDIUM_VIEWPORT_FOR_STORYBOOK } from "../../../tests/MEDIUM_VIEWPORT_FOR_STORYBOOK/MEDIUM_VIEWPORT_FOR_STORYBOOK.ts"
 import { SMALL_VIEWPORT_FOR_STORYBOOK } from "../../../tests/SMALL_VIEWPORT_FOR_STORYBOOK/SMALL_VIEWPORT_FOR_STORYBOOK.ts"
 import meta, { Sp } from "./OptionSwitcher.stories.tsx"
 
@@ -177,5 +178,38 @@ export const TestForStackedOnSmall: Story = {
       leftCount: 1,
       topCount: 5,
     })
+  },
+}
+
+/** ルートの文字サイズを既定(10px)の2倍の 20px にし、story の終了後に元に戻す */
+const doubleRootFontSize = () => {
+  const { style } = document.documentElement
+  const previousFontSize = style.fontSize
+  style.fontSize = "20px"
+
+  return () => {
+    style.fontSize = previousFontSize
+  }
+}
+
+/** 選択中の項目(item3)のチェックアイコン */
+const getCheckedIconElement = (canvasElement: HTMLElement) => {
+  const iconElement = getLabelElement(canvasElement, "item3").querySelector("svg")
+  if (iconElement === null) {
+    throw new TypeError("checked icon not found")
+  }
+
+  return iconElement
+}
+
+/** medium では、チェックアイコンと、アイコンを置く枠の幅が文字サイズに合わせて大きくなる */
+export const TestForCheckedIconSizeOnMedium: Story = {
+  ...MEDIUM_VIEWPORT_FOR_STORYBOOK,
+  beforeEach: doubleRootFontSize,
+  play: async (context) => {
+    const iconElement = getCheckedIconElement(context.canvasElement)
+    const { height, width } = iconElement.getBoundingClientRect()
+    await expect({ height, width }).toStrictEqual({ height: 16, width: 22 })
+    await expect(iconElement.parentElement?.getBoundingClientRect().width).toBe(22)
   },
 }

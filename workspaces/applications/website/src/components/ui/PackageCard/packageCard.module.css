@@ -2,7 +2,7 @@
   border: 1px solid var(--color-border);
   border-radius: 8px;
   line-height: 1.9;
-  padding: 26px;
+  padding: 2.6rem;
   position: relative;
   transition: background-color var(--duration-transition);
 
@@ -35,19 +35,19 @@
 
   @media (--large) or (--medium) {
     align-items: center;
-    column-gap: 16px;
+    column-gap: 1.6rem;
   }
 
   @media (--small) {
     flex-direction: column;
-    row-gap: 8px;
+    row-gap: 0.8rem;
   }
 }
 
 .link {
   align-items: center;
   color: inherit;
-  column-gap: 12px;
+  column-gap: 1.2rem;
   display: flex;
   text-decoration: none;
 
@@ -82,16 +82,16 @@
 .body {
   display: flex;
   justify-content: space-between;
-  margin-top: 24px;
+  margin-top: 2.4rem;
 
   @media (--large) or (--medium) {
     align-items: flex-end;
-    column-gap: 24px;
+    column-gap: 2.4rem;
   }
 
   @media (--small) {
     flex-direction: column;
-    row-gap: 12px;
+    row-gap: 1.2rem;
   }
 }
 

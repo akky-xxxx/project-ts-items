@@ -10,16 +10,16 @@
 }
 
 .ul {
-  column-gap: 24px;
+  column-gap: 2.4rem;
   display: flex;
   list-style: none;
-  margin-block: 16px 0;
+  margin-block: 1.6rem 0;
   padding-left: 0;
 
   /* 横に並べると狭い幅で各項目が潰れるため、medium 以下では縦に並べる */
   @media (--medium) or (--small) {
     flex-direction: column;
-    row-gap: 12px;
+    row-gap: 1.2rem;
   }
 }
 
@@ -29,7 +29,7 @@
   & label {
     border: 1px solid var(--color-border);
     border-radius: 4px;
-    padding: 8px 12px;
+    padding: 0.8rem 1.2rem;
     transition: background-color var(--duration-transition);
     width: 100%;
 

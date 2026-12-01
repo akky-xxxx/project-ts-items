@@ -1,5 +1,5 @@
 .root {
-  border-left: 0.2rem solid var(--color-border);
+  border-left: 2px solid var(--color-border);
   color: var(--color-text);
   padding-block: 0.4rem;
   padding-left: 1rem;

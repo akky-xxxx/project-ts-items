@@ -64,7 +64,7 @@
     }
 
     &:not(:disabled):checked:hover {
-      box-shadow: 0 0 0 0.6rem var(--color-background-accent);
+      box-shadow: 0 0 0 6px var(--color-background-accent);
     }
   }
 }

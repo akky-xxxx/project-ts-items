@@ -3,7 +3,7 @@
 
   @media (--medium) or (--large) {
     padding-bottom: 2.8rem;
-    row-gap: 28px;
+    row-gap: 2.8rem;
   }
 
   @media (--small) {
@@ -14,13 +14,13 @@
 
 .packagesSelectorWrapper {
   display: grid;
-  padding-inline: 12px;
+  padding-inline: 1.2rem;
 }
 
 .version {
   display: flex;
   justify-content: space-between;
-  padding-inline: 12px;
+  padding-inline: 1.2rem;
 }
 
 .hr {
@@ -34,9 +34,7 @@
 .ul {
   display: grid;
   list-style: none;
-
-  /* root の row-gap と合わせて、リンク一覧の上だけ 56px 空ける */
   margin-block: 0;
-  padding-inline: 12px;
-  row-gap: 14px;
+  padding-inline: 1.2rem;
+  row-gap: 1.4rem;
 }
