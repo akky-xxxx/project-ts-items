@@ -10,6 +10,11 @@
   list-style: none;
   margin-block: 0;
   padding-left: 0;
+
+  /* 最小幅(320px)でタブが収まらない場合は、ページではなくタブの列を横スクロールさせる */
+  @media (--small) {
+    overflow-x: auto;
+  }
 }
 
 .button {
@@ -23,6 +28,10 @@
   transition:
     color var(--duration-transition),
     border-bottom-color var(--duration-transition);
+
+  @media (--small) {
+    white-space: nowrap;
+  }
 }
 
 .activeButton {
