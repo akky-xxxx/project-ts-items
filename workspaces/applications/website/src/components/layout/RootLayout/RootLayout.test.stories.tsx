@@ -2,6 +2,8 @@ import { expect, within } from "storybook/test"
 
 import { EN_LOCALE_FOR_STORYBOOK } from "../../../tests/EN_LOCALE_FOR_STORYBOOK/EN_LOCALE_FOR_STORYBOOK.ts"
 import { JA_LOCALE_FOR_STORYBOOK } from "../../../tests/JA_LOCALE_FOR_STORYBOOK/JA_LOCALE_FOR_STORYBOOK.ts"
+import { mergeStoryPresetsForStorybook } from "../../../tests/mergeStoryPresetsForStorybook/mergeStoryPresetsForStorybook.ts"
+import { SMALL_VIEWPORT_FOR_STORYBOOK } from "../../../tests/SMALL_VIEWPORT_FOR_STORYBOOK/SMALL_VIEWPORT_FOR_STORYBOOK.ts"
 import meta from "./RootLayout.stories.tsx"
 
 import type { Meta, StoryObj } from "@storybook/nextjs-vite"
@@ -56,5 +58,24 @@ export const TestForJaFooterLinks: Story = {
       footer.getByRole("link", { name: "GitHub (新しいタブで開く)" }),
     ).toBeInTheDocument()
     await expect(footer.getByRole("link", { name: "npm (新しいタブで開く)" })).toBeInTheDocument()
+  },
+}
+
+/**
+ * small では、コンテンツの左右の余白(--contents-max-width)を 16px にすることを検証する
+ */
+export const TestForContentsSideSpaceOnSmall: Story = {
+  ...mergeStoryPresetsForStorybook(EN_LOCALE_FOR_STORYBOOK, SMALL_VIEWPORT_FOR_STORYBOOK),
+  play: async (context) => {
+    const { canvasElement } = context
+    const footerElement = within(canvasElement).getByRole("contentinfo")
+    const footerInnerElement = footerElement.firstElementChild
+    if (footerInnerElement === null) {
+      throw new Error("footer の内側の要素が見つからない")
+    }
+    const footerRect = footerElement.getBoundingClientRect()
+    const footerInnerRect = footerInnerElement.getBoundingClientRect()
+    await expect(footerInnerRect.left - footerRect.left).toBe(16)
+    await expect(footerRect.right - footerInnerRect.right).toBe(16)
   },
 }

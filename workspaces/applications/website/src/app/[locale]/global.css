@@ -27,6 +27,11 @@
 
   color-scheme: light dark;
   font-size: 62.5%;
+
+  /* 最小幅(320px)でも本文の幅を確保するため、small の左右の余白は 16px にする */
+  @media (--small) {
+    --contents-max-width: min(100% - 32px, var(--contents-width));
+  }
 }
 
 :root[data-theme="system"] {
