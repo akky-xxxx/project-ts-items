@@ -1,4 +1,4 @@
-import { expect, within } from "storybook/test"
+import { expect, userEvent, within } from "storybook/test"
 
 import { EN_LOCALE_FOR_STORYBOOK } from "../../../tests/EN_LOCALE_FOR_STORYBOOK/EN_LOCALE_FOR_STORYBOOK.ts"
 import { LARGE_VIEWPORT_FOR_STORYBOOK } from "../../../tests/LARGE_VIEWPORT_FOR_STORYBOOK/LARGE_VIEWPORT_FOR_STORYBOOK.ts"
@@ -64,5 +64,25 @@ export const TestForMainSidePaddingOnSmall: Story = {
   ...mergeStoryPresetsForStorybook(EN_LOCALE_FOR_STORYBOOK, SMALL_VIEWPORT_FOR_STORYBOOK),
   play: async (context) => {
     await expectMainSidePadding(context.canvasElement, "16px")
+  },
+}
+
+/**
+ * medium 以下では目次を本文の上に表示するため、フォーカスは目次から本文へ進むことを検証する
+ */
+export const TestForTocBeforeMainInFocusOrder: Story = {
+  args: {
+    tocElement: (
+      <nav aria-label="{tocLabelText}">
+        <a href="#dummy-anchor">tocLink</a>
+      </nav>
+    ),
+  },
+  play: async (context) => {
+    const { canvasElement } = context
+    const canvas = within(canvasElement)
+    canvas.getByRole("link", { name: "tocLink" }).focus()
+    await userEvent.tab()
+    await expect(canvas.getByRole("main")).toHaveFocus()
   },
 }
