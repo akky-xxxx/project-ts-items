@@ -21,7 +21,7 @@
   list-style: none;
 
   @media (--medium) or (--large) {
-    margin-block: 4px 0;
+    margin-block: 0.4rem 0;
     padding-left: 0;
   }
 
@@ -47,9 +47,9 @@
 .label {
   @media (--medium) or (--large) {
     align-items: center;
-    column-gap: 12px;
+    column-gap: 1.2rem;
     display: flex;
-    padding: 12px;
+    padding: 1.2rem;
     transition: background-color var(--duration-transition);
     white-space: nowrap;
 
@@ -118,6 +118,11 @@
 .checkedIconWrapper {
   @media (--medium) or (--large) {
     margin-left: auto;
-    width: 11px;
+    width: 1.1rem;
+
+    & svg {
+      height: 0.8rem;
+      width: 1.1rem;
+    }
   }
 }

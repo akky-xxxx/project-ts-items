@@ -1,6 +1,6 @@
 .heading1WrapperWithIcon {
   align-items: center;
-  column-gap: 12px;
+  column-gap: 1.2rem;
   display: flex;
 
   @media (--medium) or (--small) {
@@ -18,5 +18,5 @@
 }
 
 .section {
-  margin-top: 30px;
+  margin-top: 3rem;
 }

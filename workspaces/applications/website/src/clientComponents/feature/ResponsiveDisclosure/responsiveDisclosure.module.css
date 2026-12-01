@@ -7,7 +7,7 @@
   display: none;
   font: inherit;
   justify-content: space-between;
-  padding: 12px 0;
+  padding: 1.2rem 0;
   width: 100%;
 
   &::after {

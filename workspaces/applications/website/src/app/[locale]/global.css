@@ -18,7 +18,7 @@
   --color-text: light-dark(#687371, #9baaa3);
   --color-text-accent: light-dark(#287664, #8bc7ab);
   --color-text-hover: light-dark(#195a49, #b1deca);
-  --contents-max-width: min(100% - 64px, var(--contents-width));
+  --contents-max-width: min(100% - 6.4rem, var(--contents-width));
   --contents-width: 1200px;
   --duration-transition: 100ms;
   --font-mono: var(--font-jetbrains-mono), var(--font-noto-sans-jp), monospace;
@@ -28,9 +28,9 @@
   color-scheme: light dark;
   font-size: 62.5%;
 
-  /* 最小幅(320px)でも本文の幅を確保するため、small の左右の余白は 16px にする */
+  /* 最小幅(320px)でも本文の幅を確保するため、small の左右の余白は 1.6rem にする */
   @media (--small) {
-    --contents-max-width: min(100% - 32px, var(--contents-width));
+    --contents-max-width: min(100% - 3.2rem, var(--contents-width));
   }
 }
 

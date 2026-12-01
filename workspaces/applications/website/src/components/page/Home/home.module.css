@@ -2,8 +2,8 @@
   display: grid;
   margin-inline: auto;
   max-width: var(--contents-max-width);
-  padding-block: 36px;
-  row-gap: 36px;
+  padding-block: 3.6rem;
+  row-gap: 3.6rem;
 }
 
 .p {
@@ -12,5 +12,5 @@
 
 .section {
   display: grid;
-  row-gap: 20px;
+  row-gap: 2rem;
 }

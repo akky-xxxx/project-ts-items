@@ -1,13 +1,13 @@
 .root {
   margin-inline: auto;
   max-width: var(--contents-max-width);
-  padding-block: 36px;
+  padding-block: 3.6rem;
 }
 
 .description {
-  margin-block: 16px 0;
+  margin-block: 1.6rem 0;
 }
 
 .packageCardListWrapper {
-  margin-top: 30px;
+  margin-top: 3rem;
 }
