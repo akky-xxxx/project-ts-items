@@ -24,6 +24,7 @@ export const PackageSwitcher: FC = () => {
       <Popover id={PACKAGE_POPOVER_TARGET_ID}>
         <OptionSwitcher
           handleChange={handleSelectPackage}
+          isStackedOnSmall
           items={PACKAGE_ITEMS}
           legendText={translate("packageSelectorLegend")}
           selectedValue={currentPackageName}

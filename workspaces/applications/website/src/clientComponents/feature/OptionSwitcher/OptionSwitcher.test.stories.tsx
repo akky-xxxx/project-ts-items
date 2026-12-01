@@ -2,6 +2,7 @@ import { expect, userEvent, waitFor, within } from "storybook/test"
 
 import { fixLightThemeForStorybook } from "../../../tests/fixLightThemeForStorybook/fixLightThemeForStorybook.ts"
 import { getUserEventForStorybook } from "../../../tests/getUserEventForStorybook/getUserEventForStorybook.ts"
+import { SMALL_VIEWPORT_FOR_STORYBOOK } from "../../../tests/SMALL_VIEWPORT_FOR_STORYBOOK/SMALL_VIEWPORT_FOR_STORYBOOK.ts"
 import meta, { Sp } from "./OptionSwitcher.stories.tsx"
 
 import type { Meta, StoryObj } from "@storybook/nextjs-vite"
@@ -138,6 +139,43 @@ export const TestForSpCheckedItemStyle: Story = {
     })
     await expect(getLabelElement(canvasElement, "item1")).toHaveStyle({
       backgroundColor: "rgba(0, 0, 0, 0)",
+    })
+  },
+}
+
+/** 各項目の位置から、左端と上端の種類数を返す */
+const getItemPositionCounts = (canvasElement: HTMLElement) => {
+  const rects = within(canvasElement)
+    .getAllByRole("listitem")
+    .map((element) => element.getBoundingClientRect())
+
+  return {
+    leftCount: new Set(rects.map((rect) => rect.left)).size,
+    topCount: new Set(rects.map((rect) => rect.top)).size,
+  }
+}
+
+/** small では、既定で項目を横に並べる */
+export const TestForRowOnSmall: Story = {
+  ...SMALL_VIEWPORT_FOR_STORYBOOK,
+  play: async (context) => {
+    // 横に並んでいれば、上端はすべて揃い、左端はすべて異なる
+    await expect(getItemPositionCounts(context.canvasElement)).toStrictEqual({
+      leftCount: 5,
+      topCount: 1,
+    })
+  },
+}
+
+/** small で isStackedOnSmall を指定すると、項目を縦に並べる */
+export const TestForStackedOnSmall: Story = {
+  ...SMALL_VIEWPORT_FOR_STORYBOOK,
+  args: { isStackedOnSmall: true },
+  play: async (context) => {
+    // 縦に並んでいれば、左端はすべて揃い、上端はすべて異なる
+    await expect(getItemPositionCounts(context.canvasElement)).toStrictEqual({
+      leftCount: 1,
+      topCount: 5,
     })
   },
 }

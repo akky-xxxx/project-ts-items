@@ -1,5 +1,7 @@
 import { DummyForStorybook } from "../../../tests/DummyForStorybook/DummyForStorybook.tsx"
 import { LongContents } from "../../../tests/LongContents/LongContents.tsx"
+import { MEDIUM_VIEWPORT_FOR_STORYBOOK } from "../../../tests/MEDIUM_VIEWPORT_FOR_STORYBOOK/MEDIUM_VIEWPORT_FOR_STORYBOOK.ts"
+import { SMALL_VIEWPORT_FOR_STORYBOOK } from "../../../tests/SMALL_VIEWPORT_FOR_STORYBOOK/SMALL_VIEWPORT_FOR_STORYBOOK.ts"
 import { HeaderInner } from "../../ui/HeaderInner/HeaderInner.tsx"
 import { RootLayout } from "../RootLayout/RootLayout.tsx"
 import { DocsLayout } from "./DocsLayout.tsx"
@@ -55,3 +57,5 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 export const Default: Story = {}
+export const Medium: Story = { ...MEDIUM_VIEWPORT_FOR_STORYBOOK }
+export const Small: Story = { ...SMALL_VIEWPORT_FOR_STORYBOOK }

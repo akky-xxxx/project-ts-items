@@ -2,6 +2,10 @@ import { expect, within } from "storybook/test"
 
 import { EN_LOCALE_FOR_STORYBOOK } from "../../../tests/EN_LOCALE_FOR_STORYBOOK/EN_LOCALE_FOR_STORYBOOK.ts"
 import { LongContents } from "../../../tests/LongContents/LongContents.tsx"
+import { MEDIUM_VIEWPORT_FOR_STORYBOOK } from "../../../tests/MEDIUM_VIEWPORT_FOR_STORYBOOK/MEDIUM_VIEWPORT_FOR_STORYBOOK.ts"
+import { mergeStoryPresetsForStorybook } from "../../../tests/mergeStoryPresetsForStorybook/mergeStoryPresetsForStorybook.ts"
+import { SMALL_VIEWPORT_FOR_STORYBOOK } from "../../../tests/SMALL_VIEWPORT_FOR_STORYBOOK/SMALL_VIEWPORT_FOR_STORYBOOK.ts"
+import { DocsPageLayout } from "../DocsPageLayout/DocsPageLayout.tsx"
 import meta from "./DocsLayout.stories.tsx"
 
 import type { Meta, StoryObj } from "@storybook/nextjs-vite"
@@ -116,6 +120,86 @@ export const TestForLongUnbreakableChildren: Story = {
     const mainElement = within(canvasElement).getByRole("main")
     await expect(mainElement.getBoundingClientRect().right).toBeLessThanOrEqual(
       document.documentElement.clientWidth,
+    )
+  },
+}
+
+/**
+ * medium でも、各列がヘッダーとフッターの間に収まり、ページ自体はスクロールしないことを検証する
+ */
+export const TestForColumnsFitOnMedium: Story = {
+  ...mergeStoryPresetsForStorybook(EN_LOCALE_FOR_STORYBOOK, MEDIUM_VIEWPORT_FOR_STORYBOOK),
+  play: async (context) => {
+    await expectColumnsFitBetweenHeaderAndFooter(context.canvasElement)
+  },
+}
+
+/**
+ * small では docsSidebarElement を children の上に並べ、ページ全体をスクロールさせることを検証する
+ */
+export const TestForStackedOnSmall: Story = {
+  ...mergeStoryPresetsForStorybook(EN_LOCALE_FOR_STORYBOOK, SMALL_VIEWPORT_FOR_STORYBOOK),
+  play: async (context) => {
+    const { canvasElement } = context
+    const canvas = within(canvasElement)
+    await expect(
+      getDocsSidebarColumnElement(canvasElement).getBoundingClientRect().bottom,
+    ).toBeLessThanOrEqual(canvas.getByRole("main").getBoundingClientRect().top)
+
+    const { clientHeight, scrollHeight } = document.documentElement
+    await expect(scrollHeight).toBeGreaterThan(clientHeight)
+  },
+}
+
+/**
+ * 実際の目次と本文の配置を検証するため、DocsPageLayout を children に渡す
+ */
+const WITH_DOCS_PAGE_LAYOUT_ARGS = {
+  children: (
+    <DocsPageLayout
+      tocElement={
+        <nav aria-label="{tocLabelText}">
+          <LongContents length={10} text="tocElement" />
+        </nav>
+      }
+    >
+      <LongContents text="children" />
+    </DocsPageLayout>
+  ),
+}
+
+const getTocNavigationElement = (canvasElement: HTMLElement) =>
+  within(canvasElement).getByRole("navigation", { name: "{tocLabelText}" })
+
+/**
+ * medium では目次を本文の真上に置くことを検証する
+ */
+export const TestForTocAboveMainOnMedium: Story = {
+  ...mergeStoryPresetsForStorybook(EN_LOCALE_FOR_STORYBOOK, MEDIUM_VIEWPORT_FOR_STORYBOOK),
+  args: WITH_DOCS_PAGE_LAYOUT_ARGS,
+  play: async (context) => {
+    const { canvasElement } = context
+    const tocRect = getTocNavigationElement(canvasElement).getBoundingClientRect()
+    const mainRect = within(canvasElement).getByRole("main").getBoundingClientRect()
+    await expect(tocRect.bottom).toBeLessThanOrEqual(mainRect.top)
+    await expect(tocRect.left).toBe(mainRect.left)
+  },
+}
+
+/**
+ * small では docsSidebarElement・目次・本文の順に上から並べることを検証する
+ */
+export const TestForStackedTocOnSmall: Story = {
+  ...mergeStoryPresetsForStorybook(EN_LOCALE_FOR_STORYBOOK, SMALL_VIEWPORT_FOR_STORYBOOK),
+  args: WITH_DOCS_PAGE_LAYOUT_ARGS,
+  play: async (context) => {
+    const { canvasElement } = context
+    const tocRect = getTocNavigationElement(canvasElement).getBoundingClientRect()
+    await expect(
+      getDocsSidebarColumnElement(canvasElement).getBoundingClientRect().bottom,
+    ).toBeLessThanOrEqual(tocRect.top)
+    await expect(tocRect.bottom).toBeLessThanOrEqual(
+      within(canvasElement).getByRole("main").getBoundingClientRect().top,
     )
   },
 }

@@ -1,6 +1,8 @@
 import { expect, within } from "storybook/test"
 
 import { getUserEventForStorybook } from "../../../tests/getUserEventForStorybook/getUserEventForStorybook.ts"
+import { MEDIUM_VIEWPORT_FOR_STORYBOOK } from "../../../tests/MEDIUM_VIEWPORT_FOR_STORYBOOK/MEDIUM_VIEWPORT_FOR_STORYBOOK.ts"
+import { SMALL_VIEWPORT_FOR_STORYBOOK } from "../../../tests/SMALL_VIEWPORT_FOR_STORYBOOK/SMALL_VIEWPORT_FOR_STORYBOOK.ts"
 import meta, { DisabledOn, Off, On } from "./Toggle.stories.tsx"
 
 import type { Meta, StoryObj } from "@storybook/nextjs-vite"
@@ -89,5 +91,35 @@ export const TestForDisabled: Story = {
     // Playwright は disabled 要素へのクリックを enabled になるまで待つため、force で actionability チェックを外す
     await userEvent.click(canvas.getByText("Toggle label"), { force: true })
     await expect(args.onChange).not.toHaveBeenCalled()
+  },
+}
+
+/** スイッチと本文の位置を返す */
+const getRects = (canvasElement: HTMLElement) => {
+  const canvas = within(canvasElement)
+
+  return {
+    switchRect: canvas.getByRole("switch", { name: "Toggle label" }).getBoundingClientRect(),
+    textRect: canvas.getByText("Toggle label").getBoundingClientRect(),
+  }
+}
+
+/** small では、本文を上、スイッチを下に置く */
+export const TestForStackedOnSmall: Story = {
+  ...Off,
+  ...SMALL_VIEWPORT_FOR_STORYBOOK,
+  play: async (context) => {
+    const { switchRect, textRect } = getRects(context.canvasElement)
+    await expect(textRect.bottom).toBeLessThanOrEqual(switchRect.top)
+  },
+}
+
+/** medium 以上では、スイッチの右に本文を置く */
+export const TestForRowOnMedium: Story = {
+  ...Off,
+  ...MEDIUM_VIEWPORT_FOR_STORYBOOK,
+  play: async (context) => {
+    const { switchRect, textRect } = getRects(context.canvasElement)
+    await expect(switchRect.right).toBeLessThanOrEqual(textRect.left)
   },
 }

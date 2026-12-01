@@ -1,0 +1,45 @@
+.button {
+  align-items: center;
+  background-color: transparent;
+  border: 0;
+  color: var(--color-heading-text);
+  cursor: pointer;
+  display: none;
+  font: inherit;
+  justify-content: space-between;
+  padding: 12px 0;
+  width: 100%;
+
+  &::after {
+    content: "+";
+  }
+
+  &[aria-expanded="true"]::after {
+    content: "-";
+  }
+}
+
+/* 折りたたむブレイクポイントでだけボタンを出し、閉じている間は内容を隠す */
+.collapsibleOnSmall {
+  @media (--small) {
+    & > .button {
+      display: flex;
+    }
+
+    &:not(.isOpen) > .contents {
+      display: none;
+    }
+  }
+}
+
+.collapsibleOnSmallAndMedium {
+  @media (--small) or (--medium) {
+    & > .button {
+      display: flex;
+    }
+
+    &:not(.isOpen) > .contents {
+      display: none;
+    }
+  }
+}
