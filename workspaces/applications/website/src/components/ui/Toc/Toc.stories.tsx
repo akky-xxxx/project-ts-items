@@ -1,5 +1,8 @@
 import { EN_LOCALE_FOR_STORYBOOK } from "../../../tests/EN_LOCALE_FOR_STORYBOOK/EN_LOCALE_FOR_STORYBOOK.ts"
 import { JA_LOCALE_FOR_STORYBOOK } from "../../../tests/JA_LOCALE_FOR_STORYBOOK/JA_LOCALE_FOR_STORYBOOK.ts"
+import { MEDIUM_VIEWPORT_FOR_STORYBOOK } from "../../../tests/MEDIUM_VIEWPORT_FOR_STORYBOOK/MEDIUM_VIEWPORT_FOR_STORYBOOK.ts"
+import { mergeStoryPresetsForStorybook } from "../../../tests/mergeStoryPresetsForStorybook/mergeStoryPresetsForStorybook.ts"
+import { SMALL_VIEWPORT_FOR_STORYBOOK } from "../../../tests/SMALL_VIEWPORT_FOR_STORYBOOK/SMALL_VIEWPORT_FOR_STORYBOOK.ts"
 import { Toc } from "./Toc.tsx"
 
 import type { Meta, StoryObj } from "@storybook/nextjs-vite"
@@ -32,3 +35,9 @@ type Story = StoryObj<typeof meta>
 
 export const En: Story = { ...EN_LOCALE_FOR_STORYBOOK }
 export const Ja: Story = { ...JA_LOCALE_FOR_STORYBOOK }
+export const Medium: Story = {
+  ...mergeStoryPresetsForStorybook(EN_LOCALE_FOR_STORYBOOK, MEDIUM_VIEWPORT_FOR_STORYBOOK),
+}
+export const Small: Story = {
+  ...mergeStoryPresetsForStorybook(EN_LOCALE_FOR_STORYBOOK, SMALL_VIEWPORT_FOR_STORYBOOK),
+}

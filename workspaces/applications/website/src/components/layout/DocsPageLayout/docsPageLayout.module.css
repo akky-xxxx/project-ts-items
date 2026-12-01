@@ -1,6 +1,19 @@
 .main {
+  grid-area: main;
   overflow-wrap: anywhere;
-  overflow-y: auto;
   padding: 24px 64px 48px;
   scroll-behavior: smooth;
+
+  /* small はページ全体をスクロールさせるため、内部でスクロールさせない */
+  @media (--large) or (--medium) {
+    overflow-y: auto;
+  }
+}
+
+.toc {
+  grid-area: toc;
+
+  @media (--large) {
+    overflow-y: auto;
+  }
 }

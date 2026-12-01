@@ -1,7 +1,9 @@
-import { expect, within } from "storybook/test"
+import { expect, userEvent, within } from "storybook/test"
 
 import { EN_LOCALE_FOR_STORYBOOK } from "../../../tests/EN_LOCALE_FOR_STORYBOOK/EN_LOCALE_FOR_STORYBOOK.ts"
 import { JA_LOCALE_FOR_STORYBOOK } from "../../../tests/JA_LOCALE_FOR_STORYBOOK/JA_LOCALE_FOR_STORYBOOK.ts"
+import { mergeStoryPresetsForStorybook } from "../../../tests/mergeStoryPresetsForStorybook/mergeStoryPresetsForStorybook.ts"
+import { SMALL_VIEWPORT_FOR_STORYBOOK } from "../../../tests/SMALL_VIEWPORT_FOR_STORYBOOK/SMALL_VIEWPORT_FOR_STORYBOOK.ts"
 import meta from "./DocsSidebar.stories.tsx"
 
 import type { Meta, StoryObj } from "@storybook/nextjs-vite"
@@ -55,5 +57,39 @@ export const TestForJaTexts: Story = {
       canvas.getByRole("link", { name: "GitHub (新しいタブで開く)" }),
     ).toBeInTheDocument()
     await expect(canvas.getByRole("link", { name: "npm (新しいタブで開く)" })).toBeInTheDocument()
+  },
+}
+
+/**
+ * small では「Menu」のボタンで開閉し、初期状態では中身を隠すことを検証する
+ */
+export const TestForCollapsibleOnSmall: Story = {
+  ...mergeStoryPresetsForStorybook(EN_LOCALE_FOR_STORYBOOK, SMALL_VIEWPORT_FOR_STORYBOOK),
+  play: async (context) => {
+    const { canvasElement } = context
+    const canvas = within(canvasElement)
+    const buttonElement = canvas.getByRole("button", { name: "Menu" })
+    await expect(
+      canvas.queryByRole("navigation", { name: "Documentation" }),
+    ).not.toBeInTheDocument()
+
+    await userEvent.click(buttonElement)
+    await expect(buttonElement).toHaveAttribute("aria-expanded", "true")
+    await expect(canvas.getByRole("navigation", { name: "Documentation" })).toBeVisible()
+  },
+}
+
+export const TestForJaMenuOnSmall: Story = {
+  ...mergeStoryPresetsForStorybook(JA_LOCALE_FOR_STORYBOOK, SMALL_VIEWPORT_FOR_STORYBOOK),
+  play: async (context) => {
+    const { canvasElement } = context
+    await expect(within(canvasElement).getByRole("button", { name: "メニュー" })).toBeVisible()
+  },
+}
+
+export const TestForNoMenuButtonOnLarge: Story = {
+  play: async (context) => {
+    const { canvasElement } = context
+    await expect(within(canvasElement).queryByRole("button")).not.toBeInTheDocument()
   },
 }

@@ -1,5 +1,6 @@
 import { useTranslations } from "next-intl"
 
+import { ResponsiveDisclosure } from "../../../clientComponents/feature/ResponsiveDisclosure/ResponsiveDisclosure.tsx"
 import { TocList } from "./clientComponents/TocList/TocList.tsx"
 
 import type { ComponentProps, FC } from "react"
@@ -16,9 +17,11 @@ export const Toc: FC<Props> = (props) => {
 
   return (
     <nav aria-label={docsLayoutTranslate("toc")} className={styles.root}>
-      <p className={styles.p}>{docsLayoutTranslate("toc")}</p>
+      <ResponsiveDisclosure collapsibleOn="smallAndMedium" label={docsLayoutTranslate("toc")}>
+        <p className={styles.p}>{docsLayoutTranslate("toc")}</p>
 
-      <TocList items={items} />
+        <TocList items={items} />
+      </ResponsiveDisclosure>
     </nav>
   )
 }
