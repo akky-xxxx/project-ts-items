@@ -56,3 +56,26 @@ export const TestForCollapsibleOnSmall: Story = {
     await expectCollapsible(context.canvasElement)
   },
 }
+
+const MANY_ITEMS_COUNT = 60
+const MAX_HEIGHT_RATIO = 0.4
+
+/**
+ * small で項目の多い目次を開いても、本文を画面外に押し出さないよう高さが抑えられることを検証する
+ */
+export const TestForLimitedHeightOnSmall: Story = {
+  ...mergeStoryPresetsForStorybook(EN_LOCALE_FOR_STORYBOOK, SMALL_VIEWPORT_FOR_STORYBOOK),
+  args: {
+    items: [...Array.from({ length: MANY_ITEMS_COUNT }).keys()].map((index) => ({
+      anchor: `#item-${index}`,
+      text: `item-${index}`,
+    })),
+  },
+  play: async (context) => {
+    const { canvasElement } = context
+    const canvas = within(canvasElement)
+    await userEvent.click(canvas.getByRole("button", { name: "ON THIS PAGE" }))
+    const navHeight = canvas.getByRole("navigation").getBoundingClientRect().height
+    await expect(navHeight).toBeLessThanOrEqual(globalThis.innerHeight * MAX_HEIGHT_RATIO)
+  },
+}

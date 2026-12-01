@@ -8,12 +8,13 @@
   /* 本文の上に折りたたんで表示する */
   @media (--medium) or (--small) {
     border-bottom: 1px solid var(--color-border);
+
+    /* 開いても本文を画面外に押し出さないよう、高さを抑えて内部でスクロールさせる */
+    max-height: 40dvh;
+    overflow-y: auto;
   }
 
   @media (--medium) {
-    /* 開いても本文の領域を潰しすぎないよう、高さを抑えて内部でスクロールさせる */
-    max-height: 40dvh;
-    overflow-y: auto;
     padding-inline: 32px;
   }
 
