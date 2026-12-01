@@ -20,6 +20,11 @@
   border-right: none;
   border-top: none;
   margin: 0;
+
+  /* 外部リンクと合わせて隠す */
+  @media (--small) {
+    display: none;
+  }
 }
 
 .ul {
@@ -30,4 +35,9 @@
   margin-block: 0;
   padding-inline: 12px;
   row-gap: 14px;
+
+  /* 1 列の small ではフッターにも同じリンクがあり、重複して見えるため隠す */
+  @media (--small) {
+    display: none;
+  }
 }
