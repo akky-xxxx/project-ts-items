@@ -1,6 +1,15 @@
 .root {
   display: grid;
-  row-gap: 28px;
+
+  @media (--medium) or (--large) {
+    padding-bottom: 2.8rem;
+    row-gap: 28px;
+  }
+
+  @media (--small) {
+    padding-bottom: 1.4rem;
+    row-gap: 1.4rem;
+  }
 }
 
 .packagesSelectorWrapper {
