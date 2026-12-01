@@ -3,6 +3,7 @@
 import { useId, useState } from "react"
 
 import type { FcWithChildren } from "@ts-items/react-types"
+import type { MouseEvent } from "react"
 
 import styles from "./responsiveDisclosure.module.css"
 
@@ -21,6 +22,7 @@ const COLLAPSIBLE_CLASS_NAMES = {
  * @description
  * collapsibleOn のブレイクポイントでだけ、開閉ボタンを出して children を折りたたむ。
  * それ以外のブレイクポイントではボタンを出さず、children を常に表示する(切り替えは CSS だけで行う)
+ * children 内のリンクを押したら閉じる(ページ内リンクでは pathname が変わらないため、クリックで判定する)
  */
 export const ResponsiveDisclosure: FcWithChildren<Props> = (props) => {
   const { children, collapsibleOn, label } = props
@@ -28,6 +30,14 @@ export const ResponsiveDisclosure: FcWithChildren<Props> = (props) => {
   const [isOpen, setIsOpen] = useState(false)
   const handleToggle = () => {
     setIsOpen((previous) => !previous)
+  }
+  const handleContentsClick = (event: MouseEvent<HTMLDivElement>) => {
+    const { target } = event
+    if (!(target instanceof Element) || !target.closest("a")) {
+      return
+    }
+
+    setIsOpen(false)
   }
   const rootClasses = [COLLAPSIBLE_CLASS_NAMES[collapsibleOn], isOpen && styles.isOpen]
     .filter(Boolean)
@@ -45,7 +55,7 @@ export const ResponsiveDisclosure: FcWithChildren<Props> = (props) => {
         {label}
       </button>
 
-      <div className={styles.contents} id={contentsId}>
+      <div className={styles.contents} id={contentsId} onClick={handleContentsClick}>
         {children}
       </div>
     </div>
