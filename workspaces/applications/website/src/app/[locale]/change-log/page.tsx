@@ -1,45 +1,46 @@
-// TODO: 何ができるか検証してる最中のため静的解析一旦不要
-/* oxlint-disable no-magic-numbers, consistent-return, no-console */
 import { FetchedFeatureEnabled } from "../../../components/feature/FetchedFeatureEnabled/FetchedFeatureEnabled.tsx"
-import { reposListCommits, reposListReleases } from "../../../generated/gitHubRest/gitHubRest.ts"
+import { ChangeLog } from "../../../components/page/ChangeLog/ChangeLog.tsx"
+import { fetchLogData } from "./modules/fetchLogData/fetchLogData.ts"
+import { parseLogType } from "./modules/parseLogType/parseLogType.ts"
+import { parsePackageName } from "./modules/parsePackageName/parsePackageName.ts"
+import { parsePage } from "./modules/parsePage/parsePage.ts"
 
+import type { changeLogQueryKeySchema } from "../../../schemas/changeLogQueryKeySchema/changeLogQueryKeySchema.ts"
 import type { ReactNode } from "react"
+import type * as z from "zod/mini"
 
-const page = async (): Promise<ReactNode> => {
-  const result0 = await reposListReleases(
-    "akky-xxxx",
-    "project-ts-items",
-    {},
-    { next: { revalidate: 3600 } },
-  )
-  const result = await reposListCommits(
-    "akky-xxxx",
-    "project-ts-items",
-    // {},
-    { path: "workspaces/packages/configurations/oxlint-config", sha: "main" },
-    { next: { revalidate: 3600 } },
-  ).then((response) => {
-    if (response.status !== 200) {
-      return
-    }
-    return response.data.filter(
-      (commit) => commit.parents.length <= 1 && commit.commit.message.startsWith("feat"),
-    )
+const DEFAULT_PAGE = 1
+
+type QueryKey = z.output<typeof changeLogQueryKeySchema>
+type Props = {
+  searchParams: Promise<Partial<Record<QueryKey, string>>>
+}
+
+const Page = async (props: Props): Promise<ReactNode> => {
+  const { searchParams } = props
+  const { logType, packageName, page } = await searchParams
+  const parsedLogType = parseLogType(logType)
+  const parsedPackageName = parsePackageName(packageName)
+  const parsedPage = parsePage(page) ?? DEFAULT_PAGE
+  const logData = await fetchLogData({
+    logType: parsedLogType,
+    packageName: parsedPackageName,
+    page: parsedPage,
   })
-  console.log(result0)
 
   return (
     <FetchedFeatureEnabled
       featureName="changeLogPagesFeature"
       newFeatureElement={
-        <ul>
-          {result?.map((commit) => (
-            <li key={commit.sha}>{commit.commit.message.split("\n")[0]}</li>
-          ))}
-        </ul>
+        <ChangeLog
+          logData={logData}
+          logType={parsedLogType}
+          packageName={parsedPackageName}
+          page={parsedPage}
+        />
       }
     />
   )
 }
 
-export default page
+export default Page
