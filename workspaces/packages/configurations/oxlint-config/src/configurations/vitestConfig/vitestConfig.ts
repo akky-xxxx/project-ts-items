@@ -8,6 +8,9 @@ export const vitestConfig = defineConfig({
       files: ["**/*.{spec,test}.{cjs,cts,js,jsx,mjs,mts,ts,tsx}", "**/spec/**"],
       rules: {
         ...withRulePrefix("eslint", {
+          // Describe・it・テスト対象のコールバックが重なり、ネストが深くなりやすいため
+          // oxlint-disable-next-line no-magic-numbers
+          "max-nested-callbacks": ["error", 5],
           // テストは期待値をハードコーディングするため
           "no-magic-numbers": "off",
         }),
@@ -31,6 +34,9 @@ export const vitestConfig = defineConfig({
       },
     ],
     "prefer-importing-vitest-globals": "off",
+    // 真偽値は toBe(true) / toBe(false) で厳密に比較する。prefer-strict-boolean-matchers と矛盾するため
+    "prefer-to-be-falsy": "off",
+    "prefer-to-be-truthy": "off",
     "require-test-timeout": "off",
     "valid-title": ["error", { allowArguments: true }],
   }),

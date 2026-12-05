@@ -9,6 +9,9 @@ const getSeverity = await lintFixtures({
 
 describe("vitestConfig", () => {
   it.each([
+    ["maxNestedCallbacks/invalid.ts", "eslint(max-nested-callbacks)", "error"],
+    ["maxNestedCallbacks/spec/invalid.ts", "eslint(max-nested-callbacks)", "error"],
+    ["maxNestedCallbacks/spec/valid.ts", "eslint(max-nested-callbacks)", "none"],
     ["noHooks/disabled.ts", "vitest(no-hooks)", "none"],
     ["noImportingVitestGlobals/disabled.ts", "vitest(no-importing-vitest-globals)", "none"],
     ["noMagicNumbers/invalid.ts", "eslint(no-magic-numbers)", "warning"],
@@ -39,6 +42,9 @@ describe("vitestConfig", () => {
       "vitest(prefer-importing-vitest-globals)",
       "error",
     ],
+    ["preferStrictBooleanMatchers/invalid.ts", "vitest(prefer-strict-boolean-matchers)", "error"],
+    ["preferToBeFalsy/disabled.ts", "vitest(prefer-to-be-falsy)", "none"],
+    ["preferToBeTruthy/disabled.ts", "vitest(prefer-to-be-truthy)", "none"],
     ["requireTestTimeout/disabled.ts", "vitest(require-test-timeout)", "none"],
     ["validTitle/invalid.ts", "vitest(valid-title)", "error"],
     ["validTitle/valid.ts", "vitest(valid-title)", "none"],
