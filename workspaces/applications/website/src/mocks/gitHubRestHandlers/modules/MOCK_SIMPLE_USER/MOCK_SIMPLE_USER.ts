@@ -2,7 +2,7 @@ import type { GitHubSimpleUser } from "../../../../generated/gitHubRest/gitHubRe
 
 const USER_URL = "https://api.github.com/users/user-mock"
 
-/** モックの commit・release の作成者 */
+/** モックの commit の作成者 */
 export const MOCK_SIMPLE_USER = {
   avatar_url: "https://avatars.githubusercontent.com/u/1",
   events_url: `${USER_URL}/events{/privacy}`,
