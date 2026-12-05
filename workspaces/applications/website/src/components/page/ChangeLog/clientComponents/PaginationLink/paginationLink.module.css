@@ -1,0 +1,26 @@
+.buttonLike {
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  display: inline-grid;
+  place-content: center;
+
+  &.isEnabled {
+    &:not(:hover, :focus-visible) {
+      background-color: var(--color-background);
+    }
+
+    &:hover {
+      background-color: var(--color-background-hover);
+    }
+  }
+
+  @media (--medium) or (--large) {
+    height: 4rem;
+    width: 4rem;
+  }
+
+  @media (--small) {
+    height: 4.8rem;
+    width: 4.8rem;
+  }
+}
