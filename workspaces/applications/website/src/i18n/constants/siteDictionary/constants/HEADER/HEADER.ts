@@ -12,7 +12,7 @@ export const HEADER = {
     },
     changeLog: {
       en: "Change log",
-      ja: "更新履歴",
+      ja: "変更履歴",
     },
     package: {
       en: "Packages",
