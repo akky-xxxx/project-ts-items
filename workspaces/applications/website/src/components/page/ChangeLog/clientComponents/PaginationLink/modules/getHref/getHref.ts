@@ -15,5 +15,5 @@ export const getHref: GetHref = (input) => {
   const { page, pathname, searchParametersHookResult } = input
   const searchParameters = new URLSearchParams(searchParametersHookResult)
   searchParameters.set(PAGE_KEY, page)
-  return [pathname, "?", searchParameters.toString()].join("")
+  return [pathname, searchParameters.toString()].join("?")
 }
