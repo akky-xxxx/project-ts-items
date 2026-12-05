@@ -18,5 +18,5 @@ const createTagRef = (tagName: string, sha: string): GitHubGitRef => ({
 export const MOCK_GIT_REFS = [
   createTagRef("oxlint-config-v1.0.0-mock", "sha-mock-1"),
   createTagRef("oxlint-config-v1.1.0-mock", "sha-mock-2"),
-  createTagRef("react-types-v1.0.0-mock", "sha-mock-3"),
+  createTagRef("oxlint-config-v2.0.0-mock", "sha-mock-3"),
 ] as const satisfies GitHubGitRef[]
