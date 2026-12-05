@@ -29,7 +29,7 @@ export default defineConfig({
     input: {
       // 使う operation だけを生成する(全件だと生成物が数 MB になる)。使う endpoint を増やすときはここに追記する
       filters: {
-        operationIds: ["repos/list-commits", "repos/list-releases"],
+        operationIds: ["repos/list-commits"],
       },
       // 生成結果が変わらないよう、取得元のコミットを固定する。ヘッダーで送る版と同じ版のファイルを参照する
       target: `https://raw.githubusercontent.com/github/rest-api-description/${GITHUB_REST_DESCRIPTION_COMMIT}/descriptions/api.github.com/api.github.com.${GITHUB_REST_API_VERSION}.json`,
