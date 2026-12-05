@@ -1,3 +1,4 @@
+import { CHANGE_LOG } from "./constants/CHANGE_LOG/CHANGE_LOG.ts"
 import { HOME } from "./constants/HOME/HOME.ts"
 import { OXFMT_CONFIG_HOME } from "./constants/OXFMT_CONFIG_HOME/OXFMT_CONFIG_HOME.ts"
 import { OXFMT_CONFIG_QUICKSTART } from "./constants/OXFMT_CONFIG_QUICKSTART/OXFMT_CONFIG_QUICKSTART.ts"
@@ -12,6 +13,7 @@ import { REACT_TYPES_QUICKSTART } from "./constants/REACT_TYPES_QUICKSTART/REACT
 import type { Dictionary } from "../../../../types/Dictionary/Dictionary.ts"
 
 export const PAGES = {
+  changeLog: CHANGE_LOG,
   home: HOME,
   oxfmtConfigHome: OXFMT_CONFIG_HOME,
   oxfmtConfigQuickstart: OXFMT_CONFIG_QUICKSTART,
