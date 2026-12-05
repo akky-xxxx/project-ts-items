@@ -40,15 +40,13 @@ describe(gitListMatchingRefs, () => {
 
   it("モックのハンドラでは、ref の末尾に -mock を付けた tag の ref を返す", async () => {
     expect.hasAssertions()
-    await expect(gitListMatchingRefs("owner", "repo", "tags/oxlint-config")).resolves.toMatchObject(
-      {
-        data: [
-          { ref: "refs/tags/oxlint-config-v1.0.0-mock" },
-          { ref: "refs/tags/oxlint-config-v1.1.0-mock" },
-          { ref: "refs/tags/react-types-v1.0.0-mock" },
-        ],
-        status: 200,
-      },
-    )
+    await expect(gitListMatchingRefs("owner", "repo", "tags/")).resolves.toMatchObject({
+      data: [
+        { ref: "refs/tags/oxlint-config-v1.0.0-mock" },
+        { ref: "refs/tags/oxlint-config-v1.1.0-mock" },
+        { ref: "refs/tags/react-types-v1.0.0-mock" },
+      ],
+      status: 200,
+    })
   })
 })
