@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.3.0](https://github.com/akky-xxxx/project-ts-items/compare/oxlint-config-v0.2.0...oxlint-config-v0.3.0) (2026-12-06)
+
+
+### Features
+
+* **oxlint-config:** add variant to complexity ([bb9c819](https://github.com/akky-xxxx/project-ts-items/commit/bb9c81953572fb905bc2aec51dba5853ac40359e))
+* **oxlint-config:** define no-unknown-property detail ([9965d93](https://github.com/akky-xxxx/project-ts-items/commit/9965d933504b5a10eafda64dd893c139cbd8ed87))
+* **oxlint-config:** off the capitalized-comments ([8c7b658](https://github.com/akky-xxxx/project-ts-items/commit/8c7b6584880ed6a0142fcf2827196e5dd1506c60))
+* **oxlint-config:** relax complexity and capitalized-comments rules ([9eed211](https://github.com/akky-xxxx/project-ts-items/commit/9eed2110a4fcda7a69ff5046b08951e66a5ac604))
+* **oxlint-config:** relax nested callbacks and boolean matchers for tests ([4dfdc7e](https://github.com/akky-xxxx/project-ts-items/commit/4dfdc7e8fc668bd3adb3cedc4f184e06bf59a2ee))
+* **oxlint-config:** relax nested callbacks and boolean matchers for tests ([c5f2642](https://github.com/akky-xxxx/project-ts-items/commit/c5f2642915180d2e3c75978c1ab8de477baa0e69))
+* **website:** implement Modal ([bb2e37d](https://github.com/akky-xxxx/project-ts-items/commit/bb2e37de3e5f03c9e4d1942117016ed7fe46ab9c))
+
+
+### Bug Fixes
+
+* **oxlint-config:** declare oxlint-tsgolint as optional peer dependency ([830a326](https://github.com/akky-xxxx/project-ts-items/commit/830a326003fa367c364e6616639879c975cbfdc9))
+
 ## [0.2.0](https://github.com/akky-xxxx/project-ts-items/compare/oxlint-config-v0.1.0...oxlint-config-v0.2.0) (2026-11-23)
 
 
