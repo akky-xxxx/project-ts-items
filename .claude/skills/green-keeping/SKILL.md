@@ -44,6 +44,7 @@ description:
 棚卸しの結果を、次のカテゴリに分けてまとめて提示し、承認を得てから更新に入る。カテゴリはコミットの単位にもなる。
 
 - 版を揃える必要がある依存(複数の workspace が宣言し、版がずれると誤作動しうるもの。`docs/adr/0001-do-not-use-bun-catalog.md` の「背景」を参照): 依存ごとに1カテゴリとし、その依存を宣言しているすべての workspace を含める。互換性のため同時に上げる必要がある依存(例: `oxlint` と `oxlint-tsgolint`)は同じカテゴリにする
+- `playwright`: 更新がある場合は、それだけで1カテゴリにする(下記「4. カテゴリごとに更新・検証・コミットする」の 1 の `test:vrt:server` の書き換えを含む)。画面側の依存と同じカテゴリにすると、VRT の差分が `playwright` の更新(撮影に使うサーバー・ブラウザを含む)によるものか、画面側の依存によるものかを切り分けられない
 - 上記以外の npm パッケージ: ルート・workspace ごと(commit の scope に対応する)。major の更新は、同じルート・workspace の minor / patch とは別のカテゴリにする
 - GitHub Actions
 - Node
@@ -78,7 +79,12 @@ description:
 - Node を更新したカテゴリでは、`node --version` が `.node-version` と一致することを確認したシェルで `bun check-code` を実行する(一致しないと、更新前の Node で品質ゲートが通ってしまう)
 - GitHub Actions を更新したカテゴリでは、CI(`.github/workflows/verify-lockfile.yml`)と同じ `gh actions-lock --verify` が成功することも確認する
 - `website` のサーバー側で動く依存(`next` 等)を更新した場合は、`CLAUDE.md` に従って `bunx next build` の警告とルートごとの描画方式も確認する
-- 品質ゲートやテストで担保できない画面の表示・操作は、`website` を起動して Claude in Chrome で確認する
+- `website` の描画に関わる依存を更新したカテゴリでは、`.claude/rules/test.md` の VRT の手順で見た目の変化を確認する
+  - 描画に関わる依存は、ブラウザに届く JS・CSS を生成・変換するもの、story の描画に使うもの(描画するデータを返すモックを含む)、VRT の撮影に使うものを指す(例: `next`・`react`・`react-dom`・`next-intl`・`react-hot-toast`、`postcss` とそのプラグイン、`vite`、`storybook`・`@storybook/nextjs-vite`・`@storybook/addon-vitest`、`msw`・`msw-storybook-addon`、`vitest`・`@vitest/browser-playwright`・`playwright`)。lint・型の検査にだけ使う依存(`stylelint` とその設定・プラグイン、`@types/*` 等)は含まない
+  - 基準画像は、そのカテゴリの更新を適用する前(上記「4. カテゴリごとに更新・検証・コミットする」の 1 の前)に `test:vrt:update` で作り、更新後に `test:vrt` で比較する
+  - `playwright` を更新したカテゴリでは、`test:vrt:server` を更新後の版で起動し直してから `test:vrt` を実行する。差分の出た story は、`playwright` の更新による差分として画像で確かめ、観測した差分と表示上の影響(意図しない崩れの有無)を result に書く。原因を Chromium の版などに帰属させるのは、その根拠を確認できた場合に限る
+- 品質ゲートや VRT で担保できない画面の表示・操作(story の無い画面、ページの遷移等)は、`website` を起動して Claude in Chrome で確認する
+- 上記の VRT・画面での確認をしなかった場合は、その理由を result に書く
 
 ## やらないこと
 
