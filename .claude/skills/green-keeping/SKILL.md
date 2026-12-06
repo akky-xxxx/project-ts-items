@@ -37,6 +37,7 @@ description:
 - npm パッケージ: ルートで `bun outdated -r` を実行する(ルートと全 workspace を対象にする)。`Update` / `Latest` 列の `*` は、`minimumReleaseAge` により真の最新ではない版であることを示す
 - GitHub Actions: `.github/**` の `uses:` に書かれている action ごとに、`tags="$(gh api --paginate repos/<owner>/<repo>/tags --jq '.[].name')" && printf '%s\n' "$tags" | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -1` で、安定版の完全な版タグ(`vX.Y.Z`)のうち最新のものを確認する。終了コードが 0 以外ならタグの取得エラー、終了コードが 0 で出力が空なら該当するタグなし、として区別して棚卸しに記録する。更新後の `uses:` も完全な版タグで参照する(`$/.github/actions/*` はリポジトリ内の composite action のため対象外)
 - Node: `versions="$(fnm ls-remote)" && printf '%s\n' "$versions" | grep -E '^v<major>\.' | sort -V | tail -1` で、`.node-version` と同じ major の最新版を確認する。LTS の版は `v26.14.0 (Lithium)` のように、末尾にコードネームが付く。終了コードが 0 以外なら版の一覧の取得エラー、終了コードが 0 で出力が空なら該当する版なし、として区別して棚卸しに記録する
+- 前回までに版を留めた依存: 下記「4. カテゴリごとに更新・検証・コミットする」の 2 に従って issue に残した依存を、`gh issue list --repo akky-xxxx/project-ts-items --state open --limit 1000 --json number,title,body,comments` で確認する。上げてよいと判断する条件を満たしたかを確かめ、棚卸しの提示に含める
 
 ### 3. 更新方針を提示して承認を得る
 
@@ -58,6 +59,7 @@ description:
    - GitHub Actions: `uses:` のタグを書き換え、`gh actions-lock` で `.github/workflows/actions.lock` を更新する(`.claude/rules/github-actions.md`)
    - Node: `.node-version` を書き換え、使っているバージョンマネージャ(fnm 等)でその版を有効にする
 2. 検証する(下記「検証」)。失敗した場合は、原因と対応方針(コードの修正・版を留める等)を提示し、承認を得てから対応する。更新に伴うコードの修正は、意図が別であれば別のコミットにしてよい(`.claude/rules/commit.md`)
+   - 検証の失敗を理由に版を留めた依存は、result の `## 申し送り・レビュー観点` に「別 issue 候補」として書く。書く内容は、留めた版、試した版と失敗の内容、未確認の範囲、上げてよいと判断する条件とする。result は git 管理外で作業ディレクトリごとに分かれ、次回の作業からは読まれないため、`.claude/rules/ai-communication.md` の手順7 で issue に残す
 3. `.claude/rules/commit.md` に従って、staged の内容とコミットメッセージを提示し、承認を得てからコミットする
 4. そのカテゴリのコミットがすべて済み、品質ゲートが通る状態になってから、次のカテゴリに進む
 
