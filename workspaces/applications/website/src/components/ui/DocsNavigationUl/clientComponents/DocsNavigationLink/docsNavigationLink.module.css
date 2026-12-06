@@ -1,6 +1,6 @@
 .root {
   display: block;
-  padding: 10px 12px;
+  padding: 1rem 1.2rem;
   transition: background-color var(--duration-transition);
 
   &:focus-visible {

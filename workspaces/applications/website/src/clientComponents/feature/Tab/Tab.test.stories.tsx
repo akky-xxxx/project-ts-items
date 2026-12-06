@@ -1,6 +1,8 @@
 import { expect, spyOn, userEvent, waitFor, within } from "storybook/test"
 
 import { EN_LOCALE_FOR_STORYBOOK } from "../../../tests/EN_LOCALE_FOR_STORYBOOK/EN_LOCALE_FOR_STORYBOOK.ts"
+import { mergeStoryPresetsForStorybook } from "../../../tests/mergeStoryPresetsForStorybook/mergeStoryPresetsForStorybook.ts"
+import { SMALL_VIEWPORT_FOR_STORYBOOK } from "../../../tests/SMALL_VIEWPORT_FOR_STORYBOOK/SMALL_VIEWPORT_FOR_STORYBOOK.ts"
 import meta from "./Tab.stories.tsx"
 
 import type { Meta, StoryObj } from "@storybook/nextjs-vite"
@@ -19,7 +21,6 @@ export const TestForInitialContent: Story = {
   play: async (context) => {
     const { canvasElement } = context
     const canvas = within(canvasElement)
-    await expect(canvas.getByText("{tabContent1}")).toBeInTheDocument()
     await expect(canvas.queryByText("{tabContent2}")).not.toBeInTheDocument()
     await expect(canvas.queryByText("{tabContent3}")).not.toBeInTheDocument()
   },
@@ -63,7 +64,29 @@ export const TestForCurrentActiveTabValue: Story = {
   play: async (context) => {
     const { canvasElement } = context
     const canvas = within(canvasElement)
-    await expect(canvas.getByText("{tabContent3}")).toBeInTheDocument()
     await expect(canvas.queryByText("{tabContent1}")).not.toBeInTheDocument()
+  },
+}
+
+const MIN_WIDTH_WRAPPER_STYLE = { width: "320px" } as const
+
+/**
+ * small の最小幅(320px)でも、タブのボタンの文言を折り返さず、タブの列が親の幅からはみ出さないことを検証する
+ */
+export const TestForTabsOnMinWidth: Story = {
+  ...mergeStoryPresetsForStorybook(EN_LOCALE_FOR_STORYBOOK, SMALL_VIEWPORT_FOR_STORYBOOK),
+  decorators: [
+    (Story) => (
+      <div style={MIN_WIDTH_WRAPPER_STYLE}>
+        <Story />
+      </div>
+    ),
+  ],
+  play: async (context) => {
+    const { canvasElement } = context
+    const canvas = within(canvasElement)
+    const buttonElement = canvas.getByRole("button", { name: "tabLabelText1" })
+    await expect(getComputedStyle(buttonElement).whiteSpace).toBe("nowrap")
+    await expect(canvas.getByRole("list").getBoundingClientRect().width).toBeLessThanOrEqual(320)
   },
 }

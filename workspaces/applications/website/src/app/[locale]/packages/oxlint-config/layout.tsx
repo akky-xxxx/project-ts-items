@@ -6,6 +6,7 @@ import { PackageSwitcher } from "../../../../clientComponents/feature/PackageSwi
 import { DocsLayout } from "../../../../components/layout/DocsLayout/DocsLayout.tsx"
 import { DocsSidebar } from "../../../../components/layout/DocsSidebar/DocsSidebar.tsx"
 import { DocsNavigationUl } from "../../../../components/ui/DocsNavigationUl/DocsNavigationUl.tsx"
+import { CONFIG_NAMES } from "../../../../constants/CONFIG_NAMES/CONFIG_NAMES.ts"
 import { PACKAGE_MASTER } from "../../../../constants/PACKAGE_MASTER/PACKAGE_MASTER.ts"
 import { routing } from "../../../../i18n/constants/routing/routing.ts"
 import { getPackageVersion } from "../../../../utilities/getPackageVersion/getPackageVersion.ts"
@@ -38,12 +39,22 @@ const Layout = async (props: Props): Promise<ReactNode> => {
             <DocsNavigationUl
               items={[
                 {
-                  href: `/packages/${PACKAGE_MASTER.oxlintConfig.name}/`,
+                  href: `/packages/${PACKAGE_MASTER["oxlint-config"].name}/`,
                   text: pagesTranslate("oxlintConfigHome.pageTitle"),
                 },
                 {
-                  href: `/packages/${PACKAGE_MASTER.oxlintConfig.name}/quickstart/`,
+                  href: `/packages/${PACKAGE_MASTER["oxlint-config"].name}/quickstart/`,
                   text: pagesTranslate("oxlintConfigQuickstart.pageTitle"),
+                },
+                {
+                  href: `/packages/${PACKAGE_MASTER["oxlint-config"].name}/configuration-list/`,
+                  items: [
+                    {
+                      href: `/packages/${PACKAGE_MASTER["oxlint-config"].name}/configuration-list/base-config-rules/`,
+                      text: CONFIG_NAMES.baseConfig,
+                    },
+                  ],
+                  text: pagesTranslate("oxlintConfigConfigurationList.pageTitle"),
                 },
               ]}
             />

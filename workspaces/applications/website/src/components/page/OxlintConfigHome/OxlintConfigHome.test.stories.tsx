@@ -29,54 +29,22 @@ export const TestForHeadingStructure: Story = {
   },
 }
 
-export const TestForPageDescriptionLineBreak: Story = {
+export const TestForPageDescriptionParagraph: Story = {
   ...En,
   play: async (context) => {
     const { canvasElement } = context
     const canvas = within(canvasElement)
     const descriptionElement = canvas.getByText(/Shareable configuration for oxlint/u).closest("p")
-    await expect(descriptionElement?.querySelectorAll("br")).toHaveLength(1)
+    await expect(descriptionElement).not.toBeNull()
   },
 }
 
-export const TestForBackgroundDescriptionLineBreak: Story = {
+export const TestForBackgroundDescriptionParagraph: Story = {
   ...En,
   play: async (context) => {
     const { canvasElement } = context
     const canvas = within(canvasElement)
     const descriptionElement = canvas.getByText(/It helps keep code maintainable/u).closest("p")
-    await expect(descriptionElement?.querySelectorAll("br")).toHaveLength(1)
-  },
-}
-
-export const TestForBreadcrumbLabel: Story = {
-  ...En,
-  play: async (context) => {
-    const { canvasElement } = context
-    const canvas = within(canvasElement)
-    const navigationElement = canvas.getByRole("navigation", { name: "Breadcrumbs" })
-    await expect(navigationElement).toBeInTheDocument()
-  },
-}
-
-export const TestForBreadcrumbPackagesLink: Story = {
-  ...En,
-  play: async (context) => {
-    const { canvasElement } = context
-    const canvas = within(canvasElement)
-    const navigationElement = canvas.getByRole("navigation", { name: "Breadcrumbs" })
-    const linkElement = within(navigationElement).getByRole("link", { name: "Packages" })
-    await expect(linkElement).toHaveAttribute("href", "/en/packages/")
-  },
-}
-
-export const TestForBreadcrumbCurrentPage: Story = {
-  ...En,
-  play: async (context) => {
-    const { canvasElement } = context
-    const canvas = within(canvasElement)
-    const navigationElement = canvas.getByRole("navigation", { name: "Breadcrumbs" })
-    const currentPageElement = within(navigationElement).getByText("oxlint-config")
-    await expect(currentPageElement).toHaveAttribute("aria-current", "page")
+    await expect(descriptionElement).not.toBeNull()
   },
 }

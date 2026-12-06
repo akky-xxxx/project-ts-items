@@ -2,13 +2,16 @@
   align-items: center;
   display: flex;
   gap: 2.5rem;
+
+  @media (--small) {
+    display: none;
+  }
 }
 
 .languageButton,
-.themeButton,
-.anchor {
+.themeButton {
   border-radius: 4px;
-  padding: 11px;
+  padding: 1.1rem;
   transition: background-color var(--duration-transition);
 
   &:focus-visible {
@@ -35,7 +38,7 @@
 .languageButton {
   align-items: center;
   border: 0;
-  column-gap: 6px;
+  column-gap: 0.6rem;
   cursor: pointer;
   display: flex;
 }
@@ -45,10 +48,4 @@
   cursor: pointer;
   display: grid;
   place-items: center;
-}
-
-.anchor {
-  align-items: center;
-  color: var(--color-text);
-  display: inline-flex;
 }

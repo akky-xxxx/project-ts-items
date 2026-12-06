@@ -16,13 +16,15 @@ type Item = {
 
 type Props = {
   handleChange: (value: string) => void
+  /** small でも項目を縦に並べる(項目の文言が長く、横に並べると潰れる場合に使う) */
+  isStackedOnSmall?: boolean
   items: Item[]
   legendText: string
   selectedValue: string
 }
 
 export const OptionSwitcher: FC<Props> = (props) => {
-  const { handleChange, items, legendText, selectedValue } = props
+  const { handleChange, isStackedOnSmall = false, items, legendText, selectedValue } = props
   const name = useId()
   const onChange = useCallback(
     (event: ChangeEvent<HTMLInputElement>) => {
@@ -32,11 +34,15 @@ export const OptionSwitcher: FC<Props> = (props) => {
     [handleChange],
   )
 
+  const ulClasses = [styles.ul, isStackedOnSmall && styles.isStackedOnSmall]
+    .filter(Boolean)
+    .join(" ")
+
   return (
     <fieldset className={styles.root}>
       <legend className={styles.legend}>{legendText}</legend>
 
-      <ul className={styles.ul}>
+      <ul className={ulClasses}>
         {items.map((item) => {
           const isChecked = selectedValue === item.value
 

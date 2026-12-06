@@ -1,0 +1,31 @@
+.main {
+  grid-area: main;
+  overflow-wrap: anywhere;
+  padding-block: 2.4rem 4.8rem;
+  scroll-behavior: smooth;
+
+  @media (--large) {
+    padding-inline: 6.4rem;
+  }
+
+  @media (--medium) {
+    padding-inline: 3.2rem;
+  }
+
+  @media (--small) {
+    padding-inline: 1.6rem;
+  }
+
+  /* small はページ全体をスクロールさせるため、内部でスクロールさせない */
+  @media (--large) or (--medium) {
+    overflow-y: auto;
+  }
+}
+
+.toc {
+  grid-area: toc;
+
+  @media (--large) {
+    overflow-y: auto;
+  }
+}

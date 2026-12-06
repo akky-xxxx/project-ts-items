@@ -1,6 +1,10 @@
 import type { Dictionary } from "../../../../types/Dictionary/Dictionary.ts"
 
 export const DOCS_LAYOUT = {
+  docsMenu: {
+    en: "Menu",
+    ja: "メニュー",
+  },
   docsNavigationLabel: {
     en: "Documentation",
     ja: "ドキュメント",
@@ -18,7 +22,7 @@ export const DOCS_LAYOUT = {
     ja: "パッケージを選択",
   },
   toc: {
-    en: "Table of contents",
-    ja: "目次",
+    en: "ON THIS PAGE",
+    ja: "このページの内容",
   },
 } as const satisfies Dictionary

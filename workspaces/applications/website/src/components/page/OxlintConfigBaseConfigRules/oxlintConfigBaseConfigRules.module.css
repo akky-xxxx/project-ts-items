@@ -1,0 +1,17 @@
+.expandableContentWrapper {
+  @media (--large) {
+    margin-top: 2.4rem;
+  }
+
+  @media (--medium) or (--small) {
+    margin-top: 1.2rem;
+  }
+}
+
+.ul {
+  display: grid;
+  list-style: none;
+  margin-block: 2.5rem 0;
+  padding-left: 0;
+  row-gap: 1.5rem;
+}

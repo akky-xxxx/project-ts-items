@@ -1,4 +1,5 @@
 import { DummyForStorybook } from "../../../tests/DummyForStorybook/DummyForStorybook.tsx"
+import { SMALL_VIEWPORT_FOR_STORYBOOK } from "../../../tests/SMALL_VIEWPORT_FOR_STORYBOOK/SMALL_VIEWPORT_FOR_STORYBOOK.ts"
 import { DocsSidebar } from "./DocsSidebar.tsx"
 
 import type { Meta, StoryObj } from "@storybook/nextjs-vite"
@@ -28,3 +29,4 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 export const Default: Story = {}
+export const Small: Story = { ...SMALL_VIEWPORT_FOR_STORYBOOK }

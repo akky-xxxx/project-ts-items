@@ -10,17 +10,13 @@ type CommonProps = {
 }
 
 type Heading1WrapperProps = CommonProps & {
-  // 指定した場合は見出しの前に横並びで表示する
-  iconNode?: ReactNode
+  // 見出しの前に横並びで表示する
+  iconNode: ReactNode
 }
 
-export const Heading1Wrapper: FcWithChildren<Heading1WrapperProps> = (props) => {
+export const Heading1WrapperWithIcon: FcWithChildren<Heading1WrapperProps> = (props) => {
   const { children, classNames, iconNode } = props
-  const classes = [styles.heading1Wrapper]
-
-  if (iconNode !== undefined) {
-    classes.push(styles.heading1WrapperWithIcon)
-  }
+  const classes = [styles.heading1WrapperWithIcon]
 
   if (Array.isArray(classNames)) {
     classes.push(...classNames)

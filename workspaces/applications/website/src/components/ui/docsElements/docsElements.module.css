@@ -1,13 +1,22 @@
-.heading1Wrapper {
-  margin-top: 30px;
-}
-
 .heading1WrapperWithIcon {
   align-items: center;
-  column-gap: 12px;
+  column-gap: 1.2rem;
   display: flex;
+
+  @media (--medium) or (--small) {
+    & img {
+      height: 3rem;
+      width: 3rem;
+    }
+  }
+
+  @media (--small) {
+    align-items: flex-start;
+    flex-direction: column;
+    row-gap: 1.2rem;
+  }
 }
 
 .section {
-  margin-top: 30px;
+  margin-top: 3rem;
 }

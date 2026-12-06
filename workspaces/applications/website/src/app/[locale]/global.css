@@ -1,14 +1,24 @@
 :root {
   --color-background: light-dark(#fff, #141a19);
+  --color-background-secondary: light-dark(#f7f8f8, #1b2321);
+  --color-background-secondary-accent: light-dark(#ecf5f1, #21392f);
   --color-background-accent: light-dark(#edf5f1, #21392f);
   --color-background-hover: light-dark(#f0f5f2, #25332d);
   --color-border: light-dark(#e3e8e6, #303c36);
   --color-box-shadow: light-dark(#14261f10, #0000002b);
   --color-heading-text: light-dark(#202827, #e4ebe7);
+  --color-severity-allow-background: light-dark(#e5eff7, #233440);
+  --color-severity-allow-color: light-dark(#35658a, #9ac5e5);
+  --color-severity-error-background: light-dark(#f8e8e8, #392629);
+  --color-severity-error-color: light-dark(#a33d43, #f0a5aa);
+  --color-severity-off-background: light-dark(#ecefee, #29312f);
+  --color-severity-off-color: light-dark(#5c6765, #a5b5af);
+  --color-severity-warn-background: light-dark(#f8f1d9, #383321);
+  --color-severity-warn-color: light-dark(#806019, #e5cb79);
   --color-text: light-dark(#687371, #9baaa3);
   --color-text-accent: light-dark(#287664, #8bc7ab);
   --color-text-hover: light-dark(#195a49, #b1deca);
-  --contents-max-width: min(100% - 64px, var(--contents-width));
+  --contents-max-width: min(100% - 6.4rem, var(--contents-width));
   --contents-width: 1200px;
   --duration-transition: 100ms;
   --font-mono: var(--font-jetbrains-mono), var(--font-noto-sans-jp), monospace;
@@ -17,6 +27,11 @@
 
   color-scheme: light dark;
   font-size: 62.5%;
+
+  /* 最小幅(320px)でも本文の幅を確保するため、small の左右の余白は 1.6rem にする */
+  @media (--small) {
+    --contents-max-width: min(100% - 3.2rem, var(--contents-width));
+  }
 }
 
 :root[data-theme="system"] {
@@ -35,12 +50,28 @@ body {
   background-color: var(--color-background);
   color: var(--color-text);
   font-family: var(--font-mono);
-  font-size: 1.4rem;
   line-height: 1.6;
   margin: 0;
   transition:
     background-color var(--duration-transition),
     color var(--duration-transition);
+
+  @media (--large) {
+    font-size: 1.4rem;
+  }
+
+  @media (--medium) or (--small) {
+    font-size: 1.3rem;
+  }
+}
+
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
 }
 
 h1,
@@ -62,6 +93,7 @@ strong {
   border: 0;
   clip-path: inset(50%);
   height: 1px;
+  /* stylelint-disable-next-line declaration-property-unit-disallowed-list -- 1px の要素の位置を合わせる値のため、文字サイズに合わせない */
   margin: -1px;
   overflow: hidden;
   padding: 0;
@@ -92,4 +124,10 @@ strong {
       color: var(--color-text);
     }
   }
+}
+
+.code {
+  background-color: var(--color-background-secondary);
+  font-style: italic;
+  padding: 0.3rem 0.7rem;
 }

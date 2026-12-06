@@ -23,15 +23,6 @@ export const TestForHeading: Story = {
   },
 }
 
-export const TestForDescription: Story = {
-  ...En,
-  play: async (context) => {
-    const { canvasElement } = context
-    const canvas = within(canvasElement)
-    await expect(canvas.getByText("Packages managed by @ts-items.")).toBeInTheDocument()
-  },
-}
-
 export const TestForListItems: Story = {
   ...En,
   play: async (context) => {
@@ -41,27 +32,6 @@ export const TestForListItems: Story = {
     const listItemElements = canvas
       .getAllByRole("listitem")
       .filter((listItemElement) => listItemElement.closest("nav") === null)
-    await expect(listItemElements).toHaveLength(2)
-  },
-}
-
-export const TestForBreadcrumbLabel: Story = {
-  ...En,
-  play: async (context) => {
-    const { canvasElement } = context
-    const canvas = within(canvasElement)
-    const navigationElement = canvas.getByRole("navigation", { name: "Breadcrumbs" })
-    await expect(navigationElement).toBeInTheDocument()
-  },
-}
-
-export const TestForBreadcrumbCurrentPage: Story = {
-  ...En,
-  play: async (context) => {
-    const { canvasElement } = context
-    const canvas = within(canvasElement)
-    const navigationElement = canvas.getByRole("navigation", { name: "Breadcrumbs" })
-    const currentPageElement = within(navigationElement).getByText("Packages")
-    await expect(currentPageElement).toHaveAttribute("aria-current", "page")
+    await expect(listItemElements).toHaveLength(3)
   },
 }

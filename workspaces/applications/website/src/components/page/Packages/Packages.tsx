@@ -1,7 +1,6 @@
 import { useTranslations } from "next-intl"
 
 import { PackageCardList } from "../../layout/PackageCardList/PackageCardList.tsx"
-import { Breadcrumb } from "../../ui/Breadcrumb/Breadcrumb.tsx"
 import { Heading } from "../../ui/Heading/Heading.tsx"
 
 import type { ComponentProps, FC } from "react"
@@ -14,18 +13,14 @@ type Props = {
 
 export const Packages: FC<Props> = (props) => {
   const { packages } = props
-  const packagesTranslate = useTranslations("pages.packages")
-  const pageTitleText = packagesTranslate("pageTitle")
+  const pagesTranslate = useTranslations("pages")
+  const pageTitleText = pagesTranslate("packages.pageTitle")
 
   return (
     <main className={styles.root}>
-      <Breadcrumb currentPageText={pageTitleText} />
+      <Heading headingTag="h1">{pageTitleText}</Heading>
 
-      <div className={styles.heading1Wrapper}>
-        <Heading headingTag="h1">{pageTitleText}</Heading>
-      </div>
-
-      <p className={styles.description}>{packagesTranslate("pageDescription")}</p>
+      <p className={styles.description}>{pagesTranslate("packages.pageDescription")}</p>
 
       <div className={styles.packageCardListWrapper}>
         <PackageCardList laneNumber={1} packages={packages} />

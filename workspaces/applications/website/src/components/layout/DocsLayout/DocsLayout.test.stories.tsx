@@ -1,8 +1,11 @@
 import { expect, within } from "storybook/test"
 
 import { EN_LOCALE_FOR_STORYBOOK } from "../../../tests/EN_LOCALE_FOR_STORYBOOK/EN_LOCALE_FOR_STORYBOOK.ts"
-import { JA_LOCALE_FOR_STORYBOOK } from "../../../tests/JA_LOCALE_FOR_STORYBOOK/JA_LOCALE_FOR_STORYBOOK.ts"
 import { LongContents } from "../../../tests/LongContents/LongContents.tsx"
+import { MEDIUM_VIEWPORT_FOR_STORYBOOK } from "../../../tests/MEDIUM_VIEWPORT_FOR_STORYBOOK/MEDIUM_VIEWPORT_FOR_STORYBOOK.ts"
+import { mergeStoryPresetsForStorybook } from "../../../tests/mergeStoryPresetsForStorybook/mergeStoryPresetsForStorybook.ts"
+import { SMALL_VIEWPORT_FOR_STORYBOOK } from "../../../tests/SMALL_VIEWPORT_FOR_STORYBOOK/SMALL_VIEWPORT_FOR_STORYBOOK.ts"
+import { DocsPageLayout } from "../DocsPageLayout/DocsPageLayout.tsx"
 import meta from "./DocsLayout.stories.tsx"
 
 import type { Meta, StoryObj } from "@storybook/nextjs-vite"
@@ -55,44 +58,6 @@ export const TestForLandmarks: Story = {
 
     const mainElement = canvas.getByRole("main")
     await expect(within(mainElement).getByText("{children0}")).toBeInTheDocument()
-    // 内部でスクロールする main は、キーボードでスクロールできるようフォーカスを受け取れる
-    mainElement.focus()
-    await expect(mainElement).toHaveFocus()
-
-    const complementaryElement = within(canvas.getByRole("complementary"))
-    const tocNavigationElement = within(
-      complementaryElement.getByRole("navigation", { name: "Table of contents" }),
-    )
-    await expect(tocNavigationElement.getByText("{tocElement0}")).toBeInTheDocument()
-  },
-}
-
-export const TestForJaTocLabel: Story = {
-  ...JA_LOCALE_FOR_STORYBOOK,
-  play: async (context) => {
-    const { canvasElement } = context
-    const complementaryElement = within(within(canvasElement).getByRole("complementary"))
-    await expect(complementaryElement.getByRole("navigation", { name: "目次" })).toBeInTheDocument()
-  },
-}
-
-export const TestForLandmarksWithoutToc: Story = {
-  args: {
-    tocElement: undefined,
-  },
-  play: async (context) => {
-    const { canvasElement } = context
-    const canvas = within(canvasElement)
-    await expect(canvas.queryByRole("complementary")).toBeNull()
-
-    const mainElement = canvas.getByRole("main")
-    const { parentElement } = mainElement
-    if (parentElement === null) {
-      throw new Error("main の親要素が見つからない")
-    }
-    await expect(mainElement.getBoundingClientRect().right).toBe(
-      parentElement.getBoundingClientRect().right,
-    )
   },
 }
 
@@ -104,7 +69,6 @@ const expectColumnsFitBetweenHeaderAndFooter = async (canvasElement: HTMLElement
 
   await expectBetweenHeaderAndFooter(getDocsSidebarColumnElement(canvasElement), canvasElement)
   await expectBetweenHeaderAndFooter(canvas.getByRole("main"), canvasElement)
-  await expectBetweenHeaderAndFooter(canvas.getByRole("complementary"), canvasElement)
 
   const { clientHeight, scrollHeight } = document.documentElement
   await expect(scrollHeight).toBeLessThanOrEqual(clientHeight)
@@ -138,22 +102,104 @@ export const TestForColumnsFitWithWrappedFooter: Story = {
   },
 }
 
-export const TestForLongUnbreakableMain: Story = {
+/**
+ * 折り返せない長い children でも、children の列が押し広げられないことを検証する
+ * (スクロールコンテナは自動最小サイズが 0 になり押し広げを検出できないため、children の main は内部スクロールさせない)
+ */
+export const TestForLongUnbreakableChildren: Story = {
   args: {
-    children: "children.".repeat(100),
+    children: <main>{"children.".repeat(100)}</main>,
     docsSidebarElement: (
       <nav aria-label="{docsSidebarLabelText}">
         <LongContents length={10} text="docsSidebarElement" />
       </nav>
     ),
-    tocElement: <LongContents length={10} text="tocElement" />,
   },
   play: async (context) => {
     const { canvasElement } = context
     const mainElement = within(canvasElement).getByRole("main")
-    await expect(mainElement.scrollWidth).toBeLessThanOrEqual(mainElement.clientWidth)
+    await expect(mainElement.getBoundingClientRect().right).toBeLessThanOrEqual(
+      document.documentElement.clientWidth,
+    )
+  },
+}
 
-    const { clientWidth, scrollWidth } = document.documentElement
-    await expect(scrollWidth).toBeLessThanOrEqual(clientWidth)
+/**
+ * medium でも、各列がヘッダーとフッターの間に収まり、ページ自体はスクロールしないことを検証する
+ */
+export const TestForColumnsFitOnMedium: Story = {
+  ...mergeStoryPresetsForStorybook(EN_LOCALE_FOR_STORYBOOK, MEDIUM_VIEWPORT_FOR_STORYBOOK),
+  play: async (context) => {
+    await expectColumnsFitBetweenHeaderAndFooter(context.canvasElement)
+  },
+}
+
+/**
+ * small では docsSidebarElement を children の上に並べ、ページ全体をスクロールさせることを検証する
+ */
+export const TestForStackedOnSmall: Story = {
+  ...mergeStoryPresetsForStorybook(EN_LOCALE_FOR_STORYBOOK, SMALL_VIEWPORT_FOR_STORYBOOK),
+  play: async (context) => {
+    const { canvasElement } = context
+    const canvas = within(canvasElement)
+    await expect(
+      getDocsSidebarColumnElement(canvasElement).getBoundingClientRect().bottom,
+    ).toBeLessThanOrEqual(canvas.getByRole("main").getBoundingClientRect().top)
+
+    const { clientHeight, scrollHeight } = document.documentElement
+    await expect(scrollHeight).toBeGreaterThan(clientHeight)
+  },
+}
+
+/**
+ * 実際の目次と本文の配置を検証するため、DocsPageLayout を children に渡す
+ */
+const WITH_DOCS_PAGE_LAYOUT_ARGS = {
+  children: (
+    <DocsPageLayout
+      tocElement={
+        <nav aria-label="{tocLabelText}">
+          <LongContents length={10} text="tocElement" />
+        </nav>
+      }
+    >
+      <LongContents text="children" />
+    </DocsPageLayout>
+  ),
+}
+
+const getTocNavigationElement = (canvasElement: HTMLElement) =>
+  within(canvasElement).getByRole("navigation", { name: "{tocLabelText}" })
+
+/**
+ * medium では目次を本文の真上に置くことを検証する
+ */
+export const TestForTocAboveMainOnMedium: Story = {
+  ...mergeStoryPresetsForStorybook(EN_LOCALE_FOR_STORYBOOK, MEDIUM_VIEWPORT_FOR_STORYBOOK),
+  args: WITH_DOCS_PAGE_LAYOUT_ARGS,
+  play: async (context) => {
+    const { canvasElement } = context
+    const tocRect = getTocNavigationElement(canvasElement).getBoundingClientRect()
+    const mainRect = within(canvasElement).getByRole("main").getBoundingClientRect()
+    await expect(tocRect.bottom).toBeLessThanOrEqual(mainRect.top)
+    await expect(tocRect.left).toBe(mainRect.left)
+  },
+}
+
+/**
+ * small では docsSidebarElement・目次・本文の順に上から並べることを検証する
+ */
+export const TestForStackedTocOnSmall: Story = {
+  ...mergeStoryPresetsForStorybook(EN_LOCALE_FOR_STORYBOOK, SMALL_VIEWPORT_FOR_STORYBOOK),
+  args: WITH_DOCS_PAGE_LAYOUT_ARGS,
+  play: async (context) => {
+    const { canvasElement } = context
+    const tocRect = getTocNavigationElement(canvasElement).getBoundingClientRect()
+    await expect(
+      getDocsSidebarColumnElement(canvasElement).getBoundingClientRect().bottom,
+    ).toBeLessThanOrEqual(tocRect.top)
+    await expect(tocRect.bottom).toBeLessThanOrEqual(
+      within(canvasElement).getByRole("main").getBoundingClientRect().top,
+    )
   },
 }

@@ -12,6 +12,8 @@ paths:
 - `src/` を `tsc -p tsconfig.build.json` で `dist/` に出力する(`build` スクリプト。`prepublishOnly` でも実行)。`files` は `dist` のみ
 - `exports` が `dist/` を指すため knip が `src/` のエントリを辿れない。各パッケージの `knip.config.mts` の `entry` に `src/` のエントリ(設定パッケージは `src/configurations/index.ts`、型パッケージは `src/index.ts`)を指定している
 - release-please が生成する各パッケージの `CHANGELOG.md` は、`@ts-items/configurations/release` の `GENERATED_RELEASE_PATTERNS` で oxfmt(`ignorePatterns`)/ cspell(`ignorePaths`)の対象外にしている。release-please の出力(見出し後の連続した空行、`*` のリストマーカー)は oxfmt の整形結果と一致せず、cspell もコミットの subject 由来の未知語で失敗しうる。いずれも生成物なので手で直さない
+- `dependencies`(利用者の環境にもインストールされる依存)の版は `^` 付きの範囲で指定する。exact で指定すると、その版が利用者側で同じパッケージに依存する他のパッケージの要求範囲から外れたときに版を共有できず、重複してインストールされる。`^` 付きの範囲なら、互いの要求範囲を満たす共通の版を選べる場合が増える
+  - ルートの `bunfig.toml`(`exact = true`)により、`bun add` は `^` 付きで指定しても exact で書き込み、`bun update` も既存の `^` 付きの指定を exact に書き換える(bun 1.4.4 で確認。`peerDependencies` の範囲は書き換えない)。`dependencies` を追加・更新したら、`package.json` の版指定に `^` を付け直してから `bun install` を実行し、`bun.lock` に反映する
 
 ## 設定パッケージ(`@ts-items/oxfmt-config` / `@ts-items/oxlint-config`)
 
@@ -23,6 +25,7 @@ paths:
   - fixture は `dryRun/<config>/fixtures/` に置く。oxlint-config は `<rule>/{invalid,valid,disabled}.ts` で診断の有無と severity を、oxfmt-config は `<option>/{input,output}/<file>` で整形結果を検証する
   - 明示的に書いた設定値(rules / categories / plugins / オプション)を追加・変更したら、対応する fixture とテストケースも追加・更新する
     - 1つのルールに複数のオプションを明示した場合は、オプションごとに、その値によって結果が変わる入力の fixture を用意する(`<rule>/<条件>/{invalid,valid}.ts` のように条件ごとに分ける。例: oxlint-config の `dryRun/vitestConfig/fixtures/preferExpectAssertions/`)。そのオプションを省略すると結果が変わる場合は、省略時との差が出る fixture にする。既定値と同じ値を明示した場合(省略しても結果が変わらない場合)は、そのオプションだけを、挙動が変わる別の有効な値にしたときに結果が変わる入力の fixture にする(例: `id-length` の `min: 2` なら2文字の識別子。`min` を 3 にすると診断される。真偽値は反対の値にしたときの差で検証する)。ルール単位で invalid / valid が揃っていても、各オプションを検証したことにはならない
+    - 設定値を削除・縮小する変更(`ignore` から値を外す等)では、残した値ごとの fixture に加えて、削除した値ごとに、その値だけを削除前の設定に戻すと結果が変わる入力の fixture を用意する(`AGENTS.md` の「テスト」にある「修正前のコードで失敗するか」を、設定値の削除に当てはめたもの)。残した値を1つずつ外す確認や、削除した値をまとめて戻す確認だけでは、削除した値の一部の復活を検出できない
   - dry run の helper(`runCommand` / `preparePackedPackage` / `lintFixtures` / `formatFixtures`)自体にも co-location でテストがある。`@ts-items/configurations` のテストは `test` スクリプト(build 不要)で実行する
   - fixture は意図的に違反・未整形なので、各ツールの設定で `DRY_RUN_IGNORE_PATTERNS` を対象外にしている(`tsconfig.json` は `exclude` に直書き)。knip は `.gitignore` 済みの `.dry-run/` を自動で対象外にするため、fixture のパターンだけを持つ `DRY_RUN_FIXTURE_PATTERNS` を使う
 

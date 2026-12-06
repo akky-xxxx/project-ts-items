@@ -4,27 +4,23 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite"
 
 const items = [
   {
-    childProps: {
-      items: [
-        {
-          childProps: {
-            items: [
-              {
-                href: "/docs/a1-1-1",
-                text: "a1-1-1",
-              },
-            ],
-          },
-          href: "/docs/a1-1",
-          text: "a1-1",
-        },
-        {
-          href: "/docs/a1-2",
-          text: "a1-2",
-        },
-      ],
-    },
     href: "/docs/a1",
+    items: [
+      {
+        href: "/docs/a1-1",
+        items: [
+          {
+            href: "/docs/a1-1-1",
+            text: "a1-1-1",
+          },
+        ],
+        text: "a1-1",
+      },
+      {
+        href: "/docs/a1-2",
+        text: "a1-2",
+      },
+    ],
     text: "a1",
   },
   {
@@ -32,19 +28,17 @@ const items = [
     text: "a2",
   },
   {
-    childProps: {
-      items: [
-        {
-          href: "/docs/a2-1",
-          text: "a2-1",
-        },
-        {
-          href: "/docs/a2-2",
-          text: "a2-2",
-        },
-      ],
-    },
     href: "/docs/a3",
+    items: [
+      {
+        href: "/docs/a2-1",
+        text: "a2-1",
+      },
+      {
+        href: "/docs/a2-2",
+        text: "a2-2",
+      },
+    ],
     text: "a3",
   },
   {

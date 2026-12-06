@@ -17,20 +17,22 @@ export const generateMetadata = async (props: Props): Promise<Metadata> => {
   if (!hasLocale(routing.locales, locale)) {
     notFound()
   }
-  const translate = await getTranslations({ locale, namespace: "pages.packages" })
+  const pagesTranslate = await getTranslations({ locale, namespace: "pages" })
 
   return {
-    description: translate("pageDescription"),
-    title: translate("pageTitle"),
+    description: pagesTranslate("packages.pageDescription"),
+    title: pagesTranslate("packages.pageTitle"),
   }
 }
 
 const Page = async (): Promise<ReactNode> => {
-  const [packageTranslate, oxfmtConfigVersion, oxlintConfigVersion] = await Promise.all([
-    getTranslations("packages"),
-    getPackageVersion("oxfmt-config"),
-    getPackageVersion("oxlint-config"),
-  ])
+  const [packageTranslate, oxfmtConfigVersion, oxlintConfigVersion, reactTypesVersion] =
+    await Promise.all([
+      getTranslations("packages"),
+      getPackageVersion("oxfmt-config"),
+      getPackageVersion("oxlint-config"),
+      getPackageVersion("react-types"),
+    ])
 
   return (
     <Packages
@@ -40,6 +42,7 @@ const Page = async (): Promise<ReactNode> => {
         versionTexts: {
           "oxfmt-config": oxfmtConfigVersion,
           "oxlint-config": oxlintConfigVersion,
+          "react-types": reactTypesVersion,
         },
       })}
     />

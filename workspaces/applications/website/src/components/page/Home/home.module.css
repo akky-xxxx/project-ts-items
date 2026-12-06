@@ -2,13 +2,8 @@
   display: grid;
   margin-inline: auto;
   max-width: var(--contents-max-width);
-  padding-block: 36px;
-  row-gap: 36px;
-}
-
-/* docsElements の Heading1Wrapper の余白は、grid の row-gap で間隔を取るトップページでは不要 */
-.heading1Wrapper {
-  margin-top: 0;
+  padding-block: 3.6rem;
+  row-gap: 3.6rem;
 }
 
 .p {
@@ -17,9 +12,5 @@
 
 .section {
   display: grid;
-  row-gap: 20px;
-}
-
-.h2 {
-  font-size: 1.8rem;
+  row-gap: 2rem;
 }

@@ -1,0 +1,33 @@
+.root {
+  @media (--large) {
+    padding-left: 1.6rem;
+    padding-right: 3.2rem;
+    padding-top: 2.4rem;
+  }
+
+  /* 本文の上に折りたたんで表示する */
+  @media (--medium) or (--small) {
+    border-bottom: 1px solid var(--color-border);
+
+    /* 開いても本文を画面外に押し出さないよう、高さを抑えて内部でスクロールさせる */
+    max-height: 40dvh;
+    overflow-y: auto;
+  }
+
+  @media (--medium) {
+    padding-inline: 3.2rem;
+  }
+
+  @media (--small) {
+    padding-inline: 1.6rem;
+  }
+}
+
+.p {
+  margin-block: 0;
+
+  /* 折りたたみのボタンが見出しを兼ねる */
+  @media (--medium) or (--small) {
+    display: none;
+  }
+}

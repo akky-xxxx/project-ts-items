@@ -30,16 +30,19 @@ bun lint:oxlint      # 個別実行も可能(lint:<name> / fix:<name>)
 - oxlint は `--deny-warnings --report-unused-disable-directives` 付きで実行されるため、warning や不要な disable コメントも失敗扱いになる
 - `@ts-items/*` パッケージと `website` にはルートと同じ `lint` / `fix` 系スクリプトがある(`bun --filter <name> <script>` で実行)。`a:lint` / `w:*` の対象は `@ts-items/*` と `website`、`prepare:build` の対象は `@ts-items/*` のみ(`website` には `build` スクリプトが無い)。`bun --filter` は、フィルターに一致した workspace のうち、そのスクリプトを持つものだけで実行し、持たないものは出力なしで飛ばす。現時点の `@ts-items/feature-flags` は `build` を持たないため、`prepare:build` では build されない。なお、そのスクリプトを持たない workspace だけを `--filter` で指定すると `Script "<script>" not found` で失敗(exit 1)する(例: feature-flags は `build` を持たないため、`bun --filter @ts-items/feature-flags build` は失敗する)
 - workspace 単位のスクリプトをルートから実行する場合は `bun --filter <name> <script>` を使う。`bun --cwd <dir> run <script>` の語順では `bun run` のヘルプを表示して exit 0 で終わり、スクリプトは実行されない(bun 1.4.4 で確認。`bun run --cwd <dir> <script>` の語順なら実行される)。check-code などの検証結果は exit code だけで判断せず、テスト件数や lint の出力で実際に実行されたことも確認する
+- AI が Bash で実行する shell はユーザーの profile で初期化されるため、対話向けの設定が非対話の実行にも効く(zsh 5.9 で確認)。zsh の `noclobber` が有効(`clobberempty` は無効)で、`>` で既存の通常ファイル(長さ0のファイルを含む)へ書き出すと `file exists` で失敗し、そのコマンド自体が実行されない(ファイルは前回の内容のまま残る。`>>` での追記と、存在しないファイルへの `>` は成功する)。検証のログをファイルに書き出す場合は、`>|` で明示的に上書きするか、実行ごとに新しいファイル名にする。リポジトリのファイルの作成・書き換えは、リダイレクトではなく Write / Edit で行う。また、`cp` / `rm` / `mv` が対話モード(`-i`)のエイリアスになっていることがあり、非対話の実行では上書き・削除が拒否されても後続の処理が進み、ファイルが元のまま残る。上書き・削除・移動には `/bin/cp -f` / `/bin/rm -f` / `/bin/mv -f` のようにエイリアスを経由しない形を使う(テストの退避・復元の手順は `.claude/rules/test.md` の「修正前のコードでの失敗の確認」を参照)。profile の設定を変えた場合は、この記述を見直す
 - 共有パッケージ(`@ts-items/oxfmt-config` / `@ts-items/oxlint-config`)の `dist/` は git 管理外で、`src/` が変わっても自動では再ビルドされない。ルート・各 workspace の `oxfmt.config.mts` / `oxlint.config.mts` はこの `dist/` を読み込むため、ルートの `bun check-code` 以外で lint / fix を実行する場合(ルートの `bun lint` / `bun fix` / `bun a:lint`、`bun --filter <name> lint`、workspace 単位の `check-code` 等)は、develop の取り込みやブランチの切り替えで共有パッケージの `src/` が変わった後に、先に `bun prepare:build` を実行する。実行しないと古い `dist/` の設定で lint され、変更していないファイルにエラーが出る。ルートの `bun check-code` は `w:test` で全共有パッケージを再ビルドしてから lint し、`bun install` も `prepare:build` を実行するため、いずれの直後も不要
 - ルートの `prepare` はスクリプト名の羅列のみにし(`run-s prepare:husky prepare:build`)、実処理は `prepare:<name>` に定義する
 - `check-code` は `w:test` → `a:lint` の順に直列で実行する。共有パッケージの `test` は `dist/` を再ビルドし、lint は設定ファイル経由でその `dist/` を読み込むため、並列にすると書き換え中の `dist/` を読んで失敗しうる。test を先にすることで、lint は最新の `src/` から build した `dist/` を読む。共有パッケージ単位の `check-code` も同じ理由で `test` → `lint` の順に直列で実行する(`lint:type-check` の対象に自パッケージの `dist/` が含まれるため)
 - `website` の `test` は Storybook のテストを vitest のブラウザモード(Playwright の Chromium、headless)で実行するため、ルートの `w:test` / `check-code` の実行前にブラウザを用意しておく。初回や `playwright` の更新後は `workspaces/applications/website` で `bunx playwright install chromium` を実行する
 - `website` の `check-code`・ルートの `check-code`・CI(`check-website.yml`)は、いずれも `next build` を実行しない(`website` には `build` スクリプトが無い)。サーバー側で動くコード(Node 組み込みモジュールによるファイル読み込み、実行時に決まるパス、環境変数の参照、ページの描画方式に依存する処理)を変更した場合は、`workspaces/applications/website` で `bunx next build` を実行し、exit code だけでなく、警告の有無とルートごとの描画方式(Static / Dynamic)も確認する。警告が出てもビルドは exit 0 で終わるため、出力を読まないと気付けない
+- `website` の visual regression test(VRT)は、既定の `test` とは別の `test:vrt`(基準画像との比較)/ `test:vrt:update`(基準画像の作成・更新)で実行する(設定は `vitest.vrt.config.mts`)。基準画像は各 stories ファイルの隣の `__screenshots__/` に作られるが、保存場所が決まるまではコミットしない(gitignore 済み)。そのため、比較の前に、基準にしたい状態で `test:vrt:update` を実行して手元に作る。OS やブラウザの版の違いで画像が変わらないよう、ブラウザは Docker で起動した Playwright のサーバー(Linux の Chromium)を使う。先に別のターミナルで `bun --filter website test:vrt:server` を実行し、起動したまま `bun --filter website test:vrt` を実行する。`test:vrt:server` はコンテナ内の npx を `/usr/bin/npx` と絶対パスで呼んでいる。`bun run` / `bun --filter` はスクリプト中の `npx` を `bun x` に書き換え、コンテナには bun が無く起動に失敗するため、`npx` に書き換えない(bun 1.4.4 で確認)。基準画像と一致しなかった story の実際の画像(画像の寸法が基準画像と同じ場合は差分の画像も)は `workspaces/applications/website/.vitest/attachments/` に出力される(gitignore 済み)。VRT はルートの `w:test`・`check-code`・CI のいずれにも含まれない。基準画像の作り方と、見た目が変わる変更での確認の手順は `.claude/rules/test.md` を参照
 - workspace 内で build を個別実行する場合は `bun run build`(`bun build` は Bun 組み込みのバンドラーが起動する)
 
 ## 構成
 
 ```
+docs/adr/                   # ADR(過去に決めた判断とその理由)。NNNN-<kebab-case の要約>.md の連番
 scripts/<tool>/<name>/      # ルートの設定からのみ使うスクリプト(例: commitlint の directories)
 workspaces/applications/*   # アプリケーション(例: website)
 workspaces/configurations   # リポジトリ固有の設定(1ディレクトリ1エクスポート)。@ts-items/configurations として workspace 化
@@ -47,6 +50,7 @@ workspaces/feature-flags    # feature flag の定義(website から利用する�
 workspaces/packages/*/*     # 共有パッケージ。カテゴリ/パッケージ名 の2階層(例: configurations/oxfmt-config)
 ```
 
+- 依存の管理方法・ツール構成などの方針を変える前に、`docs/adr/` に同じ対象を扱う ADR が無いか確認する。ADR で見送った方針を採る場合は、ADR の「再検討の条件」に当たるかを確かめ、当たらなければ着手しない
 - ルートの `*.config.mts` は薄いエントリにとどめる。oxfmt / oxlint の共通設定は `@ts-items/oxfmt-config` / `@ts-items/oxlint-config` から import し、このリポジトリ固有の設定(cspell の `packages.txt`、oxlint の `forConfigurationFiles` など)は `workspaces/configurations/<tool>/<name>/` に置く。ルートの設定からのみ使うスクリプトは `scripts/<tool>/<name>/` に置く
 - `workspaces/configurations/` の設定を workspace から使う場合は `"@ts-items/configurations": "workspace:*"` に依存し、`@ts-items/configurations/<tool>` で import する(`<tool>/index.mts` で集約し、公開対象は `workspaces/configurations/package.json` の `exports` に追加)
 - `@ts-items/configurations` は build せず `.mts` を直接 `exports` で公開する。自身の lint 設定を持つ
@@ -64,12 +68,13 @@ workspaces/packages/*/*     # 共有パッケージ。カテゴリ/パッケー�
   - `packages.txt`: パッケージ名・ツール名
   - `domain.txt`: GitHub のオーナー名など、このリポジトリ固有の固有名詞
   - `commands.txt`: ツールのコマンド・オプション・組み込み関数名(例: `bunx`、git の `--oneline`、jq の `ltrimstr`)
+  - `web.txt`: HTML の要素名・属性名など、Web 標準の用語(例: `commandfor`、`noopener`)
 - knip は `tsconfig.json` の `extends` で参照する依存(例: `@tsconfig/strictest`)を使用中と判定するため、`ignoreDependencies` には追加しない。設定ファイル経由でしか参照されず knip が未使用と判定する依存が出た場合に限り、`knip.config.mts` の `ignoreDependencies` に追加する
 - 同じディレクトリ階層に、大文字小文字だけが異なるディレクトリ名・ファイル名を作らない(例: 型の `Dictionary/Dictionary.ts` と値の `dictionary/dictionary.ts`)。1ディレクトリ1エクスポートと、型は UpperCamelCase・値は camelCase という命名規約を組み合わせると、型と値に同じ語を使ったときに起きる。macOS の既定のファイルシステム(大文字小文字を区別しない)では同じパスとして上書きされ、CI(Linux)では別のファイルになる。設計時に変更予定のパスを並べた段階で確認し、値の側を別名にする
 
 ## リリース
 
-共有パッケージ(release-please による版の更新と npm への publish)と `website`(tag と GitHub Release の作成)のリリース運用は `docs/release.md` にまとめている。リリース設定(`release-please-config.json` / `.release-please-manifest.json` / `.github/workflows/release*.yml`)の変更、パッケージの追加、`Release-As` フッター付きのコミットの作成、develop → main の PR 作成・マージ、Release PR の確認・マージ、npm への手動 publish を行う前に読む。
+共有パッケージ(release-please による版の更新と npm への publish)と `website`(tag と GitHub Release の作成)のリリース運用は `docs/release.md` にまとめている。リリース設定(`release-please-config.json` / `.release-please-manifest.json` / `.github/workflows/release*.yml`)の変更、パッケージの追加、`Release-As` フッター付きのコミットの作成、develop → main の PR 作成・マージ、Release PR の確認・マージ、npm への手動 publish を行う前に読む。共有パッケージの配下を変更するコミットの type を決める場合(type によって版が上がるかが決まる)と、共有パッケージ・`website` の依存や設定の宣言をそれらの path の外(ルートの `package.json` 等)へ移す設計をする場合(release-please がどのパッケージを対象にするかと、`website` の tag の作成・リリースノートの抽出は path で決まる)も、事前に読む。
 
 ## 切り出したルール
 
@@ -82,5 +87,5 @@ workspaces/packages/*/*     # 共有パッケージ。カテゴリ/パッケー�
 - `.claude/rules/pr.md`: PR 作成ルール
 - `.claude/rules/publish-packages.md`(`workspaces/packages/**`): 共有パッケージの構成・build・dry run
 - `.claude/rules/secrets.md`: 機密情報の取り扱い
-- `.claude/rules/test.md`(`**/*.stories.{mts,ts,tsx}`・`**/*.test.{mts,ts,tsx}`): テストの書き方(期待値の固定など)
+- `.claude/rules/test.md`(`**/*.stories.{mts,ts,tsx}`・`**/*.test.{mts,ts,tsx}`): テストの書き方(期待値の固定、修正前のコードでの失敗の確認など)。テストファイルを開かずに、追跡対象のファイルを一時的に書き戻してテストを実行する場合も、書き戻す前に読む
 - `.claude/rules/worktree.md`: 新規実装・別タスクに着手する際の git worktree での作業(作業場所の判定・作成・連携ファイルの扱い)

@@ -17,21 +17,23 @@ export const generateMetadata = async (props: Props): Promise<Metadata> => {
   if (!hasLocale(routing.locales, locale)) {
     notFound()
   }
-  const translate = await getTranslations({ locale, namespace: "pages.home" })
+  const pagesTranslate = await getTranslations({ locale, namespace: "pages" })
 
   return {
     // 説明文の meta タグは改行できないため、<br> を半角スペースに置き換える
-    description: translate.markup("pageDescription", { br: () => " " }),
-    title: translate("pageTitle"),
+    description: pagesTranslate.markup("home.pageDescription", { br: () => " " }),
+    title: pagesTranslate("home.pageTitle"),
   }
 }
 
 const Page = async (): Promise<ReactNode> => {
-  const [packageTranslate, oxfmtConfigVersion, oxlintConfigVersion] = await Promise.all([
-    getTranslations("packages"),
-    getPackageVersion("oxfmt-config"),
-    getPackageVersion("oxlint-config"),
-  ])
+  const [packageTranslate, oxfmtConfigVersion, oxlintConfigVersion, reactTypesVersion] =
+    await Promise.all([
+      getTranslations("packages"),
+      getPackageVersion("oxfmt-config"),
+      getPackageVersion("oxlint-config"),
+      getPackageVersion("react-types"),
+    ])
 
   return (
     <Home
@@ -41,6 +43,7 @@ const Page = async (): Promise<ReactNode> => {
         versionTexts: {
           "oxfmt-config": oxfmtConfigVersion,
           "oxlint-config": oxlintConfigVersion,
+          "react-types": reactTypesVersion,
         },
       })}
     />
