@@ -1,4 +1,6 @@
 bunx
+clobberempty
 ltrimstr
+noclobber
 oneline
 worktrees
