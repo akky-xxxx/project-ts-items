@@ -48,7 +48,7 @@
     "@ts-items/oxlint-config": "workspace:*",
     "@tsconfig/strictest": "2.0.9",
     "@types/bun": "1.4.4",
-    "@types/react": "19.3.0",
+    "@types/react": "19.3.3",
     "@types/react-18": "npm:@types/react@18.3.31",
     "cspell": "10.5.1",
     "knip": "6.45.1",
