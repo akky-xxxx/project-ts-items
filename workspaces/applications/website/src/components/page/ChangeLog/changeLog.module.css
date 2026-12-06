@@ -1,0 +1,46 @@
+.root {
+  display: grid;
+  margin-inline: auto;
+  max-width: var(--contents-max-width);
+  padding-block: 3.6rem;
+  row-gap: 3.6rem;
+}
+
+.currentPage {
+  text-align: right;
+}
+
+.logs {
+  display: grid;
+  list-style: none;
+  margin-block: 0;
+  padding-left: 0;
+  row-gap: 1rem;
+}
+
+.logItem {
+  @media (--small) {
+    align-items: center;
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    display: grid;
+    height: 4.8rem;
+  }
+}
+
+.pagination {
+  align-items: center;
+  display: flex;
+  justify-content: center;
+  list-style: none;
+  margin-block: 0;
+  padding-left: 0;
+
+  @media (--medium) or (--large) {
+    column-gap: 1rem;
+  }
+
+  @media (--small) {
+    column-gap: 1.6rem;
+  }
+}
