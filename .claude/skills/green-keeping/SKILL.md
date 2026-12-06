@@ -36,7 +36,7 @@ description:
 
 - npm パッケージ: ルートで `bun outdated -r` を実行する(ルートと全 workspace を対象にする)。`Update` / `Latest` 列の `*` は、`minimumReleaseAge` により真の最新ではない版であることを示す
 - GitHub Actions: `.github/**` の `uses:` に書かれている action ごとに、`tags="$(gh api --paginate repos/<owner>/<repo>/tags --jq '.[].name')" && printf '%s\n' "$tags" | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -1` で、安定版の完全な版タグ(`vX.Y.Z`)のうち最新のものを確認する。終了コードが 0 以外ならタグの取得エラー、終了コードが 0 で出力が空なら該当するタグなし、として区別して棚卸しに記録する。更新後の `uses:` も完全な版タグで参照する(`$/.github/actions/*` はリポジトリ内の composite action のため対象外)
-- Node: `curl -fsSL https://nodejs.org/dist/index.json | jq -r '.[].version' | grep '^v<major>\.' | head -1` で、`.node-version` と同じ major の最新版を確認する
+- Node: `versions="$(fnm ls-remote)" && printf '%s\n' "$versions" | grep -E '^v<major>\.' | sort -V | tail -1` で、`.node-version` と同じ major の最新版を確認する。LTS の版は `v26.14.0 (Lithium)` のように、末尾にコードネームが付く。終了コードが 0 以外なら版の一覧の取得エラー、終了コードが 0 で出力が空なら該当する版なし、として区別して棚卸しに記録する
 
 ### 3. 更新方針を提示して承認を得る
 
