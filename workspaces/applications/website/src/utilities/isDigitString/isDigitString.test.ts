@@ -4,8 +4,9 @@ import { isDigitString } from "./isDigitString.ts"
 
 describe(isDigitString, () => {
   it.each([
-    ["1桁", "0"],
+    ["1桁", "1"],
     ["複数桁", "123"],
+    ["末尾が0", "10"],
     ["先頭が0", "007"],
     ["Number の安全な整数の範囲を超える桁数", "12345678901234567890"],
   ])("%s(%o)のとき、true を返す", (_, value) => {
@@ -15,6 +16,8 @@ describe(isDigitString, () => {
   it.each([
     ["undefined", undefined],
     ["空文字", ""],
+    ["0", "0"],
+    ["0のみの複数桁", "000"],
     ["負の数", "-1"],
     ["符号付き", "+1"],
     ["小数", "1.5"],
