@@ -56,6 +56,7 @@ description:
 
 1. 更新する
    - npm パッケージ: `package.json` の版を書き換え、ルートで `bun install` を実行して `bun.lock` に反映する。版を揃える依存は、宣言しているすべての workspace を同じコミットで更新する(ADR 0001)。公開パッケージの `dependencies` は `^` 付きの範囲を保つ(`.claude/rules/publish-packages.md`)
+     - `playwright` を更新する場合は、`website` の `test:vrt:server` に書かれている Docker イメージのタグ(`mcr.microsoft.com/playwright:v<版>-noble`)と `playwright@<版>` も同じ版に書き換え、同じコミットに含める。スクリプト中の版は `bun outdated` では検出されず、書き換えないと VRT の撮影に使うブラウザの版が `playwright` とずれる
    - GitHub Actions: `uses:` のタグを書き換え、`gh actions-lock` で `.github/workflows/actions.lock` を更新する(`.claude/rules/github-actions.md`)
    - Node: `.node-version` を書き換え、使っているバージョンマネージャ(fnm 等)でその版を有効にする
 2. 検証する(下記「検証」)。失敗した場合は、原因と対応方針(コードの修正・版を留める等)を提示し、承認を得てから対応する。更新に伴うコードの修正は、意図が別であれば別のコミットにしてよい(`.claude/rules/commit.md`)
