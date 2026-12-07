@@ -1,4 +1,4 @@
-import type { OxlintCategory } from "../../components/page/OxlintConfigBaseConfigRules/OxlintCategory/OxlintCategory.ts"
+import type { OxlintCategory } from "../../types/OxlintCategory/OxlintCategory.ts"
 
 export const BASE_CONFIG_CATEGORIES = [
   "eslint",
