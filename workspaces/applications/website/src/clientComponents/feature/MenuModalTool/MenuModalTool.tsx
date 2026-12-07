@@ -4,14 +4,13 @@ import { LANGUAGE_ITEMS } from "../../../constants/LANGUAGE_ITEMS/LANGUAGE_ITEMS
 import { useTool } from "../../../utilities/useTool/useTool.ts"
 import { OptionSwitcher } from "../OptionSwitcher/OptionSwitcher.tsx"
 
-import type { themeSchema } from "../../../schemas/themeSchema/themeSchema.ts"
+import type { Theme } from "../../../types/Theme/Theme.ts"
 import type { FC } from "react"
-import type * as z from "zod/mini"
 
 import styles from "./menuModalTool.module.css"
 
 type Props = {
-  theme: z.output<typeof themeSchema>
+  theme: Theme
 }
 
 export const MenuModalTool: FC<Props> = (props) => {

@@ -5,14 +5,13 @@ import { LANGUAGE_ITEMS } from "../../../constants/LANGUAGE_ITEMS/LANGUAGE_ITEMS
 import { useTool } from "../../../utilities/useTool/useTool.ts"
 import { OptionSwitcher } from "../OptionSwitcher/OptionSwitcher.tsx"
 
-import type { themeSchema } from "../../../schemas/themeSchema/themeSchema.ts"
+import type { Theme } from "../../../types/Theme/Theme.ts"
 import type { FC } from "react"
-import type * as z from "zod/mini"
 
 import styles from "./headerTool.module.css"
 
 type Props = {
-  theme: z.output<typeof themeSchema>
+  theme: Theme
 }
 
 const LANGUAGE_POPOVER_TARGET_ID = "language"

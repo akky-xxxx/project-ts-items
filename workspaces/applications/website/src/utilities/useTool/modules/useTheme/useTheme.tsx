@@ -9,14 +9,14 @@ import { setTheme } from "./actions/setTheme/setTheme.ts"
 import { getCurrentThemeIcon } from "./modules/getCurrentThemeIcon/getCurrentThemeIcon.tsx"
 
 import type { OptionSwitcher } from "../../../../clientComponents/feature/OptionSwitcher/OptionSwitcher.tsx"
+import type { Theme } from "../../../../types/Theme/Theme.ts"
 import type { ComponentProps } from "react"
-import type * as z from "zod/mini"
 
 type Input = {
   darkThemeText: string
   lightThemeText: string
   systemThemeText: string
-  theme: z.output<typeof themeSchema>
+  theme: Theme
 }
 
 export const useTheme = (input: Input) => {
