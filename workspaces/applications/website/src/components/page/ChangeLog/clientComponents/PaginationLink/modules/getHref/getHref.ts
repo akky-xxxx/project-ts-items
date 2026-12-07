@@ -1,8 +1,7 @@
-import type { changeLogQueryKeySchema } from "../../../../../../../schemas/changeLogQueryKeySchema/changeLogQueryKeySchema.ts"
+import type { ChangeLogQueryKey } from "../../../../../../../types/ChangeLogQueryKey/ChangeLogQueryKey.ts"
 import type { ReadonlyURLSearchParams } from "next/dist/client/components/readonly-url-search-params"
-import type * as z from "zod/mini"
 
-const PAGE_KEY = "page" satisfies z.output<typeof changeLogQueryKeySchema>
+const PAGE_KEY = "page" satisfies ChangeLogQueryKey
 
 type Input = {
   page: string
