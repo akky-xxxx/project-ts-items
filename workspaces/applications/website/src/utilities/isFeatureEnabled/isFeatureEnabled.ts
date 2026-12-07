@@ -1,9 +1,7 @@
 import { loadData } from "./modules/loadData/loadData.ts"
 
-import type { featureFlagSchema } from "@ts-items/feature-flags/website"
-import type * as z from "zod/mini"
+import type { FeatureName } from "../../types/FeatureName/FeatureName.ts"
 
-type FeatureName = keyof z.output<typeof featureFlagSchema>
 type IsFeatureEnabled = (featureName: FeatureName) => Promise<boolean>
 
 export const isFeatureEnabled: IsFeatureEnabled = async (featureName) => {
