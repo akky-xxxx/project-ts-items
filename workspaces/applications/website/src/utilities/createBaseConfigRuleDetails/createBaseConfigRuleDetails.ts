@@ -1,6 +1,6 @@
 import { baseConfig } from "@ts-items/oxlint-config"
 
-import { categorySchema } from "../../components/page/OxlintConfigBaseConfigRules/schema/categorySchema/categorySchema.ts"
+import { oxlintCategorySchema } from "../../components/page/OxlintConfigBaseConfigRules/schema/oxlintCategorySchema/oxlintCategorySchema.ts"
 import { parseRuleConfiguration } from "../parseRuleConfiguration/parseRuleConfiguration.ts"
 
 import type { Category } from "../../components/page/OxlintConfigBaseConfigRules/Category/Category.ts"
@@ -28,7 +28,7 @@ export const createBaseConfigRuleDetails: CreateBaseConfigRuleDetails = () =>
       currentValue.ruleName.indexOf("/"),
     )
 
-    const parsedResult = categorySchema.safeParse(category)
+    const parsedResult = oxlintCategorySchema.safeParse(category)
 
     if (parsedResult.success) {
       previousValue[parsedResult.data].push(currentValue)

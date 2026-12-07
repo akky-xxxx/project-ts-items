@@ -1,4 +1,4 @@
-import type { categorySchema } from "../schema/categorySchema/categorySchema.ts"
+import type { oxlintCategorySchema } from "../schema/oxlintCategorySchema/oxlintCategorySchema.ts"
 import type * as z from "zod/mini"
 
-export type Category = z.output<typeof categorySchema>
+export type Category = z.output<typeof oxlintCategorySchema>
