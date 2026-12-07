@@ -1,12 +1,11 @@
 import { isFeatureEnabled } from "../../../utilities/isFeatureEnabled/isFeatureEnabled.ts"
 
-import type { featureFlagSchema } from "@ts-items/feature-flags/website"
+import type { FeatureName } from "../../../types/FeatureName/FeatureName.ts"
 import type { ReactNode } from "react"
-import type * as z from "zod/mini"
 
 type Props = {
   currentFeatureElement?: ReactNode
-  featureName: keyof z.output<typeof featureFlagSchema>
+  featureName: FeatureName
   newFeatureElement: ReactNode
 }
 type FetchedFeatureEnabledType = (props: Props) => Promise<ReactNode>

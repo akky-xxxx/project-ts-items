@@ -1,13 +1,12 @@
-import type { changeLogQueryKeySchema } from "../../../../../../../schemas/changeLogQueryKeySchema/changeLogQueryKeySchema.ts"
-import type * as z from "zod/mini"
+import type { ChangeLogQueryKey } from "../../../../../../../types/ChangeLogQueryKey/ChangeLogQueryKey.ts"
 
-const PAGE_KEY = "page" satisfies z.output<typeof changeLogQueryKeySchema>
+const PAGE_KEY = "page" satisfies ChangeLogQueryKey
 
 type Input = {
   newValue: string
   pathname: string
   searchParams: string
-  updateTargetKey: z.output<typeof changeLogQueryKeySchema>
+  updateTargetKey: ChangeLogQueryKey
 }
 export const createReplacePath = (input: Input) => {
   const { newValue, pathname, searchParams, updateTargetKey } = input

@@ -3,14 +3,13 @@ import { MoonIcon } from "../../../../../../components/icons/MoonIcon/MoonIcon.t
 import { SunIcon } from "../../../../../../components/icons/SunIcon/SunIcon.tsx"
 import { THEME_SWITCHER_ICON_PROPS } from "../../../../../../constants/THEME_SWITCHER_ICON_PROPS/THEME_SWITCHER_ICON_PROPS.ts"
 
-import type { themeSchema } from "../../../../../../schemas/themeSchema/themeSchema.ts"
-import type * as z from "zod/mini"
+import type { Theme } from "../../../../../../types/Theme/Theme.ts"
 
 type Input = {
   darkThemeText: string
   lightThemeText: string
   systemThemeText: string
-  theme: z.output<typeof themeSchema>
+  theme: Theme
 }
 
 /**
