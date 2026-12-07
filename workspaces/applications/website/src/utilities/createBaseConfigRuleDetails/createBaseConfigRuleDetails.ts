@@ -3,9 +3,7 @@ import { baseConfig } from "@ts-items/oxlint-config"
 import { categorySchema } from "../../components/page/OxlintConfigBaseConfigRules/schema/categorySchema/categorySchema.ts"
 import { parseRuleConfiguration } from "../parseRuleConfiguration/parseRuleConfiguration.ts"
 
-import type * as z from "zod/mini"
-
-type Category = z.output<typeof categorySchema>
+import type { Category } from "../../components/page/OxlintConfigBaseConfigRules/Category/Category.ts"
 
 const FIRST_CHARACTER_INDEX = 0
 const allRules = Object.keys(baseConfig.rules).map((ruleName) =>
