@@ -4,10 +4,7 @@ import { cookies } from "next/headers"
 
 import { COOKIE_KEY_THEME } from "../../../../../../constants/COOKIE_KEYS/COOKIE_KEYS.ts"
 
-import type { themeSchema } from "../../../../../../schemas/themeSchema/themeSchema.ts"
-import type * as z from "zod/mini"
-
-type Theme = z.output<typeof themeSchema>
+import type { Theme } from "../../../../../../types/Theme/Theme.ts"
 
 const THEME_SET = new Set<string>(["dark", "light", "system"] satisfies Theme[])
 const A_YEAR = 31_536_000

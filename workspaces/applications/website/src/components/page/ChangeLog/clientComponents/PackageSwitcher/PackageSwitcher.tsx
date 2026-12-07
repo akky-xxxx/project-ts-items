@@ -3,12 +3,10 @@
 import { RadioGroup } from "../../../../ui/RadioGroup/RadioGroup.tsx"
 import { usePackageSwitcher } from "./usePackageSwitcher.ts"
 
-import type { packageNameSchema } from "../../../../../schemas/packageNameSchema/packageNameSchema.ts"
 import type { PackageName } from "../../../../../types/PackageName/PackageName.ts"
 import type { FC } from "react"
-import type * as z from "zod/mini"
 
-const DEFAULT_PACKAGE_NAME = "oxlint-config" satisfies z.output<typeof packageNameSchema>
+const DEFAULT_PACKAGE_NAME = "oxlint-config" satisfies PackageName
 
 type Props = {
   selectedPackageName: PackageName | undefined

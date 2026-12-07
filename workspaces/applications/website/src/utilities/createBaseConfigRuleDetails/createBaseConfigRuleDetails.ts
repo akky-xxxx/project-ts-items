@@ -1,17 +1,15 @@
 import { baseConfig } from "@ts-items/oxlint-config"
 
-import { categorySchema } from "../../components/page/OxlintConfigBaseConfigRules/schema/categorySchema/categorySchema.ts"
+import { oxlintCategorySchema } from "../../schemas/oxlintCategorySchema/oxlintCategorySchema.ts"
 import { parseRuleConfiguration } from "../parseRuleConfiguration/parseRuleConfiguration.ts"
 
-import type * as z from "zod/mini"
-
-type Category = z.output<typeof categorySchema>
+import type { OxlintCategory } from "../../types/OxlintCategory/OxlintCategory.ts"
 
 const FIRST_CHARACTER_INDEX = 0
 const allRules = Object.keys(baseConfig.rules).map((ruleName) =>
   parseRuleConfiguration(baseConfig.rules, ruleName),
 )
-type OxlintConfigBaseRuleDetailsRecord = Record<Category, typeof allRules>
+type OxlintConfigBaseRuleDetailsRecord = Record<OxlintCategory, typeof allRules>
 type CreateBaseConfigRuleDetails = () => OxlintConfigBaseRuleDetailsRecord
 
 /** reduce で破壊的に push するため、呼び出しごとに新しい object を作る */
@@ -30,7 +28,7 @@ export const createBaseConfigRuleDetails: CreateBaseConfigRuleDetails = () =>
       currentValue.ruleName.indexOf("/"),
     )
 
-    const parsedResult = categorySchema.safeParse(category)
+    const parsedResult = oxlintCategorySchema.safeParse(category)
 
     if (parsedResult.success) {
       previousValue[parsedResult.data].push(currentValue)

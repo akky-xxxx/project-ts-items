@@ -6,13 +6,12 @@ import { fetchLogData } from "./modules/fetchLogData/fetchLogData.ts"
 import { parseBySchema } from "./modules/parseBySchema/parseBySchema.ts"
 import { parsePage } from "./modules/parsePage/parsePage.ts"
 
-import type { changeLogQueryKeySchema } from "../../../schemas/changeLogQueryKeySchema/changeLogQueryKeySchema.ts"
+import type { ChangeLogQueryKey } from "../../../types/ChangeLogQueryKey/ChangeLogQueryKey.ts"
 import type { ReactNode } from "react"
-import type * as z from "zod/mini"
 
 const DEFAULT_PAGE = 1
 
-type QueryKey = z.output<typeof changeLogQueryKeySchema>
+type QueryKey = ChangeLogQueryKey
 type Props = {
   searchParams: Promise<Partial<Record<QueryKey, string>>>
 }
