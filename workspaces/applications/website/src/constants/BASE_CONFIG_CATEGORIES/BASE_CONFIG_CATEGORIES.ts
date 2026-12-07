@@ -1,4 +1,4 @@
-import type { Category } from "../../components/page/OxlintConfigBaseConfigRules/Category/Category.ts"
+import type { OxlintCategory } from "../../components/page/OxlintConfigBaseConfigRules/OxlintCategory/OxlintCategory.ts"
 
 export const BASE_CONFIG_CATEGORIES = [
   "eslint",
@@ -6,4 +6,4 @@ export const BASE_CONFIG_CATEGORIES = [
   "unicorn",
   "import",
   "oxc",
-] as const satisfies Category[]
+] as const satisfies OxlintCategory[]
