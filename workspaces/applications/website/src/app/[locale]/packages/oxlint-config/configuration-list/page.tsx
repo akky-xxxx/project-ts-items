@@ -44,7 +44,7 @@ const Page = async (): Promise<ReactNode> => {
 
   return (
     <DocsPageLayout tocElement={<Toc items={items} />}>
-      <OxfmtConfigConfigurationList />
+      <OxfmtConfigConfigurationList configPresets={configPresets} />
     </DocsPageLayout>
   )
 }

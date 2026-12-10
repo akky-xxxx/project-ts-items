@@ -1,19 +1,23 @@
-import { getTranslations } from "next-intl/server"
+import { useTranslations } from "next-intl"
 import { Fragment } from "react"
 
-import { getConfigPresets } from "../../../utilities/getConfigPresets/getConfigPresets.ts"
 import { Link } from "../../../utilities/navigation/navigation.ts"
 import { renderLineBreak } from "../../../utilities/renderLineBreak/renderLineBreak.tsx"
 import { Section } from "../../ui/docsElements/docsElements.tsx"
 import { Heading } from "../../ui/Heading/Heading.tsx"
 
+import type { getConfigPresets } from "../../../utilities/getConfigPresets/getConfigPresets.ts"
 import type { FC } from "react"
+
+type Props = {
+  configPresets: Awaited<ReturnType<typeof getConfigPresets>>
+}
 
 const HREF_BASE = "/packages/oxlint-config/configuration-list"
 
-export const OxfmtConfigConfigurationList: FC = async () => {
-  const pagesTranslate = await getTranslations("pages")
-  const configPresets = await getConfigPresets()
+export const OxfmtConfigConfigurationList: FC<Props> = (props) => {
+  const { configPresets } = props
+  const pagesTranslate = useTranslations("pages")
 
   return (
     <Fragment>
