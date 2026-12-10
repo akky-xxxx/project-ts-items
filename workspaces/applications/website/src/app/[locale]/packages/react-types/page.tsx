@@ -29,7 +29,7 @@ export const generateMetadata = async (props: Props): Promise<Metadata> => {
 
 const Page = async (): Promise<ReactNode> => {
   const pagesTranslate = await getTranslations("pages")
-  const packageName = PACKAGE_MASTER["react-types"].name
+  const { name: packageName } = PACKAGE_MASTER["react-types"]
   const items = [
     {
       anchor: `#${packageName}`,

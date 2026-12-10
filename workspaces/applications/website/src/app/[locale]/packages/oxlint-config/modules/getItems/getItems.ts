@@ -7,6 +7,7 @@ import type { createTranslator, Messages } from "next-intl"
 import type { ComponentProps } from "react"
 
 type Items = ComponentProps<typeof DocsNavigationUl>["items"]
+
 type Input = {
   pagesTranslate: ReturnType<typeof createTranslator<Messages, "pages">>
 }
@@ -15,24 +16,26 @@ type GetItems = (input: Input) => Output
 
 export const getItems: GetItems = async (input) => {
   const { pagesTranslate } = input
+  const { name: packageName } = PACKAGE_MASTER["oxlint-config"]
+  const packageRootHref = `/packages/${packageName}/`
 
   const items: Items = [
     {
-      href: `/packages/${PACKAGE_MASTER["oxlint-config"].name}/`,
+      href: packageRootHref,
       text: pagesTranslate("oxlintConfigHome.pageTitle"),
     },
     {
-      href: `/packages/${PACKAGE_MASTER["oxlint-config"].name}/quickstart/`,
+      href: `${packageRootHref}quickstart/`,
       text: pagesTranslate("oxlintConfigQuickstart.pageTitle"),
     },
   ]
 
   if (await isFeatureEnabled("oxlintDetailPagesFeature")) {
     items.push({
-      href: `/packages/${PACKAGE_MASTER["oxlint-config"].name}/configuration-list/`,
+      href: `${packageRootHref}configuration-list/`,
       items: [
         {
-          href: `/packages/${PACKAGE_MASTER["oxlint-config"].name}/configuration-list/base-config-rules/`,
+          href: `${packageRootHref}configuration-list/base-config-rules/`,
           text: CONFIG_NAMES.baseConfig,
         },
       ],
