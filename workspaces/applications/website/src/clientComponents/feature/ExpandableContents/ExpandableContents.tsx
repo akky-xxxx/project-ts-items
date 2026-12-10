@@ -2,6 +2,7 @@
 
 import { ViewTransition } from "react"
 
+import { ChevronIcon } from "../../../components/icons/ChevronIcon/ChevronIcon.tsx"
 import { useExpandableContents } from "./useExpandableContents.ts"
 
 import type { FcWithChildren } from "@ts-items/react-types"
@@ -46,6 +47,8 @@ export const ExpandableContents: FcWithChildren<Props> = (props) => {
           onClick={handleToggle}
         >
           {buttonLabelText}
+
+          <ChevronIcon className={styles.chevron} />
         </button>
       </div>
     </div>
