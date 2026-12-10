@@ -1,0 +1,1 @@
+export const FIRST_CHARACTER_INDEX = 0

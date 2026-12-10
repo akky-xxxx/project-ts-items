@@ -1,11 +1,11 @@
 import { baseConfig } from "@ts-items/oxlint-config"
 
+import { FIRST_CHARACTER_INDEX } from "../../constants/FIRST_CHARACTER_INDEX/FIRST_CHARACTER_INDEX.ts"
 import { oxlintCategorySchema } from "../../schemas/oxlintCategorySchema/oxlintCategorySchema.ts"
 import { parseRuleConfiguration } from "../parseRuleConfiguration/parseRuleConfiguration.ts"
 
 import type { OxlintCategory } from "../../types/OxlintCategory/OxlintCategory.ts"
 
-const FIRST_CHARACTER_INDEX = 0
 const allRules = Object.keys(baseConfig.rules).map((ruleName) =>
   parseRuleConfiguration(baseConfig.rules, ruleName),
 )
