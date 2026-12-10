@@ -12,12 +12,13 @@ import type { FC } from "react"
 
 export const OxlintConfigHome: FC = () => {
   const pagesTranslate = useTranslations("pages")
+  const { name: packageName } = PACKAGE_MASTER["oxlint-config"]
 
   return (
     <Fragment>
       <Heading1WrapperWithIcon iconNode={LINT_ICON_ELEMENT}>
-        <Heading headingTag="h1" id={PACKAGE_MASTER["oxlint-config"].name}>
-          {PROJECT_NAME}/{PACKAGE_MASTER["oxlint-config"].name}
+        <Heading headingTag="h1" id={packageName}>
+          {PROJECT_NAME}/{packageName}
         </Heading>
       </Heading1WrapperWithIcon>
 

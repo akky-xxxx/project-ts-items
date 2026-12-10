@@ -28,7 +28,7 @@ export const generateMetadata = async (props: Props): Promise<Metadata> => {
 
 const Page = async (): Promise<ReactNode> => {
   const pagesTranslate = await getTranslations("pages")
-  const packageName = PACKAGE_MASTER["oxfmt-config"].name
+  const { name: packageName } = PACKAGE_MASTER["oxfmt-config"]
   const items = [
     {
       anchor: `#${packageName}`,

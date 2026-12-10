@@ -12,12 +12,13 @@ import type { FC } from "react"
 
 export const ReactTypesHome: FC = () => {
   const pagesTranslate = useTranslations("pages")
+  const { name: packageName } = PACKAGE_MASTER["react-types"]
 
   return (
     <Fragment>
       <Heading1WrapperWithIcon iconNode={TYPES_ICON_ELEMENT}>
-        <Heading headingTag="h1" id={PACKAGE_MASTER["react-types"].name}>
-          {PROJECT_NAME}/{PACKAGE_MASTER["react-types"].name}
+        <Heading headingTag="h1" id={packageName}>
+          {PROJECT_NAME}/{packageName}
         </Heading>
       </Heading1WrapperWithIcon>
 

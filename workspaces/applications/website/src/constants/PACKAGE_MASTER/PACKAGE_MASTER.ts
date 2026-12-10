@@ -9,20 +9,24 @@ type PackageRecord = {
   name: PackageName
 }
 
+const OXFMT_CONFIG = "oxfmt-config" satisfies PackageName
+const OXLINT_CONFIG = "oxlint-config" satisfies PackageName
+const REACT_TYPES = "react-types" satisfies PackageName
+
 export const PACKAGE_MASTER = {
-  "oxfmt-config": {
+  [OXFMT_CONFIG]: {
     description: "oxfmt-config.description",
     logoImagePath: LOGO_IMAGE_PATHS.formatter,
-    name: "oxfmt-config",
+    name: OXFMT_CONFIG,
   },
-  "oxlint-config": {
+  [OXLINT_CONFIG]: {
     description: "oxlint-config.description",
     logoImagePath: LOGO_IMAGE_PATHS.linter,
-    name: "oxlint-config",
+    name: OXLINT_CONFIG,
   },
-  "react-types": {
+  [REACT_TYPES]: {
     description: "react-types.description",
     logoImagePath: LOGO_IMAGE_PATHS.types,
-    name: "react-types",
+    name: REACT_TYPES,
   },
 } as const satisfies Record<PackageName, PackageRecord>
