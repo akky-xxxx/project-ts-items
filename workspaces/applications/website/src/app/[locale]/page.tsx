@@ -5,7 +5,7 @@ import { notFound } from "next/navigation"
 import { Home } from "../../components/page/Home/Home.tsx"
 import { routing } from "../../i18n/constants/routing/routing.ts"
 import { buildPackageCardItems } from "../../utilities/buildPackageCardItems/buildPackageCardItems.tsx"
-import { getPackageVersion } from "../../utilities/getPackageVersion/getPackageVersion.ts"
+import { getAllPackagesVersion } from "../../utilities/getAllPackagesVersion/getAllPackagesVersion.ts"
 
 import type { Metadata } from "next"
 import type { ReactNode } from "react"
@@ -27,13 +27,8 @@ export const generateMetadata = async (props: Props): Promise<Metadata> => {
 }
 
 const Page = async (): Promise<ReactNode> => {
-  const [packageTranslate, oxfmtConfigVersion, oxlintConfigVersion, reactTypesVersion] =
-    await Promise.all([
-      getTranslations("packages"),
-      getPackageVersion("oxfmt-config"),
-      getPackageVersion("oxlint-config"),
-      getPackageVersion("react-types"),
-    ])
+  const [packageTranslate, { oxfmtConfigVersion, oxlintConfigVersion, reactTypesVersion }] =
+    await Promise.all([getTranslations("packages"), getAllPackagesVersion()])
 
   return (
     <Home
