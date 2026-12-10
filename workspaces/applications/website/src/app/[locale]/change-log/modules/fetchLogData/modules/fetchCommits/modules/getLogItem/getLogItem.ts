@@ -8,8 +8,9 @@ type GetLogItem = (commit: GitHubCommit) => LogItem
 export const getLogItem: GetLogItem = (commit) => {
   const {
     html_url,
-    commit: { message },
+    commit: { committer, message },
   } = commit
+  console.log(committer?.date)
 
   return {
     displayText: message.split("\n")[FIRST_LINE_INDEX] ?? "",
