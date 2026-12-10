@@ -30,22 +30,20 @@ export const getItems: GetItems = async (input) => {
     },
   ]
 
-  if (await isFeatureEnabled("oxlintDetailPagesFeature")) {
-    const configPresets = await getConfigPresets()
-    const detailSubItems = configPresets.map((datum) => {
-      const { configName, link } = datum
+  const configPresets = await getConfigPresets()
+  const detailSubItems = configPresets.map((datum) => {
+    const { configName, link } = datum
 
-      return {
-        href: `/packages/${packageName}/configuration-list/${link}-rules/`,
-        text: configName,
-      }
-    })
-    items.push({
-      href: `/packages/${packageName}/configuration-list/`,
-      items: detailSubItems,
-      text: pagesTranslate("oxlintConfigConfigurationList.pageTitle"),
-    } satisfies NonNullable<Items>[number])
-  }
+    return {
+      href: `/packages/${packageName}/configuration-list/${link}-rules/`,
+      text: configName,
+    }
+  })
+  items.push({
+    href: `/packages/${packageName}/configuration-list/`,
+    items: detailSubItems,
+    text: pagesTranslate("oxlintConfigConfigurationList.pageTitle"),
+  } satisfies NonNullable<Items>[number])
 
   return items
 }

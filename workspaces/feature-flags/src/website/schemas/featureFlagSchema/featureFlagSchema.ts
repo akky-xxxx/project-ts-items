@@ -7,7 +7,6 @@ type FeatureFlagShape = Record<string, (typeof FEATURE_FLAG_STATUSES)[number]>
 export const featureFlagSchema = z.partial(
   z.object({
     changeLogPagesFeature: z.enum(FEATURE_FLAG_STATUSES),
-    oxlintDetailPagesFeature: z.enum(FEATURE_FLAG_STATUSES),
     oxlintNextDetailPagesFeature: z.enum(FEATURE_FLAG_STATUSES),
     oxlintReactDetailPagesFeature: z.enum(FEATURE_FLAG_STATUSES),
     oxlintStorybookDetailPagesFeature: z.enum(FEATURE_FLAG_STATUSES),
