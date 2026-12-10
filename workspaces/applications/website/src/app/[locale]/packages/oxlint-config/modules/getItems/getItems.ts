@@ -1,5 +1,5 @@
-import { CONFIG_NAMES } from "../../../../../../constants/CONFIG_NAMES/CONFIG_NAMES.ts"
 import { PACKAGE_MASTER } from "../../../../../../constants/PACKAGE_MASTER/PACKAGE_MASTER.ts"
+import { getConfigPresets } from "../../../../../../utilities/getConfigPresets/getConfigPresets.ts"
 import { isFeatureEnabled } from "../../../../../../utilities/isFeatureEnabled/isFeatureEnabled.ts"
 
 import type { DocsNavigationUl } from "../../../../../../components/ui/DocsNavigationUl/DocsNavigationUl.tsx"
@@ -31,16 +31,20 @@ export const getItems: GetItems = async (input) => {
   ]
 
   if (await isFeatureEnabled("oxlintDetailPagesFeature")) {
-    items.push({
-      href: `${packageRootHref}configuration-list/`,
-      items: [
-        {
-          href: `${packageRootHref}configuration-list/base-config-rules/`,
-          text: CONFIG_NAMES.baseConfig,
-        },
-      ],
-      text: pagesTranslate("oxlintConfigConfigurationList.pageTitle"),
+    const configPresets = await getConfigPresets()
+    const detailSubItems = configPresets.map((datum) => {
+      const { configName, link } = datum
+
+      return {
+        href: `/packages/${packageName}/configuration-list/${link}-rules/`,
+        text: configName,
+      }
     })
+    items.push({
+      href: `/packages/${packageName}/configuration-list/`,
+      items: detailSubItems,
+      text: pagesTranslate("oxlintConfigConfigurationList.pageTitle"),
+    } satisfies NonNullable<Items>[number])
   }
 
   return items
