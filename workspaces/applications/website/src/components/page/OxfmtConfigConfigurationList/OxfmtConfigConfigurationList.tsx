@@ -1,18 +1,19 @@
-import { useTranslations } from "next-intl"
+import { getTranslations } from "next-intl/server"
 import { Fragment } from "react"
 
+import { getConfigPresets } from "../../../utilities/getConfigPresets/getConfigPresets.ts"
 import { Link } from "../../../utilities/navigation/navigation.ts"
 import { renderLineBreak } from "../../../utilities/renderLineBreak/renderLineBreak.tsx"
 import { Section } from "../../ui/docsElements/docsElements.tsx"
 import { Heading } from "../../ui/Heading/Heading.tsx"
-import { CONFIG_DATA } from "./constants/CONFIG_DATA/CONFIG_DATA.ts"
 
 import type { FC } from "react"
 
 const HREF_BASE = "/packages/oxlint-config/configuration-list"
 
-export const OxfmtConfigConfigurationList: FC = () => {
-  const pagesTranslate = useTranslations("pages")
+export const OxfmtConfigConfigurationList: FC = async () => {
+  const pagesTranslate = await getTranslations("pages")
+  const configPresets = await getConfigPresets()
 
   return (
     <Fragment>
@@ -26,8 +27,8 @@ export const OxfmtConfigConfigurationList: FC = () => {
         })}
       </p>
 
-      {CONFIG_DATA.map((datum) => {
-        const { configName, descriptionKey, link } = datum
+      {configPresets.map((configPreset) => {
+        const { configName, descriptionKey, link } = configPreset
         const href = `${HREF_BASE}/${link}-rules/`
 
         return (
