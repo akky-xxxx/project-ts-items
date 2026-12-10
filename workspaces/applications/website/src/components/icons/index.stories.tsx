@@ -1,4 +1,5 @@
 import { CheckedIcon } from "./CheckedIcon/CheckedIcon.tsx"
+import { ChevronIcon } from "./ChevronIcon/ChevronIcon.tsx"
 import { CommandIcon } from "./CommandIcon/CommandIcon.tsx"
 import { DEFAULT_SIZE } from "./constants/DEFAULT_SIZE/DEFAULT_SIZE.ts"
 import { CopyIcon } from "./CopyIcon/CopyIcon.tsx"
@@ -29,6 +30,7 @@ type Props = Pick<SVGAttributes<unknown>, "height" | "width">
 const Icons: FC<Props> = (props) => (
   <div style={WRAPPER_STYLE}>
     <CheckedIcon {...ICON_SIZE} {...props} />
+    <ChevronIcon {...ICON_SIZE} {...props} />
     <CommandIcon {...ICON_SIZE} {...props} />
     <CopyIcon {...ICON_SIZE} {...props} />
     <CrossIcon {...ICON_SIZE} {...props} />
