@@ -3,15 +3,12 @@ import { useTranslations } from "next-intl"
 import { ResponsiveDisclosure } from "../../../clientComponents/feature/ResponsiveDisclosure/ResponsiveDisclosure.tsx"
 import { TocList } from "./clientComponents/TocList/TocList.tsx"
 
-import type { ComponentProps, FC } from "react"
+import type { TocProps } from "./types.ts"
+import type { FC } from "react"
 
 import styles from "./toc.module.css"
 
-type Props = {
-  items: ComponentProps<typeof TocList>["items"]
-}
-
-export const Toc: FC<Props> = (props) => {
+export const Toc: FC<TocProps> = (props) => {
   const { items } = props
   const docsLayoutTranslate = useTranslations("docsLayout")
 

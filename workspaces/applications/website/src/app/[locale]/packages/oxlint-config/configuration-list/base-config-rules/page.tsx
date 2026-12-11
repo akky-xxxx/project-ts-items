@@ -11,8 +11,9 @@ import { PACKAGE_MASTER } from "../../../../../../constants/PACKAGE_MASTER/PACKA
 import { routing } from "../../../../../../i18n/constants/routing/routing.ts"
 import { createBaseConfigRuleDetails } from "../../../../../../utilities/createBaseConfigRuleDetails/createBaseConfigRuleDetails.ts"
 
+import type { TocProps } from "../../../../../../components/ui/Toc/types.ts"
 import type { Metadata } from "next"
-import type { ComponentProps, ReactNode } from "react"
+import type { ReactNode } from "react"
 
 type Props = PageProps<"/[locale]/packages/oxlint-config/configuration-list/base-config-rules">
 
@@ -63,7 +64,7 @@ const Page = async (): Promise<ReactNode> => {
       })
       return rules
     }),
-  ] satisfies ComponentProps<typeof Toc>["items"]
+  ] satisfies TocProps["items"]
 
   return (
     <DocsPageLayout tocElement={<Toc items={items} />}>
