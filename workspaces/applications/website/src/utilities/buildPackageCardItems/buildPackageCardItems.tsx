@@ -5,12 +5,12 @@ import { SORTED_PACKAGES_AS_DISPLAY_ORDER } from "../../constants/SORTED_PACKAGE
 import { renderLineBreak } from "../renderLineBreak/renderLineBreak.tsx"
 
 import type { PackageCardList } from "../../components/layout/PackageCardList/PackageCardList.tsx"
-import type { PackageCard } from "../../components/ui/PackageCard/PackageCard.tsx"
+import type { PackageCardProps } from "../../components/ui/PackageCard/types.ts"
 import type { createTranslator, Messages } from "next-intl"
 import type { ComponentProps } from "react"
 
 type Input = {
-  headingTag: ComponentProps<typeof PackageCard>["headingTag"]
+  headingTag: PackageCardProps["headingTag"]
   packageTranslate: ReturnType<typeof createTranslator<Messages, "packages">>
   versionTexts: Record<(typeof SORTED_PACKAGES_AS_DISPLAY_ORDER)[number]["name"], string>
 }

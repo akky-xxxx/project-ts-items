@@ -1,13 +1,14 @@
 import { PackageCard } from "../../ui/PackageCard/PackageCard.tsx"
 
-import type { ComponentProps, FC } from "react"
+import type { PackageCardProps } from "../../ui/PackageCard/types.ts"
+import type { FC } from "react"
 
 import styles from "./packageCardList.module.css"
 
 type LaneNumber = 1 | 2
 type Props = {
   laneNumber: LaneNumber
-  packages: ComponentProps<typeof PackageCard>[]
+  packages: PackageCardProps[]
 }
 
 const LANE_CLASS_NAMES = {
