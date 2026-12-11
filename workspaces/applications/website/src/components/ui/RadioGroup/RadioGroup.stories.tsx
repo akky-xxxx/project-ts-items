@@ -3,12 +3,11 @@ import { fn } from "storybook/test"
 
 import { RadioGroup } from "./RadioGroup.tsx"
 
+import type { RadioGroupProps } from "./types.ts"
 import type { Meta, StoryObj } from "@storybook/nextjs-vite"
-import type { ChangeEvent, ComponentProps, FC } from "react"
+import type { ChangeEvent, FC } from "react"
 
-type Props = ComponentProps<typeof RadioGroup>
-
-const Renderer: FC<Props> = (props) => {
+const Renderer: FC<RadioGroupProps> = (props) => {
   const { handleChange, selectedValue } = props
   const [currentValue, setCurrentValue] = useState(selectedValue)
   /** RadioGroup は描画時に全項目分 handleChange(value) を呼ぶため、変更時にだけ args.handleChange を呼ぶよう包む */
@@ -34,7 +33,7 @@ const meta = {
     selectedValue: { description: "選択中の項目の value" },
   },
   args: {
-    handleChange: fn<Props["handleChange"]>(() => fn()),
+    handleChange: fn<RadioGroupProps["handleChange"]>(() => fn()),
     items: [
       {
         labelText: "{Item 1}",
