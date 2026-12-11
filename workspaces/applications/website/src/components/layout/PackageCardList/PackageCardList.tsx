@@ -1,15 +1,9 @@
 import { PackageCard } from "../../ui/PackageCard/PackageCard.tsx"
 
-import type { PackageCardProps } from "../../ui/PackageCard/types.ts"
+import type { LaneNumber, PackageCardListProps } from "./types.ts"
 import type { FC } from "react"
 
 import styles from "./packageCardList.module.css"
-
-type LaneNumber = 1 | 2
-type Props = {
-  laneNumber: LaneNumber
-  packages: PackageCardProps[]
-}
 
 const LANE_CLASS_NAMES = {
   1: styles.rootSingle,
@@ -21,7 +15,7 @@ const IS_DESCRIPTION_CLAMPED = {
   2: true,
 } as const satisfies Record<LaneNumber, boolean>
 
-export const PackageCardList: FC<Props> = (props) => {
+export const PackageCardList: FC<PackageCardListProps> = (props) => {
   const { laneNumber, packages } = props
 
   return (
