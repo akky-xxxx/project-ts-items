@@ -6,8 +6,9 @@ import { DummyForStorybook } from "../../../tests/DummyForStorybook/DummyForStor
 import { renderLineBreak } from "../../../utilities/renderLineBreak/renderLineBreak.tsx"
 import { PackageCard } from "./PackageCard.tsx"
 
+import type { PackageCardProps } from "./types.ts"
 import type { Meta, StoryObj } from "@storybook/nextjs-vite"
-import type { ComponentProps, FC } from "react"
+import type { FC } from "react"
 
 /** T.rich で改行を渡す例。自己終了タグ(`<br/>`)はタグとして解釈されないため `<br></br>` と書く */
 const descriptionMessages = {
@@ -15,7 +16,7 @@ const descriptionMessages = {
   ja: { description: "一行目<br></br>二行目" },
 } as const
 
-const Localized: FC<ComponentProps<typeof PackageCard>> = (props) => {
+const Localized: FC<PackageCardProps> = (props) => {
   const locale = useLocale()
   const translateDescription = createTranslator({
     locale,

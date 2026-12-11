@@ -3,21 +3,12 @@ import { useTranslations } from "next-intl"
 import { Link } from "../../../utilities/navigation/navigation.ts"
 import { Heading } from "../Heading/Heading.tsx"
 
-import type { FC, ReactNode } from "react"
+import type { PackageCardProps } from "./types.ts"
+import type { FC } from "react"
 
 import styles from "./packageCard.module.css"
 
-type Props = {
-  descriptionNode: ReactNode
-  headingTag: "h2" | "h3"
-  innerLinkHref: `/${string}`
-  isDescriptionClamped?: boolean
-  packageLogoNode: ReactNode
-  packageNameText: string
-  versionText: string
-}
-
-export const PackageCard: FC<Props> = (props) => {
+export const PackageCard: FC<PackageCardProps> = (props) => {
   const {
     descriptionNode,
     headingTag,

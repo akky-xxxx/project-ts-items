@@ -3,10 +3,11 @@ import { fn } from "storybook/test"
 
 import { OptionSwitcher } from "./OptionSwitcher.tsx"
 
+import type { OptionSwitcherProps } from "./types.ts"
 import type { Meta, StoryObj } from "@storybook/nextjs-vite"
-import type { ComponentProps, FC } from "react"
+import type { FC } from "react"
 
-const Renderer: FC<ComponentProps<typeof OptionSwitcher>> = (props) => {
+const Renderer: FC<OptionSwitcherProps> = (props) => {
   const { handleChange, selectedValue } = props
   const [value, setValue] = useState(selectedValue)
   const onChange = useCallback(

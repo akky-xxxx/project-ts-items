@@ -9,12 +9,11 @@ import { PACKAGE_MASTER } from "../../../../../constants/PACKAGE_MASTER/PACKAGE_
 import { routing } from "../../../../../i18n/constants/routing/routing.ts"
 import { getConfigPresets } from "../../../../../utilities/getConfigPresets/getConfigPresets.ts"
 
+import type { TocProps } from "../../../../../components/ui/Toc/types.ts"
 import type { Metadata } from "next"
-import type { ComponentProps, ReactNode } from "react"
+import type { ReactNode } from "react"
 
 type Props = PageProps<"/[locale]/packages/oxlint-config/configuration-list">
-
-type TocItems = ComponentProps<typeof Toc>["items"]
 
 export const generateMetadata = async (props: Props): Promise<Metadata> => {
   const { locale } = await props.params
@@ -40,7 +39,7 @@ const Page = async (): Promise<ReactNode> => {
       text: pagesTranslate("oxlintConfigConfigurationList.pageTitle"),
     },
     ...configPresets.map(({ anchor, configName }) => ({ anchor, text: configName })),
-  ] satisfies TocItems
+  ] satisfies TocProps["items"]
 
   return (
     <DocsPageLayout tocElement={<Toc items={items} />}>

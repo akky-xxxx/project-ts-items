@@ -4,17 +4,16 @@ import { PROJECT_NAME } from "../../constants/PROJECT_NAME/PROJECT_NAME.ts"
 import { SORTED_PACKAGES_AS_DISPLAY_ORDER } from "../../constants/SORTED_PACKAGES_AS_DISPLAY_ORDER/SORTED_PACKAGES_AS_DISPLAY_ORDER.ts"
 import { renderLineBreak } from "../renderLineBreak/renderLineBreak.tsx"
 
-import type { PackageCardList } from "../../components/layout/PackageCardList/PackageCardList.tsx"
-import type { PackageCard } from "../../components/ui/PackageCard/PackageCard.tsx"
+import type { PackageCardListProps } from "../../components/layout/PackageCardList/types.ts"
+import type { PackageCardProps } from "../../components/ui/PackageCard/types.ts"
 import type { createTranslator, Messages } from "next-intl"
-import type { ComponentProps } from "react"
 
 type Input = {
-  headingTag: ComponentProps<typeof PackageCard>["headingTag"]
+  headingTag: PackageCardProps["headingTag"]
   packageTranslate: ReturnType<typeof createTranslator<Messages, "packages">>
   versionTexts: Record<(typeof SORTED_PACKAGES_AS_DISPLAY_ORDER)[number]["name"], string>
 }
-type Output = ComponentProps<typeof PackageCardList>["packages"]
+type Output = PackageCardListProps["packages"]
 type BuildPackageCardItems = (input: Input) => Output
 
 /**
