@@ -8,9 +8,8 @@ import { themeSchema } from "../../../../schemas/themeSchema/themeSchema.ts"
 import { setTheme } from "./actions/setTheme/setTheme.ts"
 import { getCurrentThemeIcon } from "./modules/getCurrentThemeIcon/getCurrentThemeIcon.tsx"
 
-import type { OptionSwitcher } from "../../../../clientComponents/feature/OptionSwitcher/OptionSwitcher.tsx"
+import type { OptionSwitcherProps } from "../../../../clientComponents/feature/OptionSwitcher/types.ts"
 import type { Theme } from "../../../../types/Theme/Theme.ts"
-import type { ComponentProps } from "react"
 
 type Input = {
   darkThemeText: string
@@ -51,7 +50,7 @@ export const useTheme = (input: Input) => {
       labelText: systemThemeText,
       value: "system",
     },
-  ] as const satisfies ComponentProps<typeof OptionSwitcher>["items"]
+  ] as const satisfies OptionSwitcherProps["items"]
   const currentThemeIcon = getCurrentThemeIcon({
     darkThemeText,
     lightThemeText,
