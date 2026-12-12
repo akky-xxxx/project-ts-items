@@ -19,9 +19,21 @@ const meta = {
   args: {
     logData: {
       logs: [
-        { displayText: "feat(oxlint-config): add rule", href: "https://example.com/1" },
-        { displayText: "fix(oxfmt-config): fix option", href: "https://example.com/2" },
-        { displayText: "docs(react-types): update readme", href: "https://example.com/3" },
+        {
+          date: "2026-01-03T00:00:00Z",
+          displayText: "feat(oxlint-config): add rule",
+          href: "https://example.com/1",
+        },
+        {
+          date: "2026-01-02T00:00:00Z",
+          displayText: "fix(oxfmt-config): fix option",
+          href: "https://example.com/2",
+        },
+        {
+          date: "2026-01-01T00:00:00Z",
+          displayText: "docs(react-types): update readme",
+          href: "https://example.com/3",
+        },
       ],
       relations: {
         first: "1",

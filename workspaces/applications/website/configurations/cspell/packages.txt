@@ -1,4 +1,5 @@
 autodocs
+codegen
 Noto
 shiki
 tsgolint

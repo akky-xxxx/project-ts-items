@@ -1,15 +1,15 @@
-import type { GitHubGitRef } from "../../../../../../../../../generated/gitHubRest/gitHubRest.ts"
 import type { LogItem } from "../../../../../../../../../types/LogItem/LogItem.ts"
+import type { ReleaseTag } from "../../../../../../../../../types/ReleaseTag/ReleaseTag.ts"
 
-type GetLogItem = (datum: GitHubGitRef) => LogItem
+type GetLogItem = (tag: ReleaseTag) => LogItem
 
-export const getLogItem: GetLogItem = (datum) => {
-  const { ref } = datum
-  const tagName = ref.replace("refs/tags/", "")
-  const href = `https://github.com/akky-xxxx/project-ts-items/releases/tag/${tagName}`
+export const getLogItem: GetLogItem = (tag) => {
+  const { date, name } = tag
+  const href = `https://github.com/akky-xxxx/project-ts-items/releases/tag/${name}`
 
   return {
-    displayText: tagName,
+    date,
+    displayText: name,
     href,
   }
 }

@@ -2,7 +2,11 @@ import { describe, expect, it } from "vitest"
 
 import { compareFetchData } from "./compareFetchData.ts"
 
-const toFetchData = (displayText: string) => ({ displayText, href: "" })
+const toFetchData = (displayText: string) => ({
+  date: "2026-01-01T00:00:00Z",
+  displayText,
+  href: "",
+})
 const sortTagNames = (tagNames: string[]) =>
   tagNames
     .map(toFetchData)
