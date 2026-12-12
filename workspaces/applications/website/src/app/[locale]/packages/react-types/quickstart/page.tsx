@@ -50,6 +50,10 @@ const Page = async (): Promise<ReactNode> => {
       anchor: "#FcWithChildren",
       text: "FcWithChildren",
     },
+    {
+      anchor: "#FcWithClassName",
+      text: "FcWithClassName",
+    },
   ] satisfies TocProps["items"]
 
   return (

@@ -29,10 +29,41 @@ const style: CustomCSSProperties = { "--gap": 8, "color": "red" }
 ```tsx
 import type { FcWithChildren } from "@ts-items/react-types"
 
-const Layout: FcWithChildren<{ title: string }> = ({ children, title }) => (
-  <section>
-    <h1>{title}</h1>
-    {children}
-  </section>
-)
+type Props = {
+  title: string
+}
+
+const Layout: FcWithChildren<Props> = (props) => {
+  const { children, title } = props
+
+  return (
+    <section>
+      <h1>{title}</h1>
+
+      {children}
+    </section>
+  )
+}
+```
+
+### `FcWithClassName`
+
+`FC` whose props include `className`.
+
+```tsx
+import type { FcWithClassName } from "@ts-items/react-types"
+
+type Props = {
+  text: string
+}
+
+const Button: FcWithClassName<Props> = (props) => {
+  const { className, text } = props
+
+  return (
+    <button className={className} type="button">
+      {text}
+    </button>
+  )
+}
 ```
