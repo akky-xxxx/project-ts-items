@@ -1,6 +1,6 @@
 import { expect, within } from "storybook/test"
 
-import { getUserEventForStorybook } from "../../../tests/getUserEventForStorybook/getUserEventForStorybook.ts"
+import { getUserEventForStorybook } from "../../../../../../tests/getUserEventForStorybook/getUserEventForStorybook.ts"
 import meta, { Checked, DisabledChecked, Unchecked } from "./Radio.stories.tsx"
 
 import type { Meta, StoryObj } from "@storybook/nextjs-vite"

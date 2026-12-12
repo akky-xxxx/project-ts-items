@@ -1,7 +1,7 @@
 import { useTranslations } from "next-intl"
 
-import { Link } from "../../../utilities/navigation/navigation.ts"
-import { Heading } from "../Heading/Heading.tsx"
+import { Link } from "../../../../../../utilities/navigation/navigation.ts"
+import { Heading } from "../../../../../ui/Heading/Heading.tsx"
 
 import type { PackageCardProps } from "./types.ts"
 import type { FC } from "react"

@@ -1,4 +1,4 @@
-import type { PackageCardProps } from "../../ui/PackageCard/types.ts"
+import type { PackageCardProps } from "./components/ui/PackageCard/types.ts"
 
 export type LaneNumber = 1 | 2
 

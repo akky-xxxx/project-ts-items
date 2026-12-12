@@ -1,4 +1,4 @@
-import { Radio } from "../Radio/Radio.tsx"
+import { Radio } from "./components/ui/Radio/Radio.tsx"
 
 import type { RadioGroupProps } from "./types.ts"
 import type { ReactNode } from "react"

@@ -4,8 +4,8 @@ import { PROJECT_NAME } from "../../constants/PROJECT_NAME/PROJECT_NAME.ts"
 import { SORTED_PACKAGES_AS_DISPLAY_ORDER } from "../../constants/SORTED_PACKAGES_AS_DISPLAY_ORDER/SORTED_PACKAGES_AS_DISPLAY_ORDER.ts"
 import { renderLineBreak } from "../renderLineBreak/renderLineBreak.tsx"
 
+import type { PackageCardProps } from "../../components/layout/PackageCardList/components/ui/PackageCard/types.ts"
 import type { PackageCardListProps } from "../../components/layout/PackageCardList/types.ts"
-import type { PackageCardProps } from "../../components/ui/PackageCard/types.ts"
 import type { createTranslator, Messages } from "next-intl"
 
 type Input = {
