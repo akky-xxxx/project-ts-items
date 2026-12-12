@@ -151,7 +151,11 @@ export const TestForHeadingStructure: Story = {
       canvas.getAllByRole("heading", { level }).map((element) => element.textContent)
     await expect(getHeadingTexts(1)).toStrictEqual(["Quickstart"])
     await expect(getHeadingTexts(2)).toStrictEqual(["Installation", "Usage"])
-    await expect(getHeadingTexts(3)).toStrictEqual(["CustomCSSProperties", "FcWithChildren"])
+    await expect(getHeadingTexts(3)).toStrictEqual([
+      "CustomCSSProperties",
+      "FcWithChildren",
+      "FcWithClassName",
+    ])
   },
 }
 
@@ -160,8 +164,8 @@ export const TestForCopyButtonLabel: Story = {
   play: async (context) => {
     const { canvasElement } = context
     const canvas = within(canvasElement)
-    // Install の Tab と、型ごとの CodeArea(2つ)にそれぞれ1つずつある
-    await expect(canvas.getAllByRole("button", { name: "Copy" })).toHaveLength(3)
+    // Install の Tab と、型ごとの CodeArea(3つ)にそれぞれ1つずつある
+    await expect(canvas.getAllByRole("button", { name: "Copy" })).toHaveLength(4)
   },
 }
 
@@ -207,6 +211,7 @@ export const TestForDescriptionCode: Story = {
       )
     await expect(getInlineCodeTexts("CustomCSSProperties")).toStrictEqual(["CSSProperties"])
     await expect(getInlineCodeTexts("FcWithChildren")).toStrictEqual(["FC", "children"])
+    await expect(getInlineCodeTexts("FcWithClassName")).toStrictEqual(["FC", "className"])
   },
 }
 
