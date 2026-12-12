@@ -1,9 +1,9 @@
 import { createTranslator, useLocale } from "next-intl"
 
-import { PACKAGE_MASTER } from "../../../constants/PACKAGE_MASTER/PACKAGE_MASTER.ts"
-import { PROJECT_NAME } from "../../../constants/PROJECT_NAME/PROJECT_NAME.ts"
-import { DummyForStorybook } from "../../../tests/DummyForStorybook/DummyForStorybook.tsx"
-import { renderLineBreak } from "../../../utilities/renderLineBreak/renderLineBreak.tsx"
+import { PACKAGE_MASTER } from "../../../../../../constants/PACKAGE_MASTER/PACKAGE_MASTER.ts"
+import { PROJECT_NAME } from "../../../../../../constants/PROJECT_NAME/PROJECT_NAME.ts"
+import { DummyForStorybook } from "../../../../../../tests/DummyForStorybook/DummyForStorybook.tsx"
+import { renderLineBreak } from "../../../../../../utilities/renderLineBreak/renderLineBreak.tsx"
 import { PackageCard } from "./PackageCard.tsx"
 
 import type { PackageCardProps } from "./types.ts"

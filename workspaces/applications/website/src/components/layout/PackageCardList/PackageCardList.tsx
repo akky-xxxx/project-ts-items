@@ -1,4 +1,4 @@
-import { PackageCard } from "../../ui/PackageCard/PackageCard.tsx"
+import { PackageCard } from "./components/ui/PackageCard/PackageCard.tsx"
 
 import type { LaneNumber, PackageCardListProps } from "./types.ts"
 import type { FC } from "react"

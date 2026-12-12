@@ -1,7 +1,7 @@
 import { expect, waitFor, within } from "storybook/test"
 
-import { fixLightThemeForStorybook } from "../../../tests/fixLightThemeForStorybook/fixLightThemeForStorybook.ts"
-import { getUserEventForStorybook } from "../../../tests/getUserEventForStorybook/getUserEventForStorybook.ts"
+import { fixLightThemeForStorybook } from "../../../../../../tests/fixLightThemeForStorybook/fixLightThemeForStorybook.ts"
+import { getUserEventForStorybook } from "../../../../../../tests/getUserEventForStorybook/getUserEventForStorybook.ts"
 import meta, { En } from "./PackageCard.stories.tsx"
 
 import type { Meta, StoryObj } from "@storybook/nextjs-vite"
