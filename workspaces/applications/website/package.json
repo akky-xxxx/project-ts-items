@@ -14,7 +14,7 @@
     "fix:oxlint": "bun lint:oxlint --fix",
     "fix:sort-package-json": "sort-package-json",
     "fix:stylelint": "bun lint:stylelint --fix",
-    "lint": "npm-run-all -s prepare:typegen prepare:orval prepare:codegen -p \"lint:*\" -c --aggregate-output",
+    "lint": "npm-run-all -s prepare:typegen prepare:orval prepare:codegen prepare:hcm -p \"lint:*\" -c --aggregate-output",
     "lint:cspell": "cspell lint \"**\" --no-progress",
     "lint:knip": "knip -c knip.config.mts",
     "lint:oxfmt": "bun fix:oxfmt --check",
