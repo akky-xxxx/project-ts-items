@@ -10,24 +10,6 @@
   text-align: right;
 }
 
-.logs {
-  display: grid;
-  list-style: none;
-  margin-block: 0;
-  padding-left: 0;
-  row-gap: 1rem;
-}
-
-.logItem {
-  @media (--small) {
-    align-items: center;
-    border: 1px solid var(--color-border);
-    border-radius: 4px;
-    display: grid;
-    height: 4.8rem;
-  }
-}
-
 .pagination {
   align-items: center;
   display: flex;

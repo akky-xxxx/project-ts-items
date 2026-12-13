@@ -13,6 +13,7 @@ export default testMeta
 
 type Story = StoryObj<typeof testMeta>
 
+const LOG_LINK_NAME = /\bfeat\(oxlint-config\): add rule$/u
 const NOT_FOUND_TEXT = /No results found\./u
 
 export const TestForFound: Story = {
@@ -20,9 +21,7 @@ export const TestForFound: Story = {
   play: async (context) => {
     const { canvasElement } = context
     const canvas = within(canvasElement)
-    await expect(
-      canvas.getByRole("link", { name: "feat(oxlint-config): add rule" }),
-    ).toBeInTheDocument()
+    await expect(canvas.getByRole("link", { name: LOG_LINK_NAME })).toBeInTheDocument()
     await expect(canvas.getByText("Page 2")).toBeInTheDocument()
     await expect(canvas.queryByText(NOT_FOUND_TEXT)).not.toBeInTheDocument()
   },
