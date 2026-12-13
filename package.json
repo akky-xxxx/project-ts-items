@@ -23,6 +23,7 @@
     "lint:oxlint": "oxlint -c ./oxlint.config.mts --deny-warnings --report-unused-disable-directives --format=stylish",
     "lint:sort-package-json": "bun fix:sort-package-json --check",
     "lint:type-check": "bun check",
+    "lint:workspace-dependencies": "check-workspace-dependencies",
     "prepare": "run-s prepare:husky prepare:build",
     "prepare:build": "bun --filter \"@ts-items/*\" build",
     "prepare:husky": "husky",

@@ -22,6 +22,7 @@
     "lint:oxlint": "oxlint -c ./oxlint.config.mts --deny-warnings --report-unused-disable-directives --format=stylish",
     "lint:sort-package-json": "bun fix:sort-package-json --check",
     "lint:type-check": "bun check",
+    "lint:workspace-dependencies": "check-workspace-dependencies",
     "test": "bun test",
     "upload:website": "infisical run --env=local --path=/workspaces/feature-flags -- bun scripts/entries/website-upload/website-upload.mts"
   },

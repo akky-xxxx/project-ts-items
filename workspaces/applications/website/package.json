@@ -22,6 +22,7 @@
     "lint:sort-package-json": "bun fix:sort-package-json --check",
     "lint:stylelint": "stylelint --max-warnings 0 \"**/*.css\"",
     "lint:type-check": "bun check",
+    "lint:workspace-dependencies": "check-workspace-dependencies",
     "prepare": "run-p -c --aggregate-output \"prepare:*\"",
     "prepare:codegen": "graphql-codegen --config ./codegen.config.mts",
     "prepare:hcm": "hcm \"src/**/*.module.css\"",
