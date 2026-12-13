@@ -16,7 +16,7 @@ Bun workspaces による TypeScript モノレポ。ルートの開発ツール�
 
 ```bash
 bun install          # 依存インストール(prepare で husky のセットアップと各パッケージの build も走る)
-bun lint             # lint:* を並列実行(cspell / knip / oxfmt --check / oxlint / sort-package-json --check / type-check)
+bun lint             # lint:* を並列実行(cspell / knip / oxfmt --check / oxlint / sort-package-json --check / type-check / workspace-dependencies)
 bun fix              # fix:* を並列実行(oxfmt / oxlint --fix / sort-package-json)
 bun a:lint           # ルート + 全 workspace の lint(a:fix も同様)
 bun prepare:build    # 全パッケージの build(bun --filter "@ts-items/*" build)
@@ -70,6 +70,8 @@ workspaces/packages/*/*     # 共有パッケージ。カテゴリ/パッケー�
   - `commands.txt`: ツールのコマンド・オプション・組み込み関数名(例: `bunx`、git の `--oneline`、jq の `ltrimstr`)
   - `web.txt`: HTML の要素名・属性名など、Web 標準の用語(例: `commandfor`、`noopener`)
 - knip は `tsconfig.json` の `extends` で参照する依存(例: `@tsconfig/strictest`)を使用中と判定するため、`ignoreDependencies` には追加しない。設定ファイル経由でしか参照されず knip が未使用と判定する依存が出た場合に限り、`knip.config.mts` の `ignoreDependencies` に追加する
+- knip は、workspace が import する `@ts-items/*` が、`node_modules/@ts-items/*` のシンボリックリンクを経て `workspaces/` 配下の実体のファイルに解決できる場合、その workspace の `package.json` に宣言が無くても報告しない(knip 6.52.0 で確認。解決先が `node_modules` の外になるため、外部の依存ではなく内部のファイルとして扱う)。knip の resolver は `exports` の `types` 条件を使わないため、`exports` に `types` 条件しか無い `@ts-items/react-types` は解決に失敗し、宣言が無ければ Unlisted として報告される。ルートが宣言している `@ts-items/*` は、宣言していない workspace からもルートの `node_modules` まで遡って解決されるため、lint・型チェック・テストでも気付けない。これを補うため、ルートと各 workspace の `lint:workspace-dependencies`(`@ts-items/configurations` の `check-workspace-dependencies`。実装は `workspaces/configurations/workspaceDependencies/`)が、その workspace のファイル(ネストした workspace のファイルと dry run の fixture を除く)が参照する `@ts-items/*` が、その workspace の `package.json` の `dependencies` / `devDependencies` / `optionalDependencies` / `peerDependencies` に宣言されているかを検査する。参照として扱うのは、import(型だけの import を含む)・`export ... from`・`export * from`・値が静的に決まる(文字列リテラルか、式を含まないテンプレートリテラルを引数にした。括弧や TypeScript の型の注釈で包んだものを含む)`import()`・TypeScript の import 型と `import x = require()`・ファイル先頭の(最初の文より前の)`/// <reference types>` で、`require()`・`import.meta.resolve`・JSDoc の import 型・`declare module` は検査しない。workspace を追加する場合は、`@ts-items/configurations` を `devDependencies` に宣言し、`lint:workspace-dependencies` を足す
+- oxlint の設定で `options.typeAware` を有効にする workspace は、`oxlint-tsgolint` を `devDependencies` に宣言する。oxlint が実行時に読み込むだけで import されないため、knip も `lint:workspace-dependencies` も宣言漏れを検出しない
 - 同じディレクトリ階層に、大文字小文字だけが異なるディレクトリ名・ファイル名を作らない(例: 型の `Dictionary/Dictionary.ts` と値の `dictionary/dictionary.ts`)。1ディレクトリ1エクスポートと、型は UpperCamelCase・値は camelCase という命名規約を組み合わせると、型と値に同じ語を使ったときに起きる。macOS の既定のファイルシステム(大文字小文字を区別しない)では同じパスとして上書きされ、CI(Linux)では別のファイルになる。設計時に変更予定のパスを並べた段階で確認し、値の側を別名にする
 
 ## リリース
