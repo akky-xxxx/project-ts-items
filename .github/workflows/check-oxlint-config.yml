@@ -19,6 +19,7 @@ on:
       - .github/actions/node-lts-versions/**
       - .node-version
       - bun.lock
+      - package.json
 
 permissions: {}
 
