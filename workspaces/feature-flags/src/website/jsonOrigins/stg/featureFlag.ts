@@ -1,7 +1,7 @@
 import type { FeatureFlag } from "../../types/FeatureFlag/FeatureFlag.ts"
 
 export const stgFeatureFlag = {
-  changeLogPagesFeature: "disabled",
+  changeLogPagesFeature: "enabled",
   oxlintDetailPagesFeature: "disabled",
   oxlintNextDetailPagesFeature: "disabled",
   oxlintReactDetailPagesFeature: "disabled",
