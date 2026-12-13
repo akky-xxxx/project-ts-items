@@ -13,6 +13,7 @@ on:
       - workspaces/packages/configurations/oxlint-config/tsconfig.build.json
       - workspaces/packages/configurations/oxlint-config/tsconfig.json
       - workspaces/configurations/cspell/**
+      - workspaces/configurations/dryRun/**
       - workspaces/configurations/oxlint/**
       - workspaces/configurations/package.json
       - "!workspaces/configurations/**/*.test.mts"

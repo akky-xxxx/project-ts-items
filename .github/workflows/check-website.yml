@@ -13,6 +13,11 @@ on:
       - workspaces/packages/configurations/oxlint-config/src/**
       - workspaces/packages/configurations/oxlint-config/tsconfig.build.json
       - workspaces/packages/configurations/oxlint-config/tsconfig.json
+      - workspaces/packages/types/react-types/package.json
+      - workspaces/packages/types/react-types/src/**
+      - workspaces/packages/types/react-types/tsconfig.build.json
+      - workspaces/packages/types/react-types/tsconfig.json
+      - workspaces/configurations/cspell/**
       - workspaces/configurations/oxlint/**
       - workspaces/configurations/package.json
       - "!workspaces/configurations/**/*.test.mts"
