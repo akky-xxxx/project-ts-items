@@ -13,6 +13,7 @@ on:
       - workspaces/configurations/oxlint/**
       - workspaces/configurations/package.json
       - workspaces/configurations/release/**
+      - workspaces/configurations/workspaceDependencies/**
       - "!workspaces/configurations/**/*.test.mts"
       - .github/workflows/check-oxlint-config.yml
       - .github/actions/setup/**
