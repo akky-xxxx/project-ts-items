@@ -48,23 +48,27 @@ const getLinks = async () => {
 describe(getConfigPresets, () => {
   it("全ての feature flag が無効のとき、base config だけを返す", async () => {
     expect.hasAssertions()
+
     vi.mocked(loadData).mockResolvedValue({
       oxlintNextDetailPagesFeature: "disabled",
       oxlintReactDetailPagesFeature: "disabled",
       oxlintStorybookDetailPagesFeature: "disabled",
       oxlintVitestDetailPagesFeature: "disabled",
     })
+
     await expect(getLinks()).resolves.toStrictEqual(["base-config"])
   })
 
   it("全ての feature flag が有効のとき、全ての config をこの順で返す", async () => {
     expect.hasAssertions()
+
     vi.mocked(loadData).mockResolvedValue({
       oxlintNextDetailPagesFeature: "enabled",
       oxlintReactDetailPagesFeature: "enabled",
       oxlintStorybookDetailPagesFeature: "enabled",
       oxlintVitestDetailPagesFeature: "enabled",
     })
+
     await expect(getConfigPresets()).resolves.toStrictEqual(ALL_CONFIG_PRESETS)
   })
 
@@ -75,7 +79,9 @@ describe(getConfigPresets, () => {
     ["oxlintStorybookDetailPagesFeature", "storybook-config"],
   ] as const)("%s だけが有効のとき、base config と %s を返す", async (featureName, link) => {
     expect.hasAssertions()
+
     vi.mocked(loadData).mockResolvedValue({ [featureName]: "enabled" })
+
     await expect(getLinks()).resolves.toStrictEqual(["base-config", link])
   })
 })

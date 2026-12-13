@@ -71,8 +71,10 @@ describe(gitHubGraphqlFetch, () => {
 
   it("環境変数 GITHUB_GRAPHQL_URL・GITHUB_API_TOKEN が設定されているとき、そのリクエスト先に Bearer で Authorization を付けて送る", async () => {
     expect.hasAssertions()
+
     vi.stubEnv("GITHUB_GRAPHQL_URL", CUSTOM_GITHUB_GRAPHQL_URL)
     vi.stubEnv("GITHUB_API_TOKEN", "test-token")
+
     await expect(fetchSentRequest()).resolves.toMatchObject({
       headers: { authorization: "Bearer test-token" },
       url: CUSTOM_GITHUB_GRAPHQL_URL,
@@ -84,7 +86,9 @@ describe(gitHubGraphqlFetch, () => {
     ["空文字", ""],
   ])("環境変数 GITHUB_API_TOKEN が%sのとき、Authorization を付けない", async (_, value) => {
     expect.hasAssertions()
+
     vi.stubEnv("GITHUB_API_TOKEN", value)
+
     await expect(fetchSentRequest()).resolves.not.toHaveProperty(["headers", "authorization"])
   })
 

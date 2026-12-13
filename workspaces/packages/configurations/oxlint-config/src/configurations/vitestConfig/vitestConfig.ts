@@ -8,6 +8,9 @@ export const vitestConfig = defineConfig({
       files: ["**/*.{spec,test}.{cjs,cts,js,jsx,mjs,mts,ts,tsx}", "**/spec/**"],
       rules: {
         ...withRulePrefix("eslint", {
+          // テストはケースごとに準備・実行・検証を並べ、padding-around-* 系のルールで空行も増えるため
+          // oxlint-disable-next-line no-magic-numbers
+          "max-lines": ["error", 200],
           // Describe・it・テスト対象のコールバックが重なり、ネストが深くなりやすいため
           // oxlint-disable-next-line no-magic-numbers
           "max-nested-callbacks": ["error", 5],

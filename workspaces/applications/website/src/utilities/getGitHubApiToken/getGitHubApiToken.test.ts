@@ -14,11 +14,13 @@ describe(getGitHubApiToken, () => {
     ["空文字", ""],
   ])("環境変数 GITHUB_API_TOKEN が%sのとき、undefined を返す", (_, value) => {
     vi.stubEnv("GITHUB_API_TOKEN", value)
+
     expect(getGitHubApiToken()).toBeUndefined()
   })
 
   it("環境変数 GITHUB_API_TOKEN が設定されているとき、その値を返す", () => {
     vi.stubEnv("GITHUB_API_TOKEN", "test-token")
+
     expect(getGitHubApiToken()).toBe("test-token")
   })
 })

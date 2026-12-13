@@ -29,6 +29,7 @@ describe(fetchReleases, () => {
 
   it("タグをバージョンの降順に並べ、指定したページの分だけ日時付きで返す", async () => {
     expect.hasAssertions()
+
     vi.mocked(fetchCachedTags).mockResolvedValue(TAGS)
 
     await expect(fetchReleases({ packageName: "oxlint-config", page: 2 })).resolves.toStrictEqual({
@@ -55,6 +56,7 @@ describe(fetchReleases, () => {
 
   it("タグの取得に失敗したとき、空の一覧をページ送り無しで返す", async () => {
     expect.hasAssertions()
+
     vi.mocked(fetchCachedTags).mockRejectedValue(new Error("failed"))
 
     await expect(fetchReleases({ packageName: "oxlint-config", page: 1 })).resolves.toStrictEqual({
@@ -65,6 +67,7 @@ describe(fetchReleases, () => {
 
   it("最終ページより後のページを指定したとき、notFound を呼ぶ", async () => {
     expect.hasAssertions()
+
     vi.mocked(fetchCachedTags).mockResolvedValue(TAGS)
 
     await expect(fetchReleases({ packageName: "oxlint-config", page: 3 })).rejects.toThrow(

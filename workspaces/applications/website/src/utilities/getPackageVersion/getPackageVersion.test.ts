@@ -38,11 +38,13 @@ describe(getPackageVersion, () => {
 
   it("@ts-items/<パッケージ名>/latest を取得する", async () => {
     expect.hasAssertions()
+
     const requestUrls: string[] = []
     await getVersionWith(({ request }) => {
       requestUrls.push(request.url)
       return HttpResponse.json({ version: "1.2.3" })
     })
+
     expect(requestUrls).toStrictEqual([LATEST_URL])
   })
 

@@ -35,9 +35,11 @@ describe(fetchCachedTags, () => {
 
   it("unstable_cache に、GraphQL のリクエスト先を含むキーの一部と revalidate(3600 秒)を渡す", async () => {
     expect.hasAssertions()
+
     vi.mocked(fetchTags).mockResolvedValueOnce(TAGS)
 
     await fetchCachedTags("oxlint-config")
+
     expect(cacheOptionsList).toStrictEqual([
       [["fetchCachedTags", "https://github.example.com/api/graphql"], { revalidate: 3600 }],
     ])
@@ -45,10 +47,12 @@ describe(fetchCachedTags, () => {
 
   it("環境変数 GITHUB_GRAPHQL_URL を変えたとき、変えた後のリクエスト先をキーの一部に含める", async () => {
     expect.hasAssertions()
+
     vi.stubEnv("GITHUB_GRAPHQL_URL", "https://other.example.com/api/graphql")
     vi.mocked(fetchTags).mockResolvedValueOnce(TAGS)
 
     await fetchCachedTags("oxlint-config")
+
     expect(cacheOptionsList).toStrictEqual([
       [["fetchCachedTags", "https://other.example.com/api/graphql"], { revalidate: 3600 }],
     ])
@@ -56,6 +60,7 @@ describe(fetchCachedTags, () => {
 
   it("packageName のタグを1ページ目から取得し、その結果を返す", async () => {
     expect.hasAssertions()
+
     vi.mocked(fetchTags).mockResolvedValueOnce(TAGS)
 
     await expect(fetchCachedTags("oxlint-config")).resolves.toStrictEqual(TAGS)
@@ -64,6 +69,7 @@ describe(fetchCachedTags, () => {
 
   it("タグの取得に失敗したとき、例外を投げる(unstable_cache に結果を保存させない)", async () => {
     expect.hasAssertions()
+
     // oxlint-disable-next-line unicorn/no-useless-undefined -- undefined is the failure result of fetchTags under test
     vi.mocked(fetchTags).mockResolvedValueOnce(undefined)
 

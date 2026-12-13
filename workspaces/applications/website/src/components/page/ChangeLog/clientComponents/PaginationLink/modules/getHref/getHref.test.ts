@@ -10,6 +10,7 @@ describe(getHref, () => {
       pathname: "/change-log",
       searchParametersHookResult: new ReadonlyURLSearchParams(),
     })
+
     expect(result).toBe("/change-log?page=2")
   })
 
@@ -21,6 +22,7 @@ describe(getHref, () => {
         "logType=feat&packageName=oxlint-config",
       ),
     })
+
     expect(result).toBe("/change-log?logType=feat&packageName=oxlint-config&page=2")
   })
 
@@ -30,6 +32,7 @@ describe(getHref, () => {
       pathname: "/change-log",
       searchParametersHookResult: new ReadonlyURLSearchParams("page=2&logType=feat"),
     })
+
     expect(result).toBe("/change-log?page=3&logType=feat")
   })
 })

@@ -13,6 +13,7 @@ describe("package master を配列にした上でユニーク性・同一性を�
   it("配列内に重複がないこと", () => {
     const names = SORTED_PACKAGES_AS_DISPLAY_ORDER.map(({ name }) => name)
     const setNames = new Set(names)
+
     expect(names).toHaveLength(setNames.size)
   })
 
@@ -23,6 +24,7 @@ describe("package master を配列にした上でユニーク性・同一性を�
       "oxfmt-config",
       "react-types",
     ] as const satisfies PackageName[]
+
     expect(names).toStrictEqual(expected)
   })
 })

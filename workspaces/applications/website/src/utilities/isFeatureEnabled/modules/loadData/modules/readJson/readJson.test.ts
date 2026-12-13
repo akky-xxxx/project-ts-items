@@ -14,7 +14,9 @@ describe(readJson, () => {
 
   it("相対パスのとき、カレントディレクトリからのパスとして読み込む", async () => {
     expect.hasAssertions()
+
     vi.spyOn(process, "cwd").mockReturnValueOnce(import.meta.dirname)
+
     await expect(readJson("testData/featureFlag.json")).resolves.toStrictEqual({
       sampleFeature: "disabled",
       unknownFeature: "on",
