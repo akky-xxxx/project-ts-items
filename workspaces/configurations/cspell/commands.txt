@@ -1,6 +1,8 @@
 bunx
 clobberempty
 ltrimstr
+mktemp
 noclobber
 oneline
+quasis
 worktrees
