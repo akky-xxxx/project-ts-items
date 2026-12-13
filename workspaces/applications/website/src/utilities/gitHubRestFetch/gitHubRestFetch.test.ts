@@ -59,19 +59,25 @@ describe(gitHubRestFetch, () => {
     ["空文字", ""],
   ])("環境変数 GITHUB_API_TOKEN が%sのとき、Authorization を付けない", async (_, value) => {
     expect.hasAssertions()
+
     vi.stubEnv("GITHUB_API_TOKEN", value)
+
     await expect(fetchSentHeaders()).resolves.not.toHaveProperty("authorization")
   })
 
   it("環境変数 GITHUB_API_TOKEN が設定されているとき、Bearer で Authorization を付ける", async () => {
     expect.hasAssertions()
+
     vi.stubEnv("GITHUB_API_TOKEN", "test-token")
+
     await expect(fetchSentHeaders()).resolves.toHaveProperty("authorization", "Bearer test-token")
   })
 
   it("呼び出し側が同じヘッダーを指定したとき、呼び出し側の値を送る", async () => {
     expect.hasAssertions()
+
     const headers = { "X-GitHub-Api-Version": "2022-11-28" }
+
     await expect(fetchSentHeaders({ headers })).resolves.toHaveProperty(
       "x-github-api-version",
       "2022-11-28",

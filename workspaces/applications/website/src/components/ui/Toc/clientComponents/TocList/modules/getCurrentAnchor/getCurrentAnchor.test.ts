@@ -11,6 +11,7 @@ describe(getCurrentAnchor, () => {
       intersectingAnchors: new Set(["#setup", "#install"]),
       previousAnchor: "#about",
     })
+
     expect(actual).toBe("#install")
   })
 
@@ -20,6 +21,7 @@ describe(getCurrentAnchor, () => {
       intersectingAnchors: new Set(),
       previousAnchor: "#install",
     })
+
     expect(actual).toBe("#install")
   })
 
@@ -29,6 +31,7 @@ describe(getCurrentAnchor, () => {
       intersectingAnchors: new Set(),
       previousAnchor: undefined,
     })
+
     expect(actual).toBeUndefined()
   })
 
@@ -38,6 +41,7 @@ describe(getCurrentAnchor, () => {
       intersectingAnchors: new Set(["#unknown"]),
       previousAnchor: "#about",
     })
+
     expect(actual).toBe("#about")
   })
 })

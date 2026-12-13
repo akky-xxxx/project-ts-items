@@ -65,10 +65,12 @@ describe(fetchTags, () => {
 
   it("次のページがある間は endCursor を after に渡して取得し、全ページのタグを連結して返す", async () => {
     expect.hasAssertions()
+
     usePages({
       [FIRST_PAGE_KEY]: FIRST_OF_TWO_PAGES,
       "cursor-1": createPage(["oxlint-config-v2.0.0"], null),
     })
+
     await expect(fetchTags({ after: null, packageName: "oxlint-config" })).resolves.toStrictEqual(
       toReleaseTags(["oxlint-config-v1.0.0", "oxlint-config-v2.0.0"]),
     )
@@ -80,9 +82,11 @@ describe(fetchTags, () => {
 
   it("タグ名が packageName で始まらないタグ(部分一致しただけのもの)を除く", async () => {
     expect.hasAssertions()
+
     usePages({
       [FIRST_PAGE_KEY]: createPage(["oxlint-config-v1.0.0", "my-oxlint-config-v1.0.0"], null),
     })
+
     await expect(fetchTags({ after: null, packageName: "oxlint-config" })).resolves.toStrictEqual(
       toReleaseTags(["oxlint-config-v1.0.0"]),
     )
@@ -94,7 +98,9 @@ describe(fetchTags, () => {
     ["repository が null で返った", { [FIRST_PAGE_KEY]: { repository: null } }],
   ])("%sとき、undefined を返す", async (_, pages) => {
     expect.hasAssertions()
+
     usePages(pages)
+
     await expect(fetchTags({ after: null, packageName: "oxlint-config" })).resolves.toBeUndefined()
   })
 })

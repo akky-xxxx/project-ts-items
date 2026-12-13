@@ -26,6 +26,7 @@ describe(isScrolledToEnd, () => {
     },
   ])("$title", (testCase) => {
     const { expected, input } = testCase
+
     expect(isScrolledToEnd(input)).toBe(expected)
   })
 })

@@ -39,11 +39,13 @@ describe(searchPackageNames, () => {
 
   it("@ts-items で search する", async () => {
     expect.hasAssertions()
+
     const searchTexts: (string | null)[] = []
     await searchWith((info) => {
       searchTexts.push(new URL(info.request.url).searchParams.get("text"))
       return HttpResponse.json({ objects: [] })
     })
+
     expect(searchTexts).toStrictEqual(["@ts-items"])
   })
 

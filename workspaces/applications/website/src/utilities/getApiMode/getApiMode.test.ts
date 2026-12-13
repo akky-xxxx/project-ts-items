@@ -14,6 +14,7 @@ describe(getApiMode, () => {
   it("development で API_MOCKING が enabled のとき、mock を返す", () => {
     vi.stubEnv("NODE_ENV", "development")
     vi.stubEnv("API_MOCKING", "enabled")
+
     expect(getApiMode()).toBe("mock")
   })
 
@@ -27,6 +28,7 @@ describe(getApiMode, () => {
     (nodeEnv, apiMocking) => {
       vi.stubEnv("NODE_ENV", nodeEnv)
       vi.stubEnv("API_MOCKING", apiMocking)
+
       expect(getApiMode()).toBe("real")
     },
   )
