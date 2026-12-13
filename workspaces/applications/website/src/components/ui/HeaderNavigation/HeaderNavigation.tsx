@@ -1,6 +1,7 @@
 import { useTranslations } from "next-intl"
 
 import { FetchedFeatureEnabled } from "../../feature/FetchedFeatureEnabled/FetchedFeatureEnabled.tsx"
+import { ChangeLogLink } from "./clientComponents/ChangeLogLink/ChangeLogLink.tsx"
 import { HeaderNavigationLink } from "./clientComponents/HeaderNavigationLink/HeaderNavigationLink.tsx"
 
 import type { FC } from "react"
@@ -23,9 +24,7 @@ export const HeaderNavigation: FC = () => {
           featureName="changeLogPagesFeature"
           newFeatureElement={
             <li>
-              <HeaderNavigationLink href="/change-log/">
-                {headerTranslate("navigation.changeLog")}
-              </HeaderNavigationLink>
+              <ChangeLogLink>{headerTranslate("navigation.changeLog")}</ChangeLogLink>
             </li>
           }
         />

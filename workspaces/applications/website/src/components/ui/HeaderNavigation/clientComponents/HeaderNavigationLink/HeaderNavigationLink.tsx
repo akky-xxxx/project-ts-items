@@ -13,7 +13,8 @@ type Props = {
 export const HeaderNavigationLink: FcWithChildren<Props> = (props) => {
   const { children, href } = props
   const pathname = usePathname()
-  const isCurrent = pathname.startsWith(href)
+  const [hrefPathname = href] = href.split("?")
+  const isCurrent = pathname.startsWith(hrefPathname)
 
   return (
     <Link aria-current={isCurrent ? "page" : undefined} className={styles.root} href={href}>
