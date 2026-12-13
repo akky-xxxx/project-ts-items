@@ -7,9 +7,13 @@ import { parseBySchema } from "./modules/parseBySchema/parseBySchema.ts"
 import { parsePage } from "./modules/parsePage/parsePage.ts"
 
 import type { ChangeLogQueryKey } from "../../../types/ChangeLogQueryKey/ChangeLogQueryKey.ts"
+import type { LogType } from "../../../types/LogType/LogType.ts"
+import type { PackageName } from "../../../types/PackageName/PackageName.ts"
 import type { ReactNode } from "react"
 
 const DEFAULT_PAGE = 1
+const DEFAULT_LOG_TYPE = "commits" satisfies LogType
+const DEFAULT_PACKAGE_NAME = "oxlint-config" satisfies PackageName
 
 type QueryKey = ChangeLogQueryKey
 type Props = {
@@ -18,7 +22,11 @@ type Props = {
 
 const Page = async (props: Props): Promise<ReactNode> => {
   const { searchParams } = props
-  const { logType, packageName, page } = await searchParams
+  const {
+    logType = DEFAULT_LOG_TYPE,
+    packageName = DEFAULT_PACKAGE_NAME,
+    page,
+  } = await searchParams
   const parsedLogType = parseBySchema(logTypeSchema, logType)
   const parsedPackageName = parseBySchema(packageNameSchema, packageName)
   const parsedPage = parsePage(page) ?? DEFAULT_PAGE
