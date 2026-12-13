@@ -21,6 +21,7 @@ on:
       - .github/actions/setup/**
       - .node-version
       - bun.lock
+      - package.json
 
 permissions: {}
 
