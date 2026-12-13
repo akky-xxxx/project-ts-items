@@ -16,6 +16,7 @@ on:
       - workspaces/configurations/dryRun/**
       - workspaces/configurations/oxlint/**
       - workspaces/configurations/package.json
+      - workspaces/configurations/workspaceDependencies/**
       - "!workspaces/configurations/**/*.test.mts"
       - .github/workflows/check-feature-flags.yml
       - .github/actions/setup/**

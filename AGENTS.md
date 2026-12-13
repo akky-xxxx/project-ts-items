@@ -118,7 +118,7 @@ Bun workspaces による TypeScript モノレポ。ルートの開発ツール�
 指摘の裏付けを取るために、状態を変更しないコマンドの実行は行ってよい。
 
 ```bash
-bun lint                                 # ルートの lint(cspell / knip / oxfmt --check / oxlint / sort-package-json --check / type-check)
+bun lint                                 # ルートの lint(cspell / knip / oxfmt --check / oxlint / sort-package-json --check / type-check / workspace-dependencies)
 bun a:lint                               # ルート + 全 @ts-items/* と website の lint
 bun w:test                               # 全 @ts-items/* と website の test(dry run / 型テスト / Storybook の vitest)
 bun check-code                           # w:test → a:lint(直列)

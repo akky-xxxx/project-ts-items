@@ -9,6 +9,7 @@ on:
       - workspaces/configurations/dryRun/**
       - workspaces/configurations/oxlint/**
       - workspaces/configurations/package.json
+      - workspaces/configurations/workspaceDependencies/**
       - "!workspaces/configurations/**/*.test.mts"
       - workspaces/packages/configurations/oxfmt-config/package.json
       - workspaces/packages/configurations/oxfmt-config/src/**

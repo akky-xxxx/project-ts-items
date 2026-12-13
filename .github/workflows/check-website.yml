@@ -20,6 +20,7 @@ on:
       - workspaces/configurations/cspell/**
       - workspaces/configurations/oxlint/**
       - workspaces/configurations/package.json
+      - workspaces/configurations/workspaceDependencies/**
       - "!workspaces/configurations/**/*.test.mts"
       - .github/workflows/check-website.yml
       - .github/actions/setup/**

@@ -36,6 +36,7 @@
     "lint:oxlint": "oxlint -c ./oxlint.config.mts --deny-warnings --report-unused-disable-directives --format=stylish",
     "lint:sort-package-json": "bun fix:sort-package-json --check",
     "lint:type-check": "bun check",
+    "lint:workspace-dependencies": "check-workspace-dependencies",
     "prepublishOnly": "bun run build",
     "test": "run-s build test:* -c",
     "test:react-18": "bun check -p tsconfig.react-18.json",

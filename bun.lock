@@ -93,6 +93,9 @@
     "workspaces/configurations": {
       "name": "@ts-items/configurations",
       "version": "0.0.0",
+      "bin": {
+        "check-workspace-dependencies": "./workspaceDependencies/cli.mts",
+      },
       "devDependencies": {
         "@ts-items/oxfmt-config": "workspace:*",
         "@ts-items/oxlint-config": "workspace:*",
@@ -101,11 +104,13 @@
         "cspell": "10.7.0",
         "knip": "6.52.0",
         "npm-run-all2": "9.1.0",
+        "oxc-parser": "0.161.0",
         "oxfmt": "0.81.0",
         "oxlint": "1.96.0",
         "oxlint-tsgolint": "7.0.2009",
         "sort-package-json": "4.1.0",
         "typescript": "7.0.2",
+        "zod": "4.6.7",
       },
     },
     "workspaces/feature-flags": {
