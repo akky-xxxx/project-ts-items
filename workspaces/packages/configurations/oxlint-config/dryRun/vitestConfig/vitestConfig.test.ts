@@ -9,6 +9,9 @@ const getSeverity = await lintFixtures({
 
 describe("vitestConfig", () => {
   it.each([
+    ["maxLines/invalid.ts", "eslint(max-lines)", "error"],
+    ["maxLines/spec/invalid.ts", "eslint(max-lines)", "error"],
+    ["maxLines/spec/valid.ts", "eslint(max-lines)", "none"],
     ["maxNestedCallbacks/invalid.ts", "eslint(max-nested-callbacks)", "error"],
     ["maxNestedCallbacks/spec/invalid.ts", "eslint(max-nested-callbacks)", "error"],
     ["maxNestedCallbacks/spec/valid.ts", "eslint(max-nested-callbacks)", "none"],
