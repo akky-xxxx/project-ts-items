@@ -19,6 +19,8 @@ jobs:
       pull-requests: write
     outputs:
       paths_released: ${{ steps.release.outputs.paths_released }}
+      pr: ${{ steps.release.outputs.pr }}
+      prs_created: ${{ steps.release.outputs.prs_created }}
       releases_created: ${{ steps.release.outputs.releases_created }}
     steps:
       - id: release
@@ -53,3 +55,31 @@ jobs:
           fi
           npm publish "$RUNNER_TEMP"/pack/*.tgz --access public --provenance --tag "$dist_tag"
         working-directory: ${{ matrix.path }}
+
+  # release-please は Release PR で bun.lock の workspace の version を更新しないため、
+  # Release PR のブランチで bun.lock だけを更新し、差分があればコミットして push する
+  sync-lockfile:
+    needs: release-please
+    if: needs.release-please.outputs.prs_created == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+          ref: ${{ fromJSON(needs.release-please.outputs.pr).headBranchName }}
+      - uses: oven-sh/setup-bun@v2.2.0
+      - run: bun install --lockfile-only
+      - env:
+          GITHUB_TOKEN: ${{ github.token }}
+          HEAD_BRANCH: ${{ fromJSON(needs.release-please.outputs.pr).headBranchName }}
+        run: |
+          if git diff --quiet -- bun.lock; then
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add bun.lock
+          git commit -m "chore(root): sync bun.lock with release versions"
+          git push "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:${HEAD_BRANCH}"
