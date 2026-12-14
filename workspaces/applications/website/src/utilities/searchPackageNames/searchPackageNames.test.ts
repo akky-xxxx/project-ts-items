@@ -1,12 +1,19 @@
 import { http, HttpResponse } from "msw"
 import { setupServer } from "msw/node"
-import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest"
+import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest"
 
 import { npmRegistryHandlers } from "../../mocks/npmRegistryHandlers/npmRegistryHandlers.ts"
 import { searchPackageNames } from "./searchPackageNames.ts"
 
 import type { HttpResponseResolver } from "msw"
 
+// リクエスト先とモックのハンドラを既定の registry に固定し、実行環境の NPM_REGISTRY_BASE_URL に依存させない。
+// npmRegistryHandlers は import 時にリクエスト先を決めるため、import より前に設定する
+const { originalNpmRegistryBaseUrl } = vi.hoisted(() => {
+  const original = process.env.NPM_REGISTRY_BASE_URL
+  vi.stubEnv("NPM_REGISTRY_BASE_URL", "")
+  return { originalNpmRegistryBaseUrl: original }
+})
 const SEARCH_URL = "https://registry.npmjs.org/-/v1/search"
 const server = setupServer(...npmRegistryHandlers)
 
@@ -35,6 +42,7 @@ describe(searchPackageNames, () => {
 
   afterAll(() => {
     server.close()
+    vi.stubEnv("NPM_REGISTRY_BASE_URL", originalNpmRegistryBaseUrl)
   })
 
   it("@ts-items で search する", async () => {
