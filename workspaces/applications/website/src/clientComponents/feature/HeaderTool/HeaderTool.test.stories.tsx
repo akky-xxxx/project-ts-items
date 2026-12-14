@@ -59,7 +59,7 @@ export const TestForThemeSelection: Story = {
       legendText: "Theme",
       nextOptionName: "Light",
     })
-    // html 要素の data-theme は選択と同時に書き換わる
+    // html 要素の data-theme は、選択状態の反映を待たずに書き換わっている
     await expect(document.documentElement.dataset.theme).toBe("light")
     // 選択状態は startTransition の action(cookie の保存)の完了後に反映されるため待つ
     await waitFor(async () => {
