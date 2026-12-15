@@ -27,7 +27,8 @@
 - worktree に入ったら、最初の変更の前に次を行う
   - `bun install` を実行する。`node_modules/`・共有パッケージの `dist/`・husky の `.husky/_` は git 管理外のため worktree には無く、`bun install`(`prepare` で husky のセットアップと `prepare:build` も走る)を実行するまで lint・テスト・`commit-msg` フックが動かない
   - `git branch --show-current` で、対象タスク用のブランチになっていることを確認する
-- website の `.env.local` など、gitignore 済みのローカルファイルも worktree には無い。必要な場合は worktree 内で `bun setup:env` を実行して生成する(手順は `docs/development-setup.md`)
+- website の `.env.local` と、その `FEATURE_FLAG_URL` が worktree の `workspaces/feature-flags/featureFlag.json` を指す場合(既定の値はこれに当たる)に読むその json など、gitignore 済みのローカルファイルも worktree には無い。`bun install` はどちらも生成しない。必要な場合は worktree 内で `bun setup:env` と `bun --filter @ts-items/feature-flags gen:website-local` を実行して生成する(手順は `docs/development-setup.md`)
+  - `FEATURE_FLAG_URL` がこの json を指したまま、json が無い状態で website を起動すると、エラーにならず、すべての feature flag が無効として扱われる。この場合に website を起動して表示を確かめるときは、先に生成する
 
 ## worktree での作業
 
@@ -36,3 +37,7 @@
 - `retrospective` agent を呼び出す場合は、作業ディレクトリをメインの作業ツリー側の絶対パスで、git の確認先として worktree の絶対パスを渡す
 - push はユーザーが worktree から実行する
 - worktree の削除(`git worktree remove`)とブランチの削除は、ユーザーの明示的な承認を得ずに行わない。`ExitWorktree` で抜ける場合は `action: "keep"` とする
+- 1つのタスクを複数のブランチ(セッション)に分けて進め、セッションをまたいで進捗を引き継ぐ場合は、引継書(Markdown)を作る。置き場は、作成前にユーザーに確認する。既定は、worktree の配置先と同じく、メインの作業ツリーの兄弟ディレクトリ `project-ts-items-worktrees/` の直下とする。worktree の中から相対パスで解決すると階層がずれるため、ユーザーに確認するときは解決した絶対パスで示す
+  - memory には置かない。memory は1ファイル1事実の形式で、その索引(`MEMORY.md`)は無関係なタスクのセッションにも毎回読み込まれる。引継書は1つのタスクの進捗で、更新が多いため
+  - `ai-communication/` には置かない。引継書には issue 番号を書くことが多く、`ai-communication/` は codex から見えるため(`.claude/rules/ai-communication.md` の「issue をタスク入力とする場合」を参照)
+  - worktree の中にも置かない。worktree はブランチの完了後に削除され、また worktree の中のファイルはルートの cspell・oxfmt の検査対象に入るため
