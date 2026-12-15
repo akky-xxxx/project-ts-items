@@ -85,7 +85,9 @@ description:
   - 描画に関わる依存は、ブラウザに届く JS・CSS を生成・変換するもの、story の描画に使うもの(描画するデータを返すモックを含む)、VRT の撮影に使うものを指す(例: `next`・`react`・`react-dom`・`next-intl`・`react-hot-toast`、`postcss` とそのプラグイン、`vite`、`storybook`・`@storybook/nextjs-vite`・`@storybook/addon-vitest`、`msw`・`msw-storybook-addon`、`vitest`・`@vitest/browser-playwright`・`playwright`)。lint・型の検査にだけ使う依存(`stylelint` とその設定・プラグイン、`@types/*` 等)は含まない
   - 基準画像は、そのカテゴリの更新を適用する前(上記「4. カテゴリごとに更新・検証・コミットする」の 1 の前)に `test:vrt:update` で作り、更新後に `test:vrt` で比較する
   - `playwright` を更新したカテゴリでは、`test:vrt:server` を更新後の版で起動し直してから `test:vrt` を実行する。差分の出た story は、`playwright` の更新による差分として画像で確かめ、観測した差分と表示上の影響(意図しない崩れの有無)を result に書く。原因を Chromium の版などに帰属させるのは、その根拠を確認できた場合に限る
-- 品質ゲートや VRT で担保できない画面の表示・操作(story の無い画面、ページの遷移等)は、`website` を起動して Claude in Chrome で確認する
+- `website` の `package.json` が宣言する依存を含むカテゴリでは、そのカテゴリのコミットの前に、品質ゲートや VRT で担保できない画面の表示・操作(story の無い画面、ページの遷移等)を確認する。確認は、ルートで `bun --filter website dev:next` を実行して `website` を起動し、Claude in Chrome で行う。確認が終わったら、起動したプロセスを止める
+  - worktree に `website` の `.env.local` が無い場合は、起動の前に `bun setup:env` で生成する(`.claude/rules/worktree.md`)
+  - 起動の前と後で `git status --short --untracked-files=all` と `git diff` の出力を比べ、起動によって追跡対象のファイルが変更されていないことと、gitignore 済みでない未追跡のファイルが増えていないことを確認する(`next build` だけでは、`next dev` の起動時にだけ行われる処理を通らない)。`--untracked-files=all` を付けないと、既にある未追跡のディレクトリの中に増えたファイルが、ディレクトリの1行にまとめられて比較に現れない。gitignore 済みのファイル(`.next/` 配下の開発用の出力等)はこの比較に現れないため、確認の対象外になる
 - 上記の VRT・画面での確認をしなかった場合は、その理由を result に書く
 
 ## やらないこと
