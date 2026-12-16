@@ -70,6 +70,7 @@ Bun workspaces による TypeScript モノレポ。ルートの開発ツール�
 - 既存の構成規約に沿っているか(ルートの `*.config.mts` は薄いエントリにとどめ、リポジトリ固有の設定は `workspaces/configurations/<tool>/<name>/`、ルート専用スクリプトは `scripts/<tool>/<name>/`)
 - 1ディレクトリ1エクスポートになっているか、`<tool>/index.mts` での集約と `package.json` の `exports` 追加が漏れていないか
 - 新しい抽象化が本当に必要か(YAGNI)。似た処理の重複があれば共通化の余地がないか(DRY)
+  - 既存の処理を置き換える・並べて追加する場合は、YAGNI の判定を新しい側だけで行っていないか。既存側が環境変数等で切り替えられる設定(接続先・認証・キャッシュ期間等)を、新しい側でも同じ環境で同じ値に揃えられるか。揃えない場合、既存の設定を使っている環境で新しい側がどこに何を送るかが result に書かれているか
 - 責務が適切な workspace に置かれているか(共有パッケージに入れるべき設定と、リポジトリ固有の設定が混ざっていないか)
 - 命名規則(function/variable: camelCase、type: PascalCase、constant: SCREAMING_SNAKE_CASE)に沿っているか
 
