@@ -1,0 +1,19 @@
+.root {
+  animation: pulse 1.5s ease-in-out infinite;
+  background-color: currentcolor;
+  border-radius: 8px;
+  display: inline-block;
+  opacity: 0.15;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.06;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root {
+    animation: none;
+  }
+}

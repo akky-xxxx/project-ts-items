@@ -16,7 +16,6 @@ const meta = {
         innerLinkHref: `/packages/${PACKAGE_MASTER["oxfmt-config"].name}/`,
         packageLogoNode: <DummyForStorybook label="P1" />,
         packageNameText: `${PROJECT_NAME}/${PACKAGE_MASTER["oxfmt-config"].name}`,
-        versionText: "1.0.0",
       },
       {
         descriptionNode: "{descriptionNode}",
@@ -24,7 +23,6 @@ const meta = {
         innerLinkHref: `/packages/${PACKAGE_MASTER["oxlint-config"].name}/`,
         packageLogoNode: <DummyForStorybook label="P2" />,
         packageNameText: `${PROJECT_NAME}/${PACKAGE_MASTER["oxlint-config"].name}`,
-        versionText: "1.0.0",
       },
     ],
   },

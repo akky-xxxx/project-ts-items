@@ -7,5 +7,4 @@ export type PackageCardProps = {
   isDescriptionClamped?: boolean
   packageLogoNode: ReactNode
   packageNameText: string
-  versionText: string
 }

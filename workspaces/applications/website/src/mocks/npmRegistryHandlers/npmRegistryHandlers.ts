@@ -1,4 +1,4 @@
-import { http, HttpResponse } from "msw"
+import { http, HttpResponse, delay } from "msw"
 
 import { PACKAGE_MASTER } from "../../constants/PACKAGE_MASTER/PACKAGE_MASTER.ts"
 import { PROJECT_NAME } from "../../constants/PROJECT_NAME/PROJECT_NAME.ts"
@@ -19,4 +19,11 @@ export const npmRegistryHandlers = [
       })),
     } satisfies SearchResultsResponse),
   ),
+  http.get(`${getNpmRegistryBaseUrl()}/@ts-items/*/latest`, async () => {
+    await delay("infinite")
+    return HttpResponse.json({
+      status: 200,
+      version: "mock version",
+    })
+  }),
 ]

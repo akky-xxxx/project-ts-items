@@ -8,7 +8,6 @@ import { DocsSidebar } from "../../../../components/layout/DocsSidebar/DocsSideb
 import { DocsNavigationUl } from "../../../../components/ui/DocsNavigationUl/DocsNavigationUl.tsx"
 import { PACKAGE_MASTER } from "../../../../constants/PACKAGE_MASTER/PACKAGE_MASTER.ts"
 import { routing } from "../../../../i18n/constants/routing/routing.ts"
-import { getPackageVersion } from "../../../../utilities/getPackageVersion/getPackageVersion.ts"
 
 import type { ReactNode } from "react"
 
@@ -23,10 +22,7 @@ const Layout = async (props: Props): Promise<ReactNode> => {
   if (!hasLocale(routing.locales, locale)) {
     notFound()
   }
-  const [pagesTranslate, versionText] = await Promise.all([
-    getTranslations({ locale, namespace: "pages" }),
-    getPackageVersion("react-types"),
-  ])
+  const pagesTranslate = await getTranslations({ locale, namespace: "pages" })
   const packageRootHref = `/packages/${PACKAGE_MASTER["react-types"].name}/`
 
   return (
@@ -35,6 +31,7 @@ const Layout = async (props: Props): Promise<ReactNode> => {
         <DocsSidebar
           npmHref="https://www.npmjs.com/package/@ts-items/react-types"
           packagesSelectorElement={<PackageSwitcher />}
+          packageName="react-types"
           docsNavigationUlElement={
             <DocsNavigationUl
               items={[
@@ -49,7 +46,6 @@ const Layout = async (props: Props): Promise<ReactNode> => {
               ]}
             />
           }
-          versionText={versionText}
         />
       }
     >
