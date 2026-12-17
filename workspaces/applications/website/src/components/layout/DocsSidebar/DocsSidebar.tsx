@@ -1,9 +1,13 @@
 import { useTranslations } from "next-intl"
+import { Suspense } from "react"
 
 import { ResponsiveDisclosure } from "../../../clientComponents/feature/ResponsiveDisclosure/ResponsiveDisclosure.tsx"
 import { GITHUB_REPOSITORY_URL } from "../../../constants/GITHUB_REPOSITORY_URL/GITHUB_REPOSITORY_URL.ts"
+import { getPackageVersion } from "../../../utilities/getPackageVersion/getPackageVersion.ts"
 import { ExternalLink } from "../../ui/ExternalLink/ExternalLink.tsx"
+import { Skeleton } from "../../ui/Skeleton/Skeleton.tsx"
 
+import type { PackageName } from "../../../types/PackageName/PackageName.ts"
 import type { ComponentProps, FC, ReactElement } from "react"
 
 import styles from "./docsSidebar.module.css"
@@ -11,12 +15,12 @@ import styles from "./docsSidebar.module.css"
 type Props = {
   docsNavigationUlElement: ReactElement
   npmHref: ComponentProps<typeof ExternalLink>["href"]
+  packageName: string
   packagesSelectorElement: ReactElement
-  versionText: string
 }
 
 export const DocsSidebar: FC<Props> = (props) => {
-  const { docsNavigationUlElement, npmHref, packagesSelectorElement, versionText } = props
+  const { docsNavigationUlElement, npmHref, packageName, packagesSelectorElement } = props
   const docsLayoutTranslate = useTranslations("docsLayout")
 
   return (
@@ -25,7 +29,9 @@ export const DocsSidebar: FC<Props> = (props) => {
         <div className={styles.packagesSelectorWrapper}>{packagesSelectorElement}</div>
 
         <div className={styles.version}>
-          <span>{versionText}</span>
+          <Suspense fallback={<Skeleton />}>
+            {getPackageVersion(packageName as PackageName)}
+          </Suspense>
           <span>{docsLayoutTranslate("latest")}</span>
         </div>
 
