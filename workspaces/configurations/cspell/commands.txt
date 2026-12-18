@@ -3,6 +3,7 @@ clobberempty
 ltrimstr
 mktemp
 noclobber
+numstat
 oneline
 quasis
 worktrees
