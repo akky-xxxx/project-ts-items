@@ -12,6 +12,7 @@ vi.mock(import("server-only"), () => ({}))
 /** ハンドラを登録するリクエスト先。実行環境の GITHUB_GRAPHQL_URL を引き継がないよう、各テストの開始時に環境変数もこの値にする */
 const GITHUB_GRAPHQL_URL = "https://api.github.com/graphql"
 const ORIGINAL_GITHUB_GRAPHQL_URL = process.env.GITHUB_GRAPHQL_URL
+const ORIGINAL_GITHUB_API_TOKEN = process.env.GITHUB_API_TOKEN
 const DATE = "2026-01-01T00:00:00Z"
 const FIRST_PAGE_KEY = "first"
 
@@ -49,14 +50,17 @@ describe(fetchTags, () => {
     server.listen({ onUnhandledFrame: "error" })
   })
 
+  // 実行環境の GITHUB_API_TOKEN をモックへのリクエストに載せないよう、未設定扱いにする
   beforeEach(() => {
     vi.stubEnv("GITHUB_GRAPHQL_URL", GITHUB_GRAPHQL_URL)
+    vi.stubEnv("GITHUB_API_TOKEN", "")
   })
 
   afterEach(() => {
     server.resetHandlers()
     receivedVariables.length = 0
     vi.stubEnv("GITHUB_GRAPHQL_URL", ORIGINAL_GITHUB_GRAPHQL_URL)
+    vi.stubEnv("GITHUB_API_TOKEN", ORIGINAL_GITHUB_API_TOKEN)
   })
 
   afterAll(() => {
