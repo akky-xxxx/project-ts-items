@@ -74,6 +74,10 @@ Release-As: 0.2.0
    4. 最新の head の check workflow を承認し、通ることを確認してから merge する
 5. main にタグと GitHub Release が作られ、`bun pm pack` した tarball が `npm publish` される
    - 認証は npm の Trusted Publishing(OIDC)で、トークンは使わない。provenance も付与される
+6. tag の作成と publish が終わった後に、`main` を head、`develop` を base とする PR を作り、develop へ **merge commit** で取り込む(back-merge)
+   - Release PR の merge で、各パッケージの `package.json` の `version`・`CHANGELOG.md`、`.release-please-manifest.json`、`sync-lockfile` がコミットした `bun.lock` の更新は main にだけ入る。取り込まないと develop の版や manifest が古いまま残り、main とのずれが積み上がる
+   - develop を main へ取り込んだだけで、Release PR をまだ merge していない時点では不要
+   - squash しない。squash すると main のコミットが develop の祖先に入らず、ずれが解消されない
 
 注意点:
 
