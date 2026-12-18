@@ -85,6 +85,7 @@ Release-As: 0.2.0
 - Release PR は `GITHUB_TOKEN` で作成・更新されるため、Release PR の check workflow は承認待ちの状態で作られ、write 権限を持つユーザーが承認すると実行される。`sync-lockfile` が push した場合も、新しい承認待ちの run が作られる
 - release-please は Release PR を更新するたびに、ブランチを main から作り直して force push する。`sync-lockfile` のコミットもそのときに消えるが、Release PR を作成・更新した実行では `sync-lockfile` も動き、lock を揃え直す。そのため、手順4の確認は、Release PR を最後に作成・更新した run に対して行う
 - Release PR で生成・更新される各パッケージの `CHANGELOG.md` は、パッケージの lint(oxfmt / cspell)の対象外にしている。release-please の出力形式が oxfmt の整形結果と一致しないため。生成物なので手で整形しない
+- develop → main の PR(手順2)と back-merge の PR(手順6)のタイトルは、type を `chore` にし、`!` を付けない(例: `chore(*): merge develop into main`、`chore(root): merge main into develop`)。このリポジトリの設定では merge commit の本文に PR のタイトルが入り、release-please はそれを、取り込んだ個々のコミットとは別の1件のコミットとして解析する。その merge commit には PR が変更したファイルが割り当てられるため、パッケージの path に触れる PR のタイトルを `feat` / `fix` などにすると、そのパッケージの版の判定と CHANGELOG に加わる
 
 ### 新しいパッケージの初回 publish
 
