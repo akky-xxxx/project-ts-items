@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.4.0](https://github.com/akky-xxxx/project-ts-items/compare/oxlint-config-v0.3.0...oxlint-config-v0.4.0) (2026-12-19)
+
+
+### ⚠ BREAKING CHANGES
+
+* **oxlint-config:** vitestConfig now sets eslint/max-lines to 200 for test files (*.spec.*, *.test.*, spec/**). When vitestConfig is used without baseConfig, test files over 200 lines are newly reported. When vitestConfig is extended after storybookConfig, stories under spec/ are limited to 200 lines instead of 300. To keep the previous behavior, set eslint/max-lines for those files in your own overrides.
+
+### Features
+
+* **oxlint-config:** set max-lines to 200 for test files ([8c961d8](https://github.com/akky-xxxx/project-ts-items/commit/8c961d878578095fe3aaea183a949b31562242cd))
+
 ## [0.3.0](https://github.com/akky-xxxx/project-ts-items/compare/oxlint-config-v0.2.0...oxlint-config-v0.3.0) (2026-12-06)
 
 
