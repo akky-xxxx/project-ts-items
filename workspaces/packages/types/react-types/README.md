@@ -46,18 +46,19 @@ const Layout: FcWithChildren<Props> = (props) => {
 }
 ```
 
-### `FcWithClassName`
+### `PropsWithClassName`
 
-`FC` whose props include `className`.
+Props that include `className`.
 
 ```tsx
-import type { FcWithClassName } from "@ts-items/react-types"
+import type { PropsWithClassName } from "@ts-items/react-types"
+import type { FC } from "react"
 
-type Props = {
+type Props = PropsWithClassName<{
   text: string
-}
+}>
 
-const Button: FcWithClassName<Props> = (props) => {
+const Button: FC<Props> = (props) => {
   const { className, text } = props
 
   return (
