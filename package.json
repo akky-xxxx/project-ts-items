@@ -48,7 +48,7 @@
     "husky": "9.1.7",
     "knip": "6.52.0",
     "npm-run-all2": "9.1.0",
-    "oxfmt": "0.81.0",
+    "oxfmt": "0.82.0",
     "oxlint": "1.96.0",
     "oxlint-tsgolint": "7.0.2009",
     "sort-package-json": "4.1.0",
