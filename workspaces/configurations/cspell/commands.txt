@@ -5,5 +5,6 @@ mktemp
 noclobber
 numstat
 oneline
+pipefail
 quasis
 worktrees
