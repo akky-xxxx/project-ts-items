@@ -27,7 +27,7 @@
     "upload:website": "infisical run --env=local --path=/workspaces/feature-flags -- bun scripts/entries/website-upload/website-upload.mts"
   },
   "devDependencies": {
-    "@inquirer/prompts": "8.8.2",
+    "@inquirer/prompts": "9.0.0",
     "@ts-items/configurations": "workspace:*",
     "@ts-items/oxfmt-config": "workspace:*",
     "@ts-items/oxlint-config": "workspace:*",
