@@ -1,6 +1,6 @@
 {
   "name": "@ts-items/react-types",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "General-purpose React types not provided by @types/react",
   "homepage": "https://github.com/akky-xxxx/project-ts-items/tree/main/workspaces/packages/types/react-types#readme",
   "bugs": {
