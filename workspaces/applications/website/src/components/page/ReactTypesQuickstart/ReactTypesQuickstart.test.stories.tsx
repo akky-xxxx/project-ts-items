@@ -57,6 +57,25 @@ const EXPECTED_FC_WITH_CHILDREN_CODE = [
   "}",
 ].join("\n")
 
+const EXPECTED_PROPS_WITH_CLASS_NAME_CODE = [
+  'import type { PropsWithClassName } from "@ts-items/react-types"',
+  'import type { FC } from "react"',
+  "",
+  "type Props = PropsWithClassName<{",
+  "  text: string",
+  "}>",
+  "",
+  "const Button: FC<Props> = (props) => {",
+  "  const { className, text } = props",
+  "",
+  "  return (",
+  '    <button className={className} type="button">',
+  "      {text}",
+  "    </button>",
+  "  )",
+  "}",
+].join("\n")
+
 /** 見出しを起点に、その見出しの Section を取得する */
 const getSectionByHeading = (canvasElement: HTMLElement, headingCase: HeadingCase): HTMLElement => {
   const { level, name } = headingCase
@@ -154,7 +173,7 @@ export const TestForHeadingStructure: Story = {
     await expect(getHeadingTexts(3)).toStrictEqual([
       "CustomCSSProperties",
       "FcWithChildren",
-      "FcWithClassName",
+      "PropsWithClassName",
     ])
   },
 }
@@ -211,7 +230,7 @@ export const TestForDescriptionCode: Story = {
       )
     await expect(getInlineCodeTexts("CustomCSSProperties")).toStrictEqual(["CSSProperties"])
     await expect(getInlineCodeTexts("FcWithChildren")).toStrictEqual(["FC", "children"])
-    await expect(getInlineCodeTexts("FcWithClassName")).toStrictEqual(["FC", "className"])
+    await expect(getInlineCodeTexts("PropsWithClassName")).toStrictEqual(["className"])
   },
 }
 
@@ -227,4 +246,11 @@ export const TestForFcWithChildrenCode = createTypeRecordCodeStory("FcWithChildr
 export const TestForFcWithChildrenCopy = createTypeRecordCopyStory({
   code: EXPECTED_FC_WITH_CHILDREN_CODE,
   typeName: "FcWithChildren",
+})
+
+export const TestForPropsWithClassNameCode = createTypeRecordCodeStory("PropsWithClassName")
+
+export const TestForPropsWithClassNameCopy = createTypeRecordCopyStory({
+  code: EXPECTED_PROPS_WITH_CLASS_NAME_CODE,
+  typeName: "PropsWithClassName",
 })
