@@ -46,6 +46,7 @@ describe(useOxlintConfigSetup, () => {
 
   it("sourceKey は選択中のベースとスイッチの状態を表す", () => {
     const { result } = renderUseOxlintConfigSetup()
+
     expect(result.current.sourceKey).toBe("ts&typeAwareLinting=true&vitest=false&storybook=false")
 
     act(() => {
@@ -75,9 +76,11 @@ describe(useOxlintConfigSetup, () => {
     const { result } = renderUseOxlintConfigSetup()
 
     toggleSwitch(result, name)
+
     expect(getCheckedMap(result.current)[name]).toBe(toggled)
 
     toggleSwitch(result, name)
+
     expect(getCheckedMap(result.current)[name]).toBe(!toggled)
   })
 })

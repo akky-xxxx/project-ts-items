@@ -27,6 +27,7 @@ const Layout = async (props: Props): Promise<ReactNode> => {
     getTranslations({ locale, namespace: "pages" }),
     getPackageVersion("oxfmt-config"),
   ])
+  const packageRootHref = `/packages/${PACKAGE_MASTER["oxfmt-config"].name}/`
 
   return (
     <DocsLayout
@@ -38,11 +39,11 @@ const Layout = async (props: Props): Promise<ReactNode> => {
             <DocsNavigationUl
               items={[
                 {
-                  href: `/packages/${PACKAGE_MASTER["oxfmt-config"].name}/`,
+                  href: packageRootHref,
                   text: pagesTranslate("oxfmtConfigHome.pageTitle"),
                 },
                 {
-                  href: `/packages/${PACKAGE_MASTER["oxfmt-config"].name}/quickstart/`,
+                  href: `${packageRootHref}quickstart/`,
                   text: pagesTranslate("oxfmtConfigQuickstart.pageTitle"),
                 },
               ]}

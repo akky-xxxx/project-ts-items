@@ -6,10 +6,12 @@ import { DocsPageLayout } from "../../../../../components/layout/DocsPageLayout/
 import { ReactTypesQuickstart } from "../../../../../components/page/ReactTypesQuickstart/ReactTypesQuickstart.tsx"
 import { Toc } from "../../../../../components/ui/Toc/Toc.tsx"
 import { PACKAGE_MASTER } from "../../../../../constants/PACKAGE_MASTER/PACKAGE_MASTER.ts"
+import { REACT_TYPES_MASTER } from "../../../../../constants/REACT_TYPES_MASTER/REACT_TYPES_MASTER.ts"
 import { routing } from "../../../../../i18n/constants/routing/routing.ts"
 
+import type { TocProps } from "../../../../../components/ui/Toc/types.ts"
 import type { Metadata } from "next"
-import type { ComponentProps, ReactNode } from "react"
+import type { ReactNode } from "react"
 
 type Props = PageProps<"/[locale]/packages/react-types/quickstart">
 
@@ -41,15 +43,11 @@ const Page = async (): Promise<ReactNode> => {
       anchor: "#usage",
       text: pagesTranslate("reactTypesQuickstart.usageTitle"),
     },
-    {
-      anchor: "#CustomCSSProperties",
-      text: "CustomCSSProperties",
-    },
-    {
-      anchor: "#FcWithChildren",
-      text: "FcWithChildren",
-    },
-  ] satisfies ComponentProps<typeof Toc>["items"]
+    ...REACT_TYPES_MASTER.map(({ typeName }) => ({
+      anchor: `#${typeName}`,
+      text: typeName,
+    })),
+  ] satisfies TocProps["items"]
 
   return (
     <DocsPageLayout tocElement={<Toc items={items} />}>

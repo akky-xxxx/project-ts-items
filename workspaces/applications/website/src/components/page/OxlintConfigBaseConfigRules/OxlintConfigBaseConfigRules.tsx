@@ -38,11 +38,11 @@ export const OxlintConfigBaseConfigRules: FC = () => {
         </Heading>
 
         <div className={styles.expandableContentWrapper}>
-          <ExpandableContents>
-            <CodeArea copyTargetText={OVERALL} title="JSON" copyIconElement={COPY_ICON_ELEMENT}>
+          <CodeArea copyTargetText={OVERALL} title="JSON" copyIconElement={COPY_ICON_ELEMENT}>
+            <ExpandableContents>
               <CodeBlock code={OVERALL} lang="typescript" />
-            </CodeArea>
-          </ExpandableContents>
+            </ExpandableContents>
+          </CodeArea>
         </div>
 
         <Section>

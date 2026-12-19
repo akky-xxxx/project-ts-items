@@ -41,7 +41,21 @@ Infisical の環境 `local` のフォルダ `/workspaces/applications/website` �
 - Infisical 側の値が更新されたら、もう一度 `bun setup:env` を実行する
 - `.env.local` は gitignore 済みのため、コミットされない
 
-### 4. テスト用ブラウザの準備
+### 4. feature flag の json の生成
+
+手順 3 で生成した `.env.local` の `FEATURE_FLAG_URL` が、この作業ツリーの `workspaces/feature-flags/featureFlag.json` を指す場合(`.env.example` と同じ既定の値 `../../feature-flags/featureFlag.json` はこれに当たる)は、次のコマンドでこの json を生成する。Vercel Blob ストアの base URL など、別の取得先を指す場合は、website はその取得先の json を読むため不要。
+
+```bash
+bun --filter @ts-items/feature-flags gen:website-local
+```
+
+`workspaces/feature-flags/src/website/jsonOrigins/local/featureFlag.ts` の内容から、`workspaces/feature-flags/featureFlag.json` を生成する。
+
+- `FEATURE_FLAG_URL` がこの json を指したまま、生成せずに website を起動しても、エラーにはならず、すべての feature flag が無効として扱われる
+- `bun install` はこの json を生成しない。`featureFlag.ts` を変更した場合も、もう一度実行する
+- `featureFlag.json` は gitignore 済みのため、コミットされない
+
+### 5. テスト用ブラウザの準備
 
 `bun check-code` は `website` の Storybook のテストを Playwright の Chromium で実行する。初回の実行前に、[README](../README.md#development) の手順でブラウザをインストールする。
 

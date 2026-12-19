@@ -12,6 +12,7 @@ describe(getThemeFromCookie, () => {
       ["system", "system"],
     ] as const)("value.state.theme の値が%oの時、%oを返す", (value, expectedValue) => {
       const input = { value } satisfies Pick<RequestCookie, "value">
+
       expect(getThemeFromCookie(input)).toBe(expectedValue)
     })
   })
@@ -23,6 +24,7 @@ describe(getThemeFromCookie, () => {
       ["system1", "system"],
     ] as const)("value.state.theme の値が%oの時、%oを返す", (value, expectedValue) => {
       const input = { value } satisfies Pick<RequestCookie, "value">
+
       expect(getThemeFromCookie(input)).toBe(expectedValue)
     })
   })

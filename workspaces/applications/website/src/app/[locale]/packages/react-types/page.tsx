@@ -8,8 +8,9 @@ import { Toc } from "../../../../components/ui/Toc/Toc.tsx"
 import { PACKAGE_MASTER } from "../../../../constants/PACKAGE_MASTER/PACKAGE_MASTER.ts"
 import { routing } from "../../../../i18n/constants/routing/routing.ts"
 
+import type { TocProps } from "../../../../components/ui/Toc/types.ts"
 import type { Metadata } from "next"
-import type { ComponentProps, ReactNode } from "react"
+import type { ReactNode } from "react"
 
 type Props = PageProps<"/[locale]/packages/react-types">
 
@@ -29,7 +30,7 @@ export const generateMetadata = async (props: Props): Promise<Metadata> => {
 
 const Page = async (): Promise<ReactNode> => {
   const pagesTranslate = await getTranslations("pages")
-  const packageName = PACKAGE_MASTER["react-types"].name
+  const { name: packageName } = PACKAGE_MASTER["react-types"]
   const items = [
     {
       anchor: `#${packageName}`,
@@ -43,7 +44,7 @@ const Page = async (): Promise<ReactNode> => {
       anchor: "#overview",
       text: pagesTranslate("reactTypesHome.backgroundTitle"),
     },
-  ] satisfies ComponentProps<typeof Toc>["items"]
+  ] satisfies TocProps["items"]
 
   return (
     <DocsPageLayout tocElement={<Toc items={items} />}>

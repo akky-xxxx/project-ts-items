@@ -27,6 +27,7 @@ const Layout = async (props: Props): Promise<ReactNode> => {
     getTranslations({ locale, namespace: "pages" }),
     getPackageVersion("react-types"),
   ])
+  const packageRootHref = `/packages/${PACKAGE_MASTER["react-types"].name}/`
 
   return (
     <DocsLayout
@@ -38,11 +39,11 @@ const Layout = async (props: Props): Promise<ReactNode> => {
             <DocsNavigationUl
               items={[
                 {
-                  href: `/packages/${PACKAGE_MASTER["react-types"].name}/`,
+                  href: packageRootHref,
                   text: pagesTranslate("reactTypesHome.pageTitle"),
                 },
                 {
-                  href: `/packages/${PACKAGE_MASTER["react-types"].name}/quickstart/`,
+                  href: `${packageRootHref}quickstart/`,
                   text: pagesTranslate("reactTypesQuickstart.pageTitle"),
                 },
               ]}

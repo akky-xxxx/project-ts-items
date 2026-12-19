@@ -25,6 +25,7 @@ describe(fetchLogData, () => {
   describe("logType が commits のとき", () => {
     it("fetchCommits に packageName と page を渡し、その結果を返す", async () => {
       expect.hasAssertions()
+
       vi.mocked(fetchCommits).mockResolvedValue(COMMITS_RESULT)
 
       await expect(
@@ -41,6 +42,7 @@ describe(fetchLogData, () => {
   describe("logType が releases のとき", () => {
     it("fetchReleases に packageName と page を渡し、その結果を返す", async () => {
       expect.hasAssertions()
+
       vi.mocked(fetchReleases).mockResolvedValue(RELEASES_RESULT)
 
       await expect(
@@ -57,6 +59,7 @@ describe(fetchLogData, () => {
   describe("logType が未指定のとき", () => {
     it("commits として扱い、fetchCommits の結果を返す", async () => {
       expect.hasAssertions()
+
       vi.mocked(fetchCommits).mockResolvedValue(COMMITS_RESULT)
 
       await expect(

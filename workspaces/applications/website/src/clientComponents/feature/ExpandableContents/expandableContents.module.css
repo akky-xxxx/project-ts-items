@@ -22,7 +22,19 @@
 }
 
 .button {
+  background-color: var(--color-button-background);
+  border: 1px solid var(--color-button-border);
+  color: var(--color-button-text);
+  column-gap: 0.8rem;
   cursor: pointer;
+  display: flex;
+  justify-content: center;
   padding: 1.2rem 2.4rem;
   width: 100%;
+}
+
+.chevron {
+  [aria-expanded="true"] & {
+    transform: rotate(180deg);
+  }
 }

@@ -5,25 +5,12 @@ import { ViewTransition } from "react"
 import { CodeArea } from "../CodeArea/CodeArea.tsx"
 import { useTab } from "./useTab.ts"
 
-import type { ReactElement, FC } from "react"
+import type { TabProps } from "./types.ts"
+import type { FC } from "react"
 
 import styles from "./tab.module.css"
 
-type TabValue = string
-type Item = {
-  copyText: string
-  tabLabelText: string
-  tabValue: TabValue
-  tabContent: ReactElement
-}
-type Props = {
-  copyIconElement: ReactElement
-  currentActiveTabValue?: Item["tabValue"]
-  items: [Item, ...Item[]]
-  title: string
-}
-
-export const Tab: FC<Props> = (props) => {
+export const Tab: FC<TabProps> = (props) => {
   const { copyIconElement, items, title } = props
   const { activeTabValue, getTabButtonClassName, copyTargetText, handleChange } = useTab(props)
 

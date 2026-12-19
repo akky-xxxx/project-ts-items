@@ -13,12 +13,14 @@ on:
       - workspaces/configurations/oxlint/**
       - workspaces/configurations/package.json
       - workspaces/configurations/release/**
+      - workspaces/configurations/workspaceDependencies/**
       - "!workspaces/configurations/**/*.test.mts"
       - .github/workflows/check-oxfmt-config.yml
       - .github/actions/setup/**
       - .github/actions/node-lts-versions/**
       - .node-version
       - bun.lock
+      - package.json
 
 permissions: {}
 

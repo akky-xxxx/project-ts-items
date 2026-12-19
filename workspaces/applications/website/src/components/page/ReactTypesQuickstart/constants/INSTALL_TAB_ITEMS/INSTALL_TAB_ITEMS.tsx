@@ -1,9 +1,8 @@
 import { CodeBlock } from "../../../../ui/CodeBlock/CodeBlock.tsx"
 
-import type { Tab } from "../../../../../clientComponents/feature/Tab/Tab.tsx"
-import type { ComponentProps } from "react"
+import type { TabProps } from "../../../../../clientComponents/feature/Tab/types.ts"
 
-export const INSTALL_TAB_ITEMS: ComponentProps<typeof Tab>["items"] = [
+export const INSTALL_TAB_ITEMS: TabProps["items"] = [
   {
     copyText: "npm i -D @ts-items/react-types",
     tabContent: <CodeBlock code="npm i -D @ts-items/react-types" lang="bash" />,

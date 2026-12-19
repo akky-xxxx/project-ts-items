@@ -1,6 +1,7 @@
 import type { PackageName } from "../../../../../../../types/PackageName/PackageName.ts"
 import type { Dictionary } from "../../../../../../types/Dictionary/Dictionary.ts"
 
+// 循環参照になるため PACKAGE_MASTER を使わない
 const PACKAGE_NAME = "react-types" satisfies PackageName
 
 export const REACT_TYPES_QUICKSTART = {
@@ -28,6 +29,10 @@ export const REACT_TYPES_QUICKSTART = {
     fcWithChildren: {
       en: "<code>FC</code> whose props include <code>children</code>.",
       ja: "props に <code>children</code> を含む <code>FC</code> です。",
+    },
+    fcWithClassName: {
+      en: "<code>FC</code> whose props include <code>className</code>.",
+      ja: "props に <code>className</code> を含む <code>FC</code> です。",
     },
   },
   usageTitle: {

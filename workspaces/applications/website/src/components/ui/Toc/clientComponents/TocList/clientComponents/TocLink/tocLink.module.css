@@ -1,6 +1,7 @@
 .root {
   border-left: 2px solid var(--color-border);
   color: var(--color-text);
+  display: inline-block;
   padding-block: 0.4rem;
   padding-left: 1rem;
   transition:

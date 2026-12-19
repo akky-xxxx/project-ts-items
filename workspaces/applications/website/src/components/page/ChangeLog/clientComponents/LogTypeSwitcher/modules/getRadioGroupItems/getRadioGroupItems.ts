@@ -1,7 +1,6 @@
 import type { LogType } from "../../../../../../../types/LogType/LogType.ts"
-import type { RadioGroup } from "../../../../../../ui/RadioGroup/RadioGroup.tsx"
+import type { RadioGroupProps } from "../../../../../../ui/RadioGroup/types.ts"
 import type { createTranslator, Messages } from "next-intl"
-import type { ComponentProps } from "react"
 
 const LOG_TYPES = ["commits", "releases"] as const satisfies LogType[]
 
@@ -21,7 +20,7 @@ export const getRadioGroupItems = (input: Input) => {
       ({
         labelText: displayMap[logType],
         value: logType,
-      }) satisfies ComponentProps<typeof RadioGroup>["items"][number],
+      }) satisfies RadioGroupProps["items"][number],
   )
 
   return { radioGroupItems }

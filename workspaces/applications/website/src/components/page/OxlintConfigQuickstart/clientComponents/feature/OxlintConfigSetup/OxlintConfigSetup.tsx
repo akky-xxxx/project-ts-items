@@ -9,9 +9,10 @@ import { Toggle } from "../../../../../ui/Toggle/Toggle.tsx"
 import { BASES } from "./constants/BASES/BASES.ts"
 import { useOxlintConfigSetup } from "./useOxlintConfigSetup.ts"
 
+import type { RadioGroupProps } from "../../../../../ui/RadioGroup/types.ts"
 import type { Base } from "./types/Base/Base.ts"
 import type { CodeBlockMap } from "./types/CodeBlockMap/CodeBlockMap.ts"
-import type { ComponentProps, FC } from "react"
+import type { FC } from "react"
 
 import styles from "./oxlintConfigSetup.module.css"
 
@@ -37,7 +38,7 @@ export const OxlintConfigSetup: FC<Props> = (props) => {
       ({
         labelText: BASE_SKILL_LABEL_MAP[base],
         value: base,
-      }) satisfies ComponentProps<typeof RadioGroup>["items"][number],
+      }) satisfies RadioGroupProps["items"][number],
   )
 
   return (

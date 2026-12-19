@@ -11,7 +11,7 @@ type EchoResponse = { data: Record<string, string>; status: number }
 vi.mock(import("server-only"), () => ({}))
 
 const TEST_URL = "https://api.github.com/test"
-const ORIGINAL_GITHUB_REST_TOKEN = process.env.GITHUB_REST_TOKEN
+const ORIGINAL_GITHUB_API_TOKEN = process.env.GITHUB_API_TOKEN
 // 受け取ったリクエストのヘッダーを、そのまま応答の body として返す
 const server = setupServer(
   http.get(TEST_URL, (info) => HttpResponse.json(Object.fromEntries(info.request.headers))),
@@ -39,7 +39,7 @@ describe(gitHubRestFetch, () => {
 
   afterEach(() => {
     server.resetHandlers()
-    vi.stubEnv("GITHUB_REST_TOKEN", ORIGINAL_GITHUB_REST_TOKEN)
+    vi.stubEnv("GITHUB_API_TOKEN", ORIGINAL_GITHUB_API_TOKEN)
   })
 
   afterAll(() => {
@@ -57,21 +57,27 @@ describe(gitHubRestFetch, () => {
   it.each([
     ["未設定", undefined],
     ["空文字", ""],
-  ])("環境変数 GITHUB_REST_TOKEN が%sのとき、Authorization を付けない", async (_, value) => {
+  ])("環境変数 GITHUB_API_TOKEN が%sのとき、Authorization を付けない", async (_, value) => {
     expect.hasAssertions()
-    vi.stubEnv("GITHUB_REST_TOKEN", value)
+
+    vi.stubEnv("GITHUB_API_TOKEN", value)
+
     await expect(fetchSentHeaders()).resolves.not.toHaveProperty("authorization")
   })
 
-  it("環境変数 GITHUB_REST_TOKEN が設定されているとき、Bearer で Authorization を付ける", async () => {
+  it("環境変数 GITHUB_API_TOKEN が設定されているとき、Bearer で Authorization を付ける", async () => {
     expect.hasAssertions()
-    vi.stubEnv("GITHUB_REST_TOKEN", "test-token")
+
+    vi.stubEnv("GITHUB_API_TOKEN", "test-token")
+
     await expect(fetchSentHeaders()).resolves.toHaveProperty("authorization", "Bearer test-token")
   })
 
   it("呼び出し側が同じヘッダーを指定したとき、呼び出し側の値を送る", async () => {
     expect.hasAssertions()
+
     const headers = { "X-GitHub-Api-Version": "2022-11-28" }
+
     await expect(fetchSentHeaders({ headers })).resolves.toHaveProperty(
       "x-github-api-version",
       "2022-11-28",

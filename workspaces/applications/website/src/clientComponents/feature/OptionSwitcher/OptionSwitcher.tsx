@@ -4,26 +4,12 @@ import { useCallback, useId } from "react"
 
 import { CheckedIcon } from "../../../components/icons/CheckedIcon/CheckedIcon.tsx"
 
-import type { ReactNode, ChangeEvent, FC } from "react"
+import type { OptionSwitcherProps } from "./types.ts"
+import type { ChangeEvent, FC } from "react"
 
 import styles from "./optionSwitcher.module.css"
 
-type Item = {
-  iconElement?: ReactNode
-  labelText: string
-  value: string
-}
-
-type Props = {
-  handleChange: (value: string) => void
-  /** small でも項目を縦に並べる(項目の文言が長く、横に並べると潰れる場合に使う) */
-  isStackedOnSmall?: boolean
-  items: Item[]
-  legendText: string
-  selectedValue: string
-}
-
-export const OptionSwitcher: FC<Props> = (props) => {
+export const OptionSwitcher: FC<OptionSwitcherProps> = (props) => {
   const { handleChange, isStackedOnSmall = false, items, legendText, selectedValue } = props
   const name = useId()
   const onChange = useCallback(

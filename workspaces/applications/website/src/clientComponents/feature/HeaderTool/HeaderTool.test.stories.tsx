@@ -59,11 +59,15 @@ export const TestForThemeSelection: Story = {
       legendText: "Theme",
       nextOptionName: "Light",
     })
-    await expect(
-      within(canvasElement).getByRole("radio", { hidden: true, name: "Light" }),
-    ).toBeChecked()
+    // html 要素の data-theme は、選択状態の反映を待たずに書き換わっている
     await expect(document.documentElement.dataset.theme).toBe("light")
-    // ボタンのアイコンも選択したテーマに即時に切り替わる
+    // 選択状態は startTransition の action(cookie の保存)の完了後に反映されるため待つ
+    await waitFor(async () => {
+      await expect(
+        within(canvasElement).getByRole("radio", { hidden: true, name: "Light" }),
+      ).toBeChecked()
+    })
+    // ボタンのアイコンも選択状態と同じ反映で切り替わる
     await expect(within(canvasElement).getByRole("button", { name: "Light" })).toBeInTheDocument()
     await waitFor(async () => {
       await expect(cookies().set).toHaveBeenCalledWith("THEME", "light", expect.anything())

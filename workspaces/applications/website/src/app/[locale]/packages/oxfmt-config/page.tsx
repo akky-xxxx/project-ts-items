@@ -8,8 +8,9 @@ import { Toc } from "../../../../components/ui/Toc/Toc.tsx"
 import { PACKAGE_MASTER } from "../../../../constants/PACKAGE_MASTER/PACKAGE_MASTER.ts"
 import { routing } from "../../../../i18n/constants/routing/routing.ts"
 
+import type { TocProps } from "../../../../components/ui/Toc/types.ts"
 import type { Metadata } from "next"
-import type { ComponentProps, ReactNode } from "react"
+import type { ReactNode } from "react"
 
 type Props = PageProps<"/[locale]/packages/oxfmt-config">
 
@@ -28,7 +29,7 @@ export const generateMetadata = async (props: Props): Promise<Metadata> => {
 
 const Page = async (): Promise<ReactNode> => {
   const pagesTranslate = await getTranslations("pages")
-  const packageName = PACKAGE_MASTER["oxfmt-config"].name
+  const { name: packageName } = PACKAGE_MASTER["oxfmt-config"]
   const items = [
     {
       anchor: `#${packageName}`,
@@ -42,7 +43,7 @@ const Page = async (): Promise<ReactNode> => {
       anchor: "#overview",
       text: pagesTranslate("oxfmtConfigHome.backgroundTitle"),
     },
-  ] satisfies ComponentProps<typeof Toc>["items"]
+  ] satisfies TocProps["items"]
 
   return (
     <DocsPageLayout tocElement={<Toc items={items} />}>

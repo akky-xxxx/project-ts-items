@@ -36,6 +36,7 @@
     "lint:oxlint": "oxlint -c ./oxlint.config.mts --deny-warnings --report-unused-disable-directives --format=stylish",
     "lint:sort-package-json": "bun fix:sort-package-json --check",
     "lint:type-check": "bun check",
+    "lint:workspace-dependencies": "check-workspace-dependencies",
     "prepublishOnly": "bun run build",
     "test": "bun run build && bun test"
   },
@@ -44,11 +45,11 @@
     "@ts-items/oxfmt-config": "workspace:*",
     "@tsconfig/strictest": "2.0.9",
     "@types/bun": "1.4.5",
-    "cspell": "10.6.0",
-    "knip": "6.49.0",
+    "cspell": "10.7.0",
+    "knip": "6.55.0",
     "npm-run-all2": "9.1.0",
-    "oxfmt": "0.80.0",
-    "oxlint": "1.95.0",
+    "oxfmt": "0.82.0",
+    "oxlint": "1.97.0",
     "oxlint-tsgolint": "7.0.2009",
     "sort-package-json": "4.1.0",
     "typescript": "7.0.2"

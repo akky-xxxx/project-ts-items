@@ -66,15 +66,26 @@ Release-As: 0.2.0
 2. develop を main へ **merge commit** で取り込む
    - squash しない。squash すると個々のコミットと `bootstrap-sha` が main の履歴から失われ、版の判定と CHANGELOG が崩れる
 3. main への push で `release` workflow が動き、リリース対象のパッケージの更新をまとめた1件の Release PR が作成・更新される
-4. Release PR に含まれる各パッケージの版と CHANGELOG を確認して merge する
+   - 続けて同じ workflow の `sync-lockfile` job が、Release PR のブランチで `bun install --lockfile-only` を実行し、`bun.lock` に差分があればコミットして push する。release-please は `bun.lock` に記録された各 workspace の `version` を更新しないため
+4. Release PR を merge する前に、次の順で確認する
+   1. Release PR を作成・更新した main の `release` workflow の run で、`sync-lockfile` が成功している。失敗した場合は、Release PR を開いたまま、その run の Jobs 一覧で `sync-lockfile` の再実行アイコンから、この job だけを再実行する。workflow 全体の再実行と「Re-run failed jobs」は使わない(workflow 全体を再実行すると、Release PR の内容が変わらないため release-please が PR を更新せず、`sync-lockfile` も動かない。「Re-run failed jobs」は、同じ run で失敗した `publish` も再実行する)
+   2. Release PR の差分で、`bun.lock` に記録された各 workspace の `version` が、版を上げた `package.json` と一致している(check workflow の `bun install --frozen-lockfile` は、この不一致では失敗しない)
+   3. 各パッケージの版と CHANGELOG を確認する
+   4. 最新の head の check workflow を承認し、通ることを確認してから merge する
 5. main にタグと GitHub Release が作られ、`bun pm pack` した tarball が `npm publish` される
    - 認証は npm の Trusted Publishing(OIDC)で、トークンは使わない。provenance も付与される
+6. tag の作成と publish が終わった後に、`main` を head、`develop` を base とする PR を作り、develop へ **merge commit** で取り込む(back-merge)
+   - Release PR の merge で、各パッケージの `package.json` の `version`・`CHANGELOG.md`、`.release-please-manifest.json`、`sync-lockfile` がコミットした `bun.lock` の更新は main にだけ入る。取り込まないと develop の版や manifest が古いまま残り、main とのずれが積み上がる
+   - develop を main へ取り込んだだけで、Release PR をまだ merge していない時点では不要
+   - squash しない。squash すると main のコミットが develop の祖先に入らず、ずれが解消されない
 
 注意点:
 
 - publish 時には test を実行しない。PR の check workflow で検証済みである前提
-- Release PR は `GITHUB_TOKEN` で作られるため、Release PR に対しては check workflow が走らない
+- Release PR は `GITHUB_TOKEN` で作成・更新されるため、Release PR の check workflow は承認待ちの状態で作られ、write 権限を持つユーザーが承認すると実行される。`sync-lockfile` が push した場合も、新しい承認待ちの run が作られる
+- release-please は Release PR を更新するたびに、ブランチを main から作り直して force push する。`sync-lockfile` のコミットもそのときに消えるが、Release PR を作成・更新した実行では `sync-lockfile` も動き、lock を揃え直す。そのため、手順4の確認は、Release PR を最後に作成・更新した run に対して行う
 - Release PR で生成・更新される各パッケージの `CHANGELOG.md` は、パッケージの lint(oxfmt / cspell)の対象外にしている。release-please の出力形式が oxfmt の整形結果と一致しないため。生成物なので手で整形しない
+- develop → main の PR(手順2)と back-merge の PR(手順6)のタイトルは、type を `chore` にし、`!` を付けない(例: `chore(*): merge develop into main`、`chore(root): merge main into develop`)。このリポジトリの設定では merge commit の本文に PR のタイトルが入り、release-please はそれを、取り込んだ個々のコミットとは別の1件のコミットとして解析する。その merge commit には PR が変更したファイルが割り当てられるため、パッケージの path に触れる PR のタイトルを `feat` / `fix` などにすると、そのパッケージの版の判定と CHANGELOG に加わる
 
 ### 新しいパッケージの初回 publish
 

@@ -1,19 +1,18 @@
 "use client"
 
+import { PACKAGE_MASTER } from "../../../../../constants/PACKAGE_MASTER/PACKAGE_MASTER.ts"
 import { RadioGroup } from "../../../../ui/RadioGroup/RadioGroup.tsx"
 import { usePackageSwitcher } from "./usePackageSwitcher.ts"
 
 import type { PackageName } from "../../../../../types/PackageName/PackageName.ts"
 import type { FC } from "react"
 
-const DEFAULT_PACKAGE_NAME = "oxlint-config" satisfies PackageName
-
 type Props = {
   selectedPackageName: PackageName | undefined
 }
 
 export const PackageSwitcher: FC<Props> = (props) => {
-  const { selectedPackageName = DEFAULT_PACKAGE_NAME } = props
+  const { selectedPackageName = PACKAGE_MASTER["oxlint-config"].name } = props
   const { handleSelect, id, legendText, radioGroupItems } = usePackageSwitcher()
 
   return (

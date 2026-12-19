@@ -8,12 +8,13 @@ import { Heading1WrapperWithIcon } from "../../ui/docsElements/docsElements.tsx"
 import { Heading } from "../../ui/Heading/Heading.tsx"
 import { PROJECT_ICON_ELEMENT } from "./constants/PROJECT_ICON_ELEMENT/PROJECT_ICON_ELEMENT.tsx"
 
-import type { ComponentProps, FC } from "react"
+import type { PackageCardListProps } from "../../layout/PackageCardList/types.ts"
+import type { FC } from "react"
 
 import styles from "./home.module.css"
 
 type Props = {
-  packages: ComponentProps<typeof PackageCardList>["packages"]
+  packages: PackageCardListProps["packages"]
 }
 
 export const Home: FC<Props> = (props) => {

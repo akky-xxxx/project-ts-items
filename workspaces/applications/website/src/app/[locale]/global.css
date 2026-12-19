@@ -6,6 +6,9 @@
   --color-background-hover: light-dark(#f0f5f2, #25332d);
   --color-border: light-dark(#e3e8e6, #303c36);
   --color-box-shadow: light-dark(#14261f10, #0000002b);
+  --color-button-background: light-dark(#eef3f1, #24322d);
+  --color-button-border: light-dark(#dde4e1, #303d37);
+  --color-button-text: light-dark(#237565, #90cbb4);
   --color-heading-text: light-dark(#202827, #e4ebe7);
   --color-severity-allow-background: light-dark(#e5eff7, #233440);
   --color-severity-allow-color: light-dark(#35658a, #9ac5e5);

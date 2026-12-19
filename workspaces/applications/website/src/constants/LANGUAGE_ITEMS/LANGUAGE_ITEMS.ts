@@ -1,6 +1,5 @@
-import type { OptionSwitcher } from "../../clientComponents/feature/OptionSwitcher/OptionSwitcher.tsx"
+import type { OptionSwitcherProps } from "../../clientComponents/feature/OptionSwitcher/types.ts"
 import type { Locale } from "../../i18n/types/Locale/Locale.ts"
-import type { ComponentProps } from "react"
 
 export const LANGUAGE_ITEMS = [
   {
@@ -11,4 +10,4 @@ export const LANGUAGE_ITEMS = [
     labelText: "日本語",
     value: "ja" satisfies Locale,
   },
-] as const satisfies ComponentProps<typeof OptionSwitcher>["items"]
+] as const satisfies OptionSwitcherProps["items"]

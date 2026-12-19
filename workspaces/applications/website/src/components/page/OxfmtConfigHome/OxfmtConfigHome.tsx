@@ -11,12 +11,13 @@ import type { FC } from "react"
 
 export const OxfmtConfigHome: FC = () => {
   const pagesTranslate = useTranslations("pages")
+  const { name: packageName } = PACKAGE_MASTER["oxfmt-config"]
 
   return (
     <Fragment>
       <Heading1WrapperWithIcon iconNode={FORMAT_ICON_ELEMENT}>
-        <Heading headingTag="h1" id={PACKAGE_MASTER["oxfmt-config"].name}>
-          {PROJECT_NAME}/{PACKAGE_MASTER["oxfmt-config"].name}
+        <Heading headingTag="h1" id={packageName}>
+          {PROJECT_NAME}/{packageName}
         </Heading>
       </Heading1WrapperWithIcon>
 

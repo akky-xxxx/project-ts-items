@@ -1,9 +1,9 @@
 import { useTranslations } from "next-intl"
 
-import { BLANK_LINK_PROPERTIES } from "../../../constants/BLANK_LINK_PROPERTIES/BLANK_LINK_PROPERTIES.ts"
 import { LogTypeSwitcher } from "./clientComponents/LogTypeSwitcher/LogTypeSwitcher.tsx"
 import { PackageSwitcher } from "./clientComponents/PackageSwitcher/PackageSwitcher.tsx"
 import { PaginationLink } from "./clientComponents/PaginationLink/PaginationLink.tsx"
+import { ChangeLogList } from "./components/ChangeLogList/ChangeLogList.tsx"
 import { NotFound } from "./components/NotFound/NotFound.tsx"
 
 import type { LogData } from "../../../types/LogData/LogData.ts"
@@ -36,19 +36,7 @@ export const ChangeLog: FC<Props> = (props) => {
 
       <PackageSwitcher selectedPackageName={packageName} />
 
-      <ol className={styles.logs}>
-        {logData.logs.map((datum) => {
-          const { displayText, href } = datum
-
-          return (
-            <li key={href}>
-              <a {...BLANK_LINK_PROPERTIES} href={href} className={styles.logItem}>
-                {displayText}
-              </a>
-            </li>
-          )
-        })}
-      </ol>
+      <ChangeLogList logData={logData} />
 
       <div className={styles.pagination}>
         <PaginationLink page={logData.relations.first}>&lt;&lt;</PaginationLink>

@@ -10,12 +10,18 @@ export const register = async (): Promise<void> => {
   if (process.env.NEXT_RUNTIME !== "nodejs" || getApiMode() !== "mock") {
     return
   }
-  const [{ setupServer }, { gitHubRestHandlers }, { npmRegistryHandlers }] = await Promise.all([
+  const [
+    { setupServer },
+    { gitHubGraphqlHandlers },
+    { gitHubRestHandlers },
+    { npmRegistryHandlers },
+  ] = await Promise.all([
     import("msw/node"),
+    import("./mocks/gitHubGraphqlHandlers/gitHubGraphqlHandlers.ts"),
     import("./mocks/gitHubRestHandlers/gitHubRestHandlers.ts"),
     import("./mocks/npmRegistryHandlers/npmRegistryHandlers.ts"),
   ])
-  setupServer(...gitHubRestHandlers, ...npmRegistryHandlers).listen({
+  setupServer(...gitHubGraphqlHandlers, ...gitHubRestHandlers, ...npmRegistryHandlers).listen({
     onUnhandledFrame: "bypass",
   })
 }

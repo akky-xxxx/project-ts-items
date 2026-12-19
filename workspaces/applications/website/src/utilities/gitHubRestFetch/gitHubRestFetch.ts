@@ -1,6 +1,7 @@
 // oxlint-disable-next-line import/no-unassigned-import -- server-only is a side-effect-only guard that keeps the token out of client bundles
 import "server-only"
 import { GITHUB_REST_API_VERSION } from "../../constants/GITHUB_REST_API_VERSION/GITHUB_REST_API_VERSION.ts"
+import { getGitHubApiToken } from "../getGitHubApiToken/getGitHubApiToken.ts"
 
 const HTTP_STATUS_NO_CONTENT = 204
 const HTTP_STATUS_RESET_CONTENT = 205
@@ -12,14 +13,14 @@ const NO_BODY_STATUSES = new Set([
   HTTP_STATUS_RESET_CONTENT,
 ])
 
-/** GitHub が推奨するヘッダーと、環境変数 GITHUB_REST_TOKEN があれば認証ヘッダーを付ける。呼び出し側の指定を優先する */
+/** GitHub が推奨するヘッダーと、環境変数 GITHUB_API_TOKEN があれば認証ヘッダーを付ける。呼び出し側の指定を優先する */
 const buildHeaders = (init: HeadersInit | undefined): Headers => {
   const headers = new Headers({
     "Accept": "application/vnd.github+json",
     "X-GitHub-Api-Version": GITHUB_REST_API_VERSION,
   })
-  const token = process.env.GITHUB_REST_TOKEN
-  if (token !== undefined && token !== "") {
+  const token = getGitHubApiToken()
+  if (token !== undefined) {
     headers.set("Authorization", `Bearer ${token}`)
   }
   for (const [key, value] of new Headers(init)) {

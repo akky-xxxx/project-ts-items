@@ -44,6 +44,26 @@ export const TestForActiveLinkStyle: Story = {
   },
 }
 
+export const TestForActiveItemWithQuery: Story = {
+  ...Active,
+  args: {
+    href: "/href/?page=2",
+  },
+  beforeEach: fixLightThemeForStorybook,
+  play: async (context) => {
+    const { canvasElement } = context
+    const activeLinkElement = within(canvasElement).getByRole("link", {
+      name: "HeaderNavigationLink",
+    })
+    await expect(activeLinkElement).toHaveAttribute("aria-current", "page")
+    await waitFor(async () => {
+      await expect(activeLinkElement).toHaveStyle({
+        color: "#202827",
+      })
+    })
+  },
+}
+
 export const TestForActiveItemWithTrailingSlash: Story = {
   ...Active,
   args: {
