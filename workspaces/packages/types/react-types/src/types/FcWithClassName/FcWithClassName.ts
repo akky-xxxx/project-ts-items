@@ -1,7 +1,5 @@
+import type { PropsWithClassName } from "../PropsWithClassName/PropsWithClassName.ts"
 import type { FC } from "react"
 
-type WithClassName<Props = unknown> = Props & {
-  className?: string
-}
-
-export type FcWithClassName<Props = unknown> = FC<WithClassName<Props>>
+/** @deprecated Use `FC<PropsWithClassName<Props>>` instead. */
+export type FcWithClassName<Props = unknown> = FC<PropsWithClassName<Props>>
