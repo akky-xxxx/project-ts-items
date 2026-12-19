@@ -52,7 +52,7 @@
     "@types/react": "19.3.3",
     "@types/react-18": "npm:@types/react@18.3.31",
     "cspell": "10.7.0",
-    "knip": "6.52.0",
+    "knip": "6.55.0",
     "npm-run-all2": "9.1.0",
     "oxfmt": "0.82.0",
     "oxlint": "1.97.0",

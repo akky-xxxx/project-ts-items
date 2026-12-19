@@ -35,7 +35,7 @@
     "@types/bun": "1.4.5",
     "@vercel/blob": "2.9.0",
     "cspell": "10.7.0",
-    "knip": "6.52.0",
+    "knip": "6.55.0",
     "npm-run-all2": "9.1.0",
     "oxfmt": "0.82.0",
     "oxlint": "1.97.0",

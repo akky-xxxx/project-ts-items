@@ -34,7 +34,7 @@
     "@tsconfig/strictest": "2.0.9",
     "@types/bun": "1.4.5",
     "cspell": "10.7.0",
-    "knip": "6.52.0",
+    "knip": "6.55.0",
     "npm-run-all2": "9.1.0",
     "oxc-parser": "0.161.0",
     "oxfmt": "0.82.0",
