@@ -1,3 +1,4 @@
+/* oxlint-disable typescript/no-deprecated -- keep testing the deprecated type until it is removed */
 import { describe, expectTypeOf, it } from "bun:test"
 
 import type { FcWithClassName } from "@ts-items/react-types"
