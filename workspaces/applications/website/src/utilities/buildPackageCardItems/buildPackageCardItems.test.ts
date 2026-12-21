@@ -13,11 +13,6 @@ const buildItems = (
   buildPackageCardItems({
     headingTag,
     packageTranslate: createTranslator({ locale: "en", messages, namespace: "packages" }),
-    versionTexts: {
-      "oxfmt-config": "1.0.0",
-      "oxlint-config": "2.0.0",
-      "react-types": "3.0.0",
-    },
   })
 
 describe(buildPackageCardItems, () => {
@@ -29,8 +24,12 @@ describe(buildPackageCardItems, () => {
     ])
   })
 
-  it("各パッケージのバージョンを返す", () => {
-    expect(buildItems().map((item) => item.versionText)).toStrictEqual(["2.0.0", "1.0.0", "3.0.0"])
+  it("各パッケージのバージョンの取得に使うパッケージ名を返す", () => {
+    expect(buildItems().map((item) => item.packageName)).toStrictEqual([
+      "oxlint-config",
+      "oxfmt-config",
+      "react-types",
+    ])
   })
 
   it("各パッケージの詳細ページへのリンク先を返す", () => {

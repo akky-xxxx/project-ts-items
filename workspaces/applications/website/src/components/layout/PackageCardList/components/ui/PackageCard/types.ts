@@ -1,3 +1,4 @@
+import type { PackageName } from "../../../../../../types/PackageName/PackageName.ts"
 import type { ReactNode } from "react"
 
 export type PackageCardProps = {
@@ -6,6 +7,6 @@ export type PackageCardProps = {
   innerLinkHref: `/${string}`
   isDescriptionClamped?: boolean
   packageLogoNode: ReactNode
+  packageName: PackageName
   packageNameText: string
-  versionText: string
 }

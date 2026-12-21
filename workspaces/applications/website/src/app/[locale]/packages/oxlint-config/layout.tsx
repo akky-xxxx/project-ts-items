@@ -7,7 +7,6 @@ import { DocsLayout } from "../../../../components/layout/DocsLayout/DocsLayout.
 import { DocsSidebar } from "../../../../components/layout/DocsSidebar/DocsSidebar.tsx"
 import { DocsNavigationUl } from "../../../../components/ui/DocsNavigationUl/DocsNavigationUl.tsx"
 import { routing } from "../../../../i18n/constants/routing/routing.ts"
-import { getPackageVersion } from "../../../../utilities/getPackageVersion/getPackageVersion.ts"
 import { getItems } from "./modules/getItems/getItems.ts"
 
 import type { ReactNode } from "react"
@@ -23,11 +22,7 @@ const Layout = async (props: Props): Promise<ReactNode> => {
   if (!hasLocale(routing.locales, locale)) {
     notFound()
   }
-  const [pagesTranslate, versionText] = await Promise.all([
-    getTranslations({ locale, namespace: "pages" }),
-    getPackageVersion("oxlint-config"),
-  ])
-
+  const pagesTranslate = await getTranslations({ locale, namespace: "pages" })
   const items = await getItems({ pagesTranslate })
 
   return (
@@ -35,9 +30,9 @@ const Layout = async (props: Props): Promise<ReactNode> => {
       docsSidebarElement={
         <DocsSidebar
           npmHref="https://www.npmjs.com/package/@ts-items/oxlint-config"
+          packageName="oxlint-config"
           packagesSelectorElement={<PackageSwitcher />}
           docsNavigationUlElement={<DocsNavigationUl items={items} />}
-          versionText={versionText}
         />
       }
     >

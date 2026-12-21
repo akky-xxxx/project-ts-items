@@ -42,16 +42,16 @@ const meta = {
     headingTag: { description: "パッケージ名の見出し要素(h2〜h6)" },
     innerLinkHref: { description: "カード全体のリンク先(サイト内のパス)" },
     isDescriptionClamped: { description: "説明を2行で省略するか" },
+    packageName: { description: "バージョンの取得に使うパッケージ名(@ts-items/ を除く)" },
     packageNameText: { description: "パッケージ名(見出し・リンクのアクセシブルネーム)" },
-    versionText: { description: "バージョン" },
   },
   args: {
     descriptionNode: "{descriptionNode}",
     headingTag: "h2",
     innerLinkHref: `/packages/${PACKAGE_MASTER["oxlint-config"].name}/`,
     packageLogoNode: <DummyForStorybook label="P" />,
+    packageName: PACKAGE_MASTER["oxlint-config"].name,
     packageNameText: `${PROJECT_NAME}/${PACKAGE_MASTER["oxlint-config"].name}`,
-    versionText: "1.0.0",
   },
   render: (args) => <Localized {...args} />,
 } satisfies Meta<typeof PackageCard>

@@ -1,10 +1,13 @@
-import { expect, waitFor, within } from "storybook/test"
+import { expect, mocked, waitFor, within } from "storybook/test"
 
 import { fixLightThemeForStorybook } from "../../../../../../tests/fixLightThemeForStorybook/fixLightThemeForStorybook.ts"
 import { getUserEventForStorybook } from "../../../../../../tests/getUserEventForStorybook/getUserEventForStorybook.ts"
+import { getPackageVersion } from "../../../../../../utilities/getPackageVersion/getPackageVersion.ts"
 import meta, { En } from "./PackageCard.stories.tsx"
 
 import type { Meta, StoryObj } from "@storybook/nextjs-vite"
+
+import skeletonStyles from "../../../../../ui/Skeleton/skeleton.module.css"
 
 const testMeta = {
   ...meta,
@@ -42,6 +45,45 @@ export const TestForHeading: Story = {
       name: "@ts-items/oxlint-config",
     })
     await expect(headingElement).toBeInTheDocument()
+  },
+}
+
+export const TestForVersion: Story = {
+  ...En,
+  beforeEach: () => {
+    mocked(getPackageVersion).mockResolvedValue("1.2.3")
+  },
+  play: async (context) => {
+    const { canvasElement } = context
+    const canvas = within(canvasElement)
+    await expect(await canvas.findByText("1.2.3")).toBeInTheDocument()
+    await expect(getPackageVersion).toHaveBeenCalledWith("oxlint-config")
+  },
+}
+
+// 取得中の状態を作るため、getPackageVersion の解決を保留し、play から解決する
+const pendingVersion: { resolve?: (version: string) => void } = {}
+
+export const TestForLoading: Story = {
+  ...En,
+  args: decorativeLogoArgs,
+  beforeEach: () => {
+    const { promise, resolve } = Promise.withResolvers<string>()
+    pendingVersion.resolve = resolve
+    mocked(getPackageVersion).mockReturnValue(promise)
+  },
+  play: async (context) => {
+    const { canvasElement } = context
+    const canvas = within(canvasElement)
+    await expect(
+      canvas.getByRole("heading", { name: "@ts-items/oxlint-config" }),
+    ).toBeInTheDocument()
+    await expect(canvasElement.querySelector(`.${skeletonStyles.root}`)).not.toBeNull()
+    await expect(canvas.queryByText("1.2.3")).not.toBeInTheDocument()
+
+    pendingVersion.resolve?.("1.2.3")
+    await expect(await canvas.findByText("1.2.3")).toBeInTheDocument()
+    await expect(canvasElement.querySelector(`.${skeletonStyles.root}`)).toBeNull()
   },
 }
 

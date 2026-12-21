@@ -1,7 +1,10 @@
 import { useTranslations } from "next-intl"
+import { Suspense } from "react"
 
 import { Link } from "../../../../../../utilities/navigation/navigation.ts"
+import { FetchedPackageVersion } from "../../../../../feature/FetchedPackageVersion/FetchedPackageVersion.tsx"
 import { Heading } from "../../../../../ui/Heading/Heading.tsx"
+import { Skeleton } from "../../../../../ui/Skeleton/Skeleton.tsx"
 
 import type { PackageCardProps } from "./types.ts"
 import type { FC } from "react"
@@ -15,8 +18,8 @@ export const PackageCard: FC<PackageCardProps> = (props) => {
     innerLinkHref,
     isDescriptionClamped = false,
     packageLogoNode,
+    packageName,
     packageNameText,
-    versionText,
   } = props
   const componentsTranslate = useTranslations("components")
   const descriptionClassName = isDescriptionClamped
@@ -34,7 +37,11 @@ export const PackageCard: FC<PackageCardProps> = (props) => {
           </Link>
         </Heading>
 
-        <div className={styles.version}>{versionText}</div>
+        <div className={styles.version}>
+          <Suspense fallback={<Skeleton width="4em" />}>
+            <FetchedPackageVersion packageName={packageName} />
+          </Suspense>
+        </div>
       </header>
 
       <div className={styles.body}>

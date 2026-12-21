@@ -20,11 +20,6 @@ const Localized: FC<ComponentProps<typeof Packages>> = (props) => {
       packages={buildPackageCardItems({
         headingTag: "h2",
         packageTranslate,
-        versionTexts: {
-          "oxfmt-config": "1.0.0",
-          "oxlint-config": "2.0.0",
-          "react-types": "3.0.0",
-        },
       })}
     />
   )
@@ -46,16 +41,16 @@ const meta = {
         headingTag: "h2",
         innerLinkHref: `/packages/${PACKAGE_MASTER["oxfmt-config"].name}/`,
         packageLogoNode: <DummyForStorybook label="P1" />,
+        packageName: PACKAGE_MASTER["oxfmt-config"].name,
         packageNameText: `${PROJECT_NAME}/${PACKAGE_MASTER["oxfmt-config"].name}`,
-        versionText: "1.0.0",
       },
       {
         descriptionNode: "{descriptionNode}",
         headingTag: "h2",
         innerLinkHref: `/packages/${PACKAGE_MASTER["oxlint-config"].name}/`,
         packageLogoNode: <DummyForStorybook label="P2" />,
+        packageName: PACKAGE_MASTER["oxlint-config"].name,
         packageNameText: `${PROJECT_NAME}/${PACKAGE_MASTER["oxlint-config"].name}`,
-        versionText: "1.0.0",
       },
     ],
   },
