@@ -20,6 +20,9 @@ import "../src/app/[locale]/global.css"
 // 本体は node:fs を読み込みブラウザで動かないため、__mocks__ の手書きモックに差し替える
 // oxlint-disable-next-line vitest/require-hook -- sb.mock is a storybook module mock that must be registered at the top level of preview
 sb.mock(import("../src/utilities/isFeatureEnabled/isFeatureEnabled.ts"))
+// 本体は npm Registry へ通信するため、__mocks__ の手書きモックに差し替える
+// oxlint-disable-next-line vitest/require-hook -- sb.mock is a storybook module mock that must be registered at the top level of preview
+sb.mock(import("../src/utilities/getPackageVersion/getPackageVersion.ts"))
 
 const mswPreviewAnnotations = createPreviewAnnotations(setupMswWorkerForStorybook)
 

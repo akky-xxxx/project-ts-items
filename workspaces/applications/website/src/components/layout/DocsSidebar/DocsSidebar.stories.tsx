@@ -13,14 +13,14 @@ const meta = {
       description: "ナビゲーション内に表示する、ドキュメントのリンク一覧",
     },
     npmHref: { description: "npm のパッケージページの URL" },
+    packageName: { description: "バージョンを表示するパッケージ名(@ts-items/ を除く)" },
     packagesSelectorElement: { control: false, description: "パッケージの切り替え UI" },
-    versionText: { description: "表示するパッケージのバージョン" },
   },
   args: {
     docsNavigationUlElement: <DummyForStorybook label="docsNavigationUlElement" />,
     npmHref: "https://example.com",
+    packageName: "oxlint-config",
     packagesSelectorElement: <DummyForStorybook label="packagesSelectorElement" />,
-    versionText: "1.0.0",
   },
 } satisfies Meta<typeof DocsSidebar>
 

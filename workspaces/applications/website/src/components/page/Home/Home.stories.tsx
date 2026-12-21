@@ -1,7 +1,6 @@
 import { useTranslations } from "next-intl"
 
 import { PACKAGE_MASTER } from "../../../constants/PACKAGE_MASTER/PACKAGE_MASTER.ts"
-import { PROJECT_NAME } from "../../../constants/PROJECT_NAME/PROJECT_NAME.ts"
 import { DummyForStorybook } from "../../../tests/DummyForStorybook/DummyForStorybook.tsx"
 import { EN_LOCALE_FOR_STORYBOOK } from "../../../tests/EN_LOCALE_FOR_STORYBOOK/EN_LOCALE_FOR_STORYBOOK.ts"
 import { JA_LOCALE_FOR_STORYBOOK } from "../../../tests/JA_LOCALE_FOR_STORYBOOK/JA_LOCALE_FOR_STORYBOOK.ts"
@@ -21,11 +20,6 @@ const Localized: FC<ComponentProps<typeof Home>> = (props) => {
       packages={buildPackageCardItems({
         headingTag: "h3",
         packageTranslate,
-        versionTexts: {
-          "oxfmt-config": "1.0.0",
-          "oxlint-config": "2.0.0",
-          "react-types": "3.0.0",
-        },
       })}
     />
   )
@@ -48,16 +42,14 @@ const meta = {
         headingTag: "h3",
         innerLinkHref: `/packages/${PACKAGE_MASTER["oxfmt-config"].name}/`,
         packageLogoNode: <DummyForStorybook label="P1" />,
-        packageNameText: `${PROJECT_NAME}/${PACKAGE_MASTER["oxfmt-config"].name}`,
-        versionText: "1.0.0",
+        packageName: PACKAGE_MASTER["oxfmt-config"].name,
       },
       {
         descriptionNode: "{descriptionNode}",
         headingTag: "h3",
         innerLinkHref: `/packages/${PACKAGE_MASTER["oxlint-config"].name}/`,
         packageLogoNode: <DummyForStorybook label="P2" />,
-        packageNameText: `${PROJECT_NAME}/${PACKAGE_MASTER["oxlint-config"].name}`,
-        versionText: "1.0.0",
+        packageName: PACKAGE_MASTER["oxlint-config"].name,
       },
     ],
   },
