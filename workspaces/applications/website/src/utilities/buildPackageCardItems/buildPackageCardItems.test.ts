@@ -16,15 +16,7 @@ const buildItems = (
   })
 
 describe(buildPackageCardItems, () => {
-  it("oxlint-config、oxfmt-config、react-types の順に3件を返す", () => {
-    expect(buildItems().map((item) => item.packageNameText)).toStrictEqual([
-      "@ts-items/oxlint-config",
-      "@ts-items/oxfmt-config",
-      "@ts-items/react-types",
-    ])
-  })
-
-  it("各パッケージのバージョンの取得に使うパッケージ名を返す", () => {
+  it("oxlint-config、oxfmt-config、react-types の順に3件のパッケージ名を返す", () => {
     expect(buildItems().map((item) => item.packageName)).toStrictEqual([
       "oxlint-config",
       "oxfmt-config",

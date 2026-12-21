@@ -1,6 +1,7 @@
 import { useTranslations } from "next-intl"
 import { Suspense } from "react"
 
+import { PROJECT_NAME } from "../../../../../../constants/PROJECT_NAME/PROJECT_NAME.ts"
 import { Link } from "../../../../../../utilities/navigation/navigation.ts"
 import { FetchedPackageVersion } from "../../../../../feature/FetchedPackageVersion/FetchedPackageVersion.tsx"
 import { Heading } from "../../../../../ui/Heading/Heading.tsx"
@@ -19,7 +20,6 @@ export const PackageCard: FC<PackageCardProps> = (props) => {
     isDescriptionClamped = false,
     packageLogoNode,
     packageName,
-    packageNameText,
   } = props
   const componentsTranslate = useTranslations("components")
   const descriptionClassName = isDescriptionClamped
@@ -32,8 +32,7 @@ export const PackageCard: FC<PackageCardProps> = (props) => {
         <Heading headingTag={headingTag}>
           <Link className={styles.link} href={innerLinkHref}>
             {packageLogoNode}
-
-            {packageNameText}
+            {PROJECT_NAME}/{packageName}
           </Link>
         </Heading>
 

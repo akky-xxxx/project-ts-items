@@ -1,5 +1,4 @@
 import { PACKAGE_MASTER } from "../../../constants/PACKAGE_MASTER/PACKAGE_MASTER.ts"
-import { PROJECT_NAME } from "../../../constants/PROJECT_NAME/PROJECT_NAME.ts"
 import { DummyForStorybook } from "../../../tests/DummyForStorybook/DummyForStorybook.tsx"
 import { PackageCardList } from "./PackageCardList.tsx"
 
@@ -16,7 +15,6 @@ const meta = {
         innerLinkHref: `/packages/${PACKAGE_MASTER["oxfmt-config"].name}/`,
         packageLogoNode: <DummyForStorybook label="P1" />,
         packageName: PACKAGE_MASTER["oxfmt-config"].name,
-        packageNameText: `${PROJECT_NAME}/${PACKAGE_MASTER["oxfmt-config"].name}`,
       },
       {
         descriptionNode: "{descriptionNode}",
@@ -24,7 +22,6 @@ const meta = {
         innerLinkHref: `/packages/${PACKAGE_MASTER["oxlint-config"].name}/`,
         packageLogoNode: <DummyForStorybook label="P2" />,
         packageName: PACKAGE_MASTER["oxlint-config"].name,
-        packageNameText: `${PROJECT_NAME}/${PACKAGE_MASTER["oxlint-config"].name}`,
       },
     ],
   },

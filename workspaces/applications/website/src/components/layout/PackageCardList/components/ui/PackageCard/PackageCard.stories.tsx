@@ -1,7 +1,6 @@
 import { createTranslator, useLocale } from "next-intl"
 
 import { PACKAGE_MASTER } from "../../../../../../constants/PACKAGE_MASTER/PACKAGE_MASTER.ts"
-import { PROJECT_NAME } from "../../../../../../constants/PROJECT_NAME/PROJECT_NAME.ts"
 import { DummyForStorybook } from "../../../../../../tests/DummyForStorybook/DummyForStorybook.tsx"
 import { renderLineBreak } from "../../../../../../utilities/renderLineBreak/renderLineBreak.tsx"
 import { PackageCard } from "./PackageCard.tsx"
@@ -43,7 +42,6 @@ const meta = {
     innerLinkHref: { description: "カード全体のリンク先(サイト内のパス)" },
     isDescriptionClamped: { description: "説明を2行で省略するか" },
     packageName: { description: "バージョンの取得に使うパッケージ名(@ts-items/ を除く)" },
-    packageNameText: { description: "パッケージ名(見出し・リンクのアクセシブルネーム)" },
   },
   args: {
     descriptionNode: "{descriptionNode}",
@@ -51,7 +49,6 @@ const meta = {
     innerLinkHref: `/packages/${PACKAGE_MASTER["oxlint-config"].name}/`,
     packageLogoNode: <DummyForStorybook label="P" />,
     packageName: PACKAGE_MASTER["oxlint-config"].name,
-    packageNameText: `${PROJECT_NAME}/${PACKAGE_MASTER["oxlint-config"].name}`,
   },
   render: (args) => <Localized {...args} />,
 } satisfies Meta<typeof PackageCard>

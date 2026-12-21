@@ -1,6 +1,5 @@
 import Image from "next/image"
 
-import { PROJECT_NAME } from "../../constants/PROJECT_NAME/PROJECT_NAME.ts"
 import { SORTED_PACKAGES_AS_DISPLAY_ORDER } from "../../constants/SORTED_PACKAGES_AS_DISPLAY_ORDER/SORTED_PACKAGES_AS_DISPLAY_ORDER.ts"
 import { renderLineBreak } from "../renderLineBreak/renderLineBreak.tsx"
 
@@ -31,7 +30,6 @@ export const buildPackageCardItems: BuildPackageCardItems = (input) => {
       innerLinkHref: `/packages/${name}/`,
       packageLogoNode: <Image alt="" height="30" src={logoImagePath} width="30" />,
       packageName: name,
-      packageNameText: `${PROJECT_NAME}/${name}`,
     }
   })
 }
